@@ -330,7 +330,7 @@ Or fork the official **4-plate (8-panel) CAVS 2.0 executable notebook**: [US 50-
 
 ## Citation
 
-> Shuoyang, & CompBond Research Desk (Prepflora Ltd). (2026). *US 50-State Surety Bond, Contractor License & DMV Title Regulatory Data (2026): Statutory Limits, Official DMV Forms, Bonded Title Regimes & Federal Commercial Surety Clocks* [Data set]. Kaggle / Zenodo. https://doi.org/10.5281/zenodo.24745495 (v2 Archive: https://doi.org/10.5281/zenodo.24822180)
+> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *US 50-State Surety Bond, Contractor License & DMV Title Regulatory Data (2026): Statutory Limits, Official DMV Forms, Bonded Title Regimes & Federal Commercial Surety Clocks* [Data set]. Kaggle / Zenodo. https://doi.org/10.5281/zenodo.24745495 (v2 Archive: https://doi.org/10.5281/zenodo.24822180)
 """
 
 

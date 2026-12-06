@@ -160,7 +160,7 @@ print("2026 compliance rules by domain:\n", rules["domain"].value_counts())
 
 ## Citation (CC BY 4.0)
 
-> Shuoyang, & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond Open Data ({cite['release_tag']}): US Workers' Compensation, Surety Bonds, Longitudinal BLS QCEW/SOII, Oregon DCBS & 2026 Compliance Enforcement Benchmarks* [Data set]. Zenodo. https://doi.org/{cite['concept_doi']} (Version DOI: https://doi.org/{cite['version_doi']})
+> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond Open Data ({cite['release_tag']}): US Workers' Compensation, Surety Bonds, Longitudinal BLS QCEW/SOII, Oregon DCBS & 2026 Compliance Enforcement Benchmarks* [Data set]. Zenodo. https://doi.org/{cite['concept_doi']} (Version DOI: https://doi.org/{cite['version_doi']})
 """
 
 

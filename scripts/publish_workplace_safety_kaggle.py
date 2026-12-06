@@ -342,7 +342,7 @@ Or fork the official **4-plate (8-panel) CAVS 2.0 executable replication noteboo
 
 ## Citation
 
-> Shuoyang, & CompBond Research Desk (Prepflora Ltd). (2026). *US Workplace Safety, Wages & OSHA Injury Panel (2019–2026): Longitudinal BLS QCEW/SOII, Construction Wage Premiums, Oregon DCBS & Statutory Benefit Adequacy* [Data set]. Kaggle / Zenodo. https://doi.org/10.5281/zenodo.24745495 (v2 Archive: https://doi.org/10.5281/zenodo.24822180)
+> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *US Workplace Safety, Wages & OSHA Injury Panel (2019–2026): Longitudinal BLS QCEW/SOII, Construction Wage Premiums, Oregon DCBS & Statutory Benefit Adequacy* [Data set]. Kaggle / Zenodo. https://doi.org/10.5281/zenodo.24745495 (v2 Archive: https://doi.org/10.5281/zenodo.24822180)
 """
 
 
