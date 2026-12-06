@@ -4,7 +4,7 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
-## [v2026.12.6] — 2026-12-06 (Peer-Review Hardening, 46-NAICS SOII Unification, Atomic Bridge Table & Frictionless PK/FK Audit — Schema `2.3.0`)
+## [v2026.12.6] — 2026-12-06 (Peer-Review Hardening, 46-NAICS SOII Unification, Atomic Bridge Table & Frictionless PK/FK Audit — Schema `2.3.0` · Zenodo Version DOI `10.5281/zenodo.24890049`)
 
 ### Fixed — Critical Schema, Numerical Precision & ISO Standardization Audits
 1. **Frictionless `datapackage.json` Composite Primary Key Fix (`panel-bls-qcew-2019-2026`)**:
