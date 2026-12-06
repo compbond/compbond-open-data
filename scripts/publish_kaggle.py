@@ -62,7 +62,7 @@ def read_citation_meta() -> dict[str, str]:
         text,
     )
     version = ver_m.group(1) if ver_m else "2026.12.4"
-    version_doi = ver_doi_m.group(1) if ver_doi_m else "10.5281/zenodo.24822180"
+    version_doi = ver_doi_m.group(1) if ver_doi_m else "10.5281/zenodo.24885412"
     version_id = version_doi.split(".")[-1]
     return {
         "version": version,

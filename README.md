@@ -12,7 +12,7 @@ Publication-grade, strictly **First Normal Form (`1NF`)** open empirical dataset
 
 Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-2 codes (`iso_3166_2`)**, and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **10 tables (20 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
-> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.4` Version DOI: [`10.5281/zenodo.24822180`](https://doi.org/10.5281/zenodo.24822180))  
+> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.5` Version DOI: [`10.5281/zenodo.24885412`](https://doi.org/10.5281/zenodo.24885412))  
 > **Canonical Reference & Interactive Calculators:** [https://compbond.com](https://compbond.com)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
 > **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
