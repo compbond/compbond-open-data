@@ -4,6 +4,36 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
+## [v2026.12.6] — 2026-12-06 (Peer-Review Hardening, 46-NAICS SOII Unification, Atomic Bridge Table & Frictionless PK/FK Audit — Schema `2.3.0`)
+
+### Fixed — Critical Schema, Numerical Precision & ISO Standardization Audits
+1. **Frictionless `datapackage.json` Composite Primary Key Fix (`panel-bls-qcew-2019-2026`)**:
+   - Corrected `primaryKey` from `["state_code", "year"]` (which produced 51 duplicate keys across `2026 Q1` and `2026 Q2`) to **`["state_code", "period_label"]`** (459 unique tuples), and upgraded `scripts/validate_datasets.py` to enforce full Frictionless primary-key uniqueness and foreign-key referential integrity across all 11 resources.
+2. **Surety Bond Boundary & Municipal URL Corrections (`state-bonds-2026`, 36 → 37 cols)**:
+   - Corrected **North Carolina (`NC`)** `contractor_bond_baseline_usd` from `25000` to **`175000`** (satisfying `min <= baseline <= max` inside `$175,000–$1,000,000`, resolving parity with Kaggle Vertical #3).
+   - Corrected **Delaware (`DE`)** `contractor_bond_baseline_usd` from `20000` to **`null`** and added explicit boolean **`is_percentage_based_bond`** (`true` for `DE` 6% non-resident contract ratio; `false` for all 49 fixed-USD states).
+   - Set `contractor_board_url = null` consistently across all **7 purely municipal-regulated jurisdictions** (`CO, IN, KY, MO, NY, OH, WY`) that lack a statewide contractor licensing board portal (synchronized across both Core and Kaggle Vertical #3).
+3. **Exact-Cent Statutory Arithmetic Consistency (`state-settlement-2026` & `bls-saww-2026`)**:
+   - Recomputed `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, and `hand_scheduled_max_usd` strictly from `round(weeks * max_weekly_ppd_exact_usd, 2)` across all 50 states, eliminating rounding drift across all 21 fractional-cent jurisdictions (e.g., New York arm max `$399,984 → $399,828.00`, removing `$156.00` discrepancy).
+   - Upgraded `bls-saww-2026.statutory_max_ttd_usd` to exact published cents (`max_weekly_ttd_exact_usd`) across all 23 fractional-cent states so `ttd_cap_to_bls_saww_pct` is 100% arithmetically self-consistent.
+4. **Strict ISO 3166-1 / ISO 3166-2 Separation (`compliance-enforcement-2026`, 18 → 19 cols)**:
+   - Added explicit **`iso_3166_1`** (`"US"`, `"GB"`) and set **`iso_3166_2 = null`** across all 12 non-state federal/UK rules while preserving `"US-XX"` for all 13 US state rules.
+
+### Added — Corpus Expansion to 11 Tables · 1,075 Observations · 22 SHA-256 Verified Files
+1. **Unified 46-NAICS Official BLS SOII Panel (`bls-soii-injury-rates-2021-2025`, 80 → 230 rows, 15 → 17 cols)**:
+   - Expanded core Table 9 from 16 NAICS to all **46 NAICS industries × 5 years (`2021–2025`)** (43 mutually exclusive leaf industries + 3 parent benchmarks, adding `is_leaf_industry` and `supersector_name`), standardized uniform 1-decimal CSV formatting (eliminating float-format drift vs. Kaggle Vertical #2), and added core code `8380` (Auto Repair Shops) to NAICS `8111`.
+2. **Table 11 — Atomic 1NF NAICS-to-Class-Code Crosswalk Bridge (`data/naics-class-code-bridge-2026.{csv,json}`, 46 rows · 9 cols)**:
+   - Decomposes every valid `(naics_code, class_code)` pair linking `bls-soii-injury-rates-2021-2025` (32 NAICS) to `class-codes-2026` (31 core class codes) with composite primary key `["naics_code", "class_code"]`, formal Frictionless foreign key to `class-codes-2026.code`, and `mapping_basis` (`direct_trade_match` vs. `sector_alignment`).
+3. **Open-Source Pure Public-API BLS Collection Scripts**:
+   - Added standalone zero-API-key Node.js collectors [`scripts/fetch_bls_qcew_panel.mjs`](scripts/fetch_bls_qcew_panel.mjs) and [`scripts/fetch_bls_soii_rates.mjs`](scripts/fetch_bls_soii_rates.mjs) inside this repository so any peer reviewer can reproduce all Tier 1 BLS tables without external private scripts.
+
+### Changed — Four-Tier Epistemic Taxonomy & Documentation Hygiene
+- Replaced `"strictly 1NF"` claims with **`"Harmonized Relational"`** across all documentation and metadata, explicitly distinguishing atomic relational keys/bridge tables from semicolon-delimited narrative text columns.
+- Formalized the **4-Tier Epistemic Provenance Taxonomy** in `METHODOLOGY.md`, `CODEBOOK.md`, `README.md`, and dataset envelopes — explicitly labeling `rate_multiplier` and `class-codes-2026` as Tier 4 heuristic reference benchmarks and directing causal econometric users to Tier 1 BLS APIs and Tier 3 Oregon DCBS Report `440-2083`.
+- Eliminated legacy version/row-count drift across `examples/analyze_2026_benchmarks.py`, `METHODOLOGY.md`, `CODEBOOK.md`, `datapackage.json`, and Vertical #2's `analyze_workplace_safety_panel.py`.
+
+---
+
 ## [v2026.12.5] — 2026-12-05 (Verified GitHub Organization Migration, ORCID Scholar Attribution & Automated Metadata Parity — Schema `2.2.0`)
 
 ### Changed — Institutional Governance & Scholarly Metadata

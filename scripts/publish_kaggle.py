@@ -115,7 +115,7 @@ def build_flagship_description(dp: dict, cite: dict, selected_resources: list[di
 
 ## Dataset Summary
 
-**CompBond Open Data (`{cite['release_tag']}`, Schema `{schema_ver}`)** is a strictly First Normal Form (1NF), SHA-256 verified relational dataset suite covering **{num_tables} CSV tables ({total_rows} observations)** across US workers' compensation actuarial benchmarks, 50-state statutory disability ceilings, commercial surety bond limits, official federal/state government panels, and 2026 statutory enforcement deadlines & penalty schedules.
+**CompBond Open Data (`{cite['release_tag']}`, Schema `{schema_ver}`)** is a harmonized relational, SHA-256 verified open dataset suite covering **{num_tables} CSV tables ({total_rows} observations)** across US workers' compensation actuarial benchmarks, 50-state statutory disability ceilings, commercial surety bond limits, official federal/state government panels, an atomic 1NF NAICS-to-class-code bridge table, and 2026 statutory enforcement deadlines & penalty schedules.
 
 Every jurisdiction row includes standardized **2-digit US Census FIPS (`01`–`56`)**, **ISO 3166-2 (`US-AL`–`US-WY`)**, and **Census Region/Division** keys so researchers can join any table cleanly in SQL, DuckDB, Python (`pandas` / `polars`), or R (`tidyverse`).
 

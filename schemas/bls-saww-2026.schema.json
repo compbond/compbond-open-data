@@ -104,7 +104,7 @@
           "bls_yoy_wage_change_pct": { "type": "number", "minimum": -50, "maximum": 50 },
           "bls_covered_employment": { "type": "integer", "minimum": 50000 },
           "bls_establishments": { "type": "integer", "minimum": 5000 },
-          "statutory_max_ttd_usd": { "type": "integer", "minimum": 400, "maximum": 4000 },
+          "statutory_max_ttd_usd": { "type": "number", "minimum": 400, "maximum": 4000 },
           "ttd_cap_to_bls_saww_pct": { "type": "number", "minimum": 20, "maximum": 300 },
           "provenance_tier": { "const": "bls_official_qcew" },
           "synced_at_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },

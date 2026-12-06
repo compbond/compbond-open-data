@@ -1,10 +1,10 @@
 {
   "dataset": "2026 US Federal & UK Statutory Surety Bond, Workers' Comp Tax, Medicare Set-Aside & Compulsory EL Thresholds",
   "dataset_id": "federal-and-intl-statutes-2026",
-  "release_version": "2026.12.4",
+  "release_version": "2026.12.6",
   "data_year": "2026",
   "last_verified_iso": "2026-12-04",
-  "schema_version": "2.2.0",
+  "schema_version": "2.3.0",
   "provenance_summary": "Exact statutory thresholds, citations, and formulas verified directly against U.S.C., C.F.R., I.R.C., CMS WCMSA Reference Guide, and UK HSE40 statutory guidance.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_spdx": "CC-BY-4.0",

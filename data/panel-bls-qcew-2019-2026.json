@@ -1,8 +1,8 @@
 {
   "dataset": "2019–2026 51-Jurisdiction Longitudinal Panel: Official BLS QCEW All-Industry SAWW & Construction Payroll Exposure",
   "dataset_id": "panel-bls-qcew-2019-2026",
-  "release_version": "2026.12.4",
-  "schema_version": "2.2.0",
+  "release_version": "2026.12.6",
+  "schema_version": "2.3.0",
   "jurisdiction_count": 51,
   "period_count": 9,
   "periods": [

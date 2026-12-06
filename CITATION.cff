@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these datasets in academic research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
 title: "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets"
-version: "2026.12.5"
-date-released: "2026-12-05"
+version: "2026.12.6"
+date-released: "2026-12-06"
 doi: "10.5281/zenodo.24745495"
 identifiers:
   - type: doi
@@ -10,7 +10,7 @@ identifiers:
     description: "Zenodo Concept DOI (always resolves to the latest version)"
   - type: doi
     value: "10.5281/zenodo.24885412"
-    description: "Zenodo Version DOI for release v2026.12.5"
+    description: "Zenodo Version DOI for prior release v2026.12.5"
   - type: doi
     value: "10.5281/zenodo.24822180"
     description: "Zenodo Version DOI for prior release v2026.12.4"
@@ -23,24 +23,29 @@ type: dataset
 repository-code: "https://github.com/compbond/compbond-open-data"
 url: "https://compbond.com/open-data"
 abstract: >-
-  Publication-grade, strictly First Normal Form (1NF) open empirical dataset
-  suite comprising 10 tables and 879 observations (20 SHA-256 verified files):
-  50 core US workers' compensation occupational class code benchmarks, all 50
-  US states' rating bureaus, primary statutes, ghost policy rules, statutory
-  surety bond limits with hand-audited numeric min/max bounds and notary
-  mandate flags, active 2026 weekly TTD/PPD benefit ceilings with exact
-  published cent precision and spendable/monthly regime flags, 14 core US
-  federal and UK statutory programs (updated through 91 FR 45661), a quarterly
-  BLS QCEW 2026 Q2 SAWW adequacy snapshot (median adequacy 98.2%), a balanced
-  2019–2026 Q2 51-jurisdiction BLS QCEW longitudinal panel (459 rows across 9
-  periods with 40 CIPSEA disclosure-suppressed cells coded null), the verbatim
-  Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions),
-  2021–2025 official BLS SOII occupational injury incidence rates (16 NAICS
-  industries x 5 years), and 25 primary-source 2026 statutory compliance
-  enforcement deadlines, stop-work penalties, and audit/exemption rules across
-  US federal, US state, and UK jurisdictions. Standardized with US Census
-  2-digit FIPS codes, ISO 3166-2 identifiers, 10 Draft 2020-12 JSON Schemas,
-  Frictionless Data Package v2.2.0 metadata, and SHA-256 verification.
+  Publication-grade, harmonized relational open empirical dataset suite
+  comprising 11 tables and 1075 observations (22 SHA-256 verified CSV and JSON
+  files) organized across a transparent four-tier epistemic provenance taxonomy:
+  Tier 1 official U.S. BLS API series — a balanced 2019–2026 Q2 51-jurisdiction
+  BLS QCEW longitudinal panel (459 rows across 9 periods with 40 CIPSEA
+  disclosure-suppressed cells coded null), a quarterly BLS QCEW 2026 Q2 SAWW
+  adequacy snapshot joined on exact-cent TTD caps (median adequacy 98.2%), and
+  2021–2025 official BLS SOII occupational injury incidence rates unified across
+  46 NAICS industries x 5 years (230 rows); Tier 2 primary statutory and
+  regulatory codifications — 50-state rating bureaus and ghost policy rules,
+  50-state surety bond statutory limits with parsed numeric bounds, percentage-
+  based flags, and nullable municipal URLs, active 2026 exact-cent weekly
+  TTD/PPD ceilings and exact-cent scheduled extremity caps, 14 US federal and
+  UK statutory programs (updated through 91 FR 45661), and 25 primary-source
+  2026 compliance enforcement rules standardized with ISO 3166-1 and nullable
+  ISO 3166-2 codes; Tier 3 verbatim official agency benchmark digitization —
+  Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions);
+  and Tier 4 heuristic reference benchmarks & crosswalk — 50 core US workers'
+  compensation class code benchmark ranges and an atomic 1NF many-to-many
+  NAICS-to-class-code bridge table (46 rows). Standardized with US Census
+  2-digit FIPS codes, ISO 3166-1/2 identifiers, 11 Draft 2020-12 JSON Schemas,
+  Frictionless Data Package v2.3.0 metadata with verified primary and foreign
+  keys, standalone open-source BLS collection scripts, and SHA-256 verification.
 authors:
   - family-names: "Yang"
     given-names: "Shuo"

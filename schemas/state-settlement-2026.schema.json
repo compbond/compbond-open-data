@@ -134,9 +134,9 @@
           "thumb_weeks": { "type": "integer", "minimum": 20, "maximum": 200 },
           "index_finger_weeks": { "type": "integer", "minimum": 15, "maximum": 100 },
           "hearing_both_ears_weeks": { "type": "integer", "minimum": 50, "maximum": 400 },
-          "arm_scheduled_max_usd": { "type": "integer", "minimum": 10000, "maximum": 2000000 },
-          "leg_scheduled_max_usd": { "type": "integer", "minimum": 10000, "maximum": 2000000 },
-          "hand_scheduled_max_usd": { "type": "integer", "minimum": 10000, "maximum": 1500000 },
+          "arm_scheduled_max_usd": { "type": "number", "minimum": 10000, "maximum": 2000000 },
+          "leg_scheduled_max_usd": { "type": "number", "minimum": 10000, "maximum": 2000000 },
+          "hand_scheduled_max_usd": { "type": "number", "minimum": 10000, "maximum": 1500000 },
           "impairment_system": {
             "type": "string",
             "enum": [

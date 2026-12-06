@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/naics-class-code-bridge-2026.schema.json",
+  "title": "CompBond 2026 Atomic NAICS-to-Workers' Compensation Class Code Crosswalk Bridge",
+  "description": "Schema validating the atomic 1NF many-to-many relational bridge table decomposing every (naics_code, class_code) link connecting bls-soii-injury-rates-2021-2025 (46 NAICS) to class-codes-2026 (50 core US workers' comp class codes) (CC BY 4.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset",
+    "dataset_id",
+    "release_version",
+    "data_year",
+    "last_verified_iso",
+    "schema_version",
+    "provenance_summary",
+    "license",
+    "license_spdx",
+    "publisher",
+    "publisher_registry",
+    "canonical_page",
+    "repository_url",
+    "disclaimer",
+    "record_count",
+    "fields",
+    "records"
+  ],
+  "properties": {
+    "dataset": { "type": "string", "minLength": 1 },
+    "dataset_id": { "const": "naics-class-code-bridge-2026" },
+    "release_version": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "data_year": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "last_verified_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "provenance_summary": { "type": "string", "minLength": 10 },
+    "license": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+    "license_spdx": { "const": "CC-BY-4.0" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "publisher_registry": { "type": "string", "pattern": "^https://" },
+    "canonical_page": { "type": "string", "pattern": "^https://" },
+    "repository_url": { "type": "string", "pattern": "^https://" },
+    "disclaimer": { "type": "string", "minLength": 10 },
+    "record_count": { "type": "integer", "minimum": 46, "maximum": 46 },
+    "fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "records": {
+      "type": "array",
+      "minItems": 46,
+      "maxItems": 46,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "naics_code",
+          "class_code",
+          "bls_supersector_code",
+          "industry_name",
+          "is_leaf_industry",
+          "class_short_title",
+          "class_category",
+          "mapping_basis",
+          "provenance_tier"
+        ],
+        "properties": {
+          "naics_code": { "type": "string", "pattern": "^[0-9]{3,6}$" },
+          "class_code": { "type": "string", "pattern": "^[0-9]{4}$" },
+          "bls_supersector_code": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+          "industry_name": { "type": "string", "minLength": 5 },
+          "is_leaf_industry": { "type": "boolean" },
+          "class_short_title": { "type": "string", "minLength": 2 },
+          "class_category": {
+            "type": "string",
+            "enum": [
+              "Office & Sales",
+              "Construction & Trades",
+              "Transportation & Logistics",
+              "Services & Hospitality",
+              "Retail & Wholesale",
+              "Healthcare & Professional"
+            ]
+          },
+          "mapping_basis": {
+            "type": "string",
+            "enum": ["direct_trade_match", "sector_alignment"]
+          },
+          "provenance_tier": { "const": "heuristic_crosswalk" }
+        }
+      }
+    }
+  }
+}

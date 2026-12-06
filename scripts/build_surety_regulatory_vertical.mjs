@@ -4,7 +4,7 @@
  * ===============================================================
  * Compiles 2,255 lines of previously unpublished 50-state statutory & operational
  * surety intelligence from CompBond's verified TypeScript modules paired with
- * canonical state/federal bond schedules into four strictly 1NF CSV tables:
+ * canonical state/federal bond schedules into four harmonized relational CSV tables:
  *
  *   1. state-contractor-license-bonds-2026.csv     (50 rows x 28 cols)
  *   2. state-auto-dealer-bonds-dmv-2026.csv        (50 rows x 27 cols)

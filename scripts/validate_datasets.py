@@ -3,23 +3,29 @@
 CompBond Open Data — Publication-Grade Automated Academic Quality & Integrity Validator
 =======================================================================================
 
-Zero-dependency Python 3 verification suite enforcing:
-  1. JSON Schema Draft 2020-12 structural compliance for all 10 datasets (879 records).
-  2. Exact 100% 1NF CSV <-> JSON parity (columns, order, row count, and cell values).
+Zero-dependency Python 3.9+ verification suite enforcing:
+  1. JSON Schema Draft 2020-12 structural compliance for all 11 datasets (1,075 records).
+  2. Exact 100% CSV <-> JSON parity (columns, order, row count, and cell values).
   3. 50-state & 51-jurisdiction (incl. DC FIPS 11) cross-table referential integrity.
   4. Strict actuarial, statutory, and econometric invariants:
      - Bureau governance split (35 NCCI / 11 Independent / 4 Monopolistic = 50).
-     - Settlement exact cents rounding, PPD <= TTD, and scheduled max arithmetic.
-     - Bond min <= max & notary boolean/integer nullability consistency.
+     - Settlement exact cents rounding, PPD <= TTD, and exact-cent scheduled maxes.
+     - BLS SAWW exact-cent statutory_max_ttd_usd parity & adequacy ratio arithmetic.
+     - Bond min <= baseline <= max, percentage-based flag (DE), municipal-null URLs,
+       and notary boolean/integer nullability consistency.
+     - Compliance enforcement ISO 3166-1 / strictly nullable ISO 3166-2 consistency.
      - Oregon DCBS 51-jurisdiction rank monotonicity & 1:1 parity with state-wc-2026.
-     - BLS QCEW balanced panel (51 x 9 = 459) & latest-quarter parity with bls-saww-2026.
-     - BLS SOII OSHA recordkeeping subset identity (DAFW <= DART <= TRC).
+     - BLS QCEW balanced panel (51 x 9 = 459), CIPSEA null coding, and 2026 Q2 parity.
+     - BLS SOII 46-NAICS x 5-yr panel (230 rows, 43 leaf), 1-decimal CSV formatting,
+       OSHA subset identity (DAFW <= DART <= TRC), and dual-FK bridge parity (46 rows).
   5. Scholarly prose hygiene (zero exclamation marks, no leading/trailing whitespace).
-  6. Cryptographic SHA-256 verification for all 20 data files against CHECKSUMS.sha256.
-  7. Frictionless Data Package (datapackage.json) 10-resource schema parity.
+  6. Cryptographic SHA-256 verification for all 22 data files against CHECKSUMS.sha256.
+  7. Frictionless Data Package (datapackage.json) 11-resource schema parity, FULL
+     primaryKey uniqueness (single & composite keys), field uniqueness/required/enum/
+     pattern constraints, and FULL foreignKeys referential integrity.
   8. Cross-document metadata parity (README.md, CITATION.cff, .zenodo.json,
-     datapackage.json, METHODOLOGY.md, CODEBOOK.md) — version, row counts,
-     ORCID attribution, and canonical github.com/compbond/compbond-open-data URLs.
+     datapackage.json, METHODOLOGY.md, CODEBOOK.md) — version, row counts, ORCID,
+     canonical github.com/compbond/compbond-open-data URLs, and zero "strictly 1NF".
 """
 
 from __future__ import annotations
@@ -50,6 +56,7 @@ DATASETS = [
     "oregon-dcbs-wc-rate-ranking-2024",
     "bls-soii-injury-rates-2021-2025",
     "compliance-enforcement-2026",
+    "naics-class-code-bridge-2026",
 ]
 
 STATE_50_DATASETS = [
@@ -73,6 +80,7 @@ EXPECTED_50_STATES = {
 }
 
 EXPECTED_51_JURISDICTIONS = {**EXPECTED_50_STATES, "DC": "11"}
+MUNICIPAL_ONLY_BOND_STATES = {"CO", "IN", "KY", "MO", "NY", "OH", "WY"}
 
 
 class ValidationErrorCollector:
@@ -173,11 +181,14 @@ def values_match(json_val: Any, csv_str: str) -> bool:
 
 def validate_csv_json_parity(
     dataset_id: str, json_payload: dict[str, Any], ec: ValidationErrorCollector
-) -> None:
+) -> list[dict[str, str]]:
     csv_path = DATA_DIR / f"{dataset_id}.csv"
     ec.check(csv_path.exists(), f"{dataset_id}: missing CSV file {csv_path}")
     if not csv_path.exists():
-        return
+        return []
+
+    raw_bytes = csv_path.read_bytes()
+    ec.check(b"\r\n" not in raw_bytes, f"{dataset_id}: CRLF line endings detected (expected LF)")
 
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -203,6 +214,7 @@ def validate_csv_json_parity(
                 ec.add(
                     f"{dataset_id}[{idx}].{col}: CSV/JSON mismatch (json={jrec.get(col)!r} vs csv={crow.get(col)!r})"
                 )
+    return csv_rows
 
 
 def validate_prose_hygiene(dataset_id: str, records: list[dict[str, Any]], ec: ValidationErrorCollector) -> None:
@@ -217,10 +229,15 @@ def validate_prose_hygiene(dataset_id: str, records: list[dict[str, Any]], ec: V
                 )
 
 
-def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: ValidationErrorCollector) -> None:
+def validate_domain_invariants(
+    loaded: dict[str, dict[str, Any]],
+    csv_tables: dict[str, list[dict[str, str]]],
+    ec: ValidationErrorCollector,
+) -> None:
     # 1. Class codes invariants
     cc_recs = loaded["class-codes-2026"]["records"]
-    ec.check(len({r["code"] for r in cc_recs}) == 50, "class-codes-2026: expected 50 unique codes")
+    cc_by_code = {r["code"]: r for r in cc_recs}
+    ec.check(len(cc_by_code) == 50, "class-codes-2026: expected 50 unique codes")
     for r in cc_recs:
         ec.check(
             r["rate_low_per_100"] <= r["benchmark_mid_per_100"] <= r["rate_high_per_100"],
@@ -276,23 +293,46 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
                 f"state-wc[{sc}]: Oregon index drift",
             )
 
-    # 5. State bonds parsed numeric invariants
+    # 5. State bonds parsed numeric invariants (min <= baseline <= max, percentage flag, municipal null URLs)
     for r in loaded["state-bonds-2026"]["records"]:
         sc = r["state_code"]
-        cmin, cmax = r["contractor_bond_min_usd"], r["contractor_bond_max_usd"]
-        if cmin is not None and cmax is not None:
-            ec.check(cmin <= cmax, f"state-bonds[{sc}]: contractor min > max")
-        ec.check(r["dealer_bond_min_usd"] <= r["dealer_bond_max_usd"], f"state-bonds[{sc}]: dealer min > max")
+        cmin, cbase, cmax = r["contractor_bond_min_usd"], r["contractor_bond_baseline_usd"], r["contractor_bond_max_usd"]
+        is_pct = r["is_percentage_based_bond"]
+        ec.check(
+            (cbase is None) == is_pct,
+            f"state-bonds[{sc}]: contractor_bond_baseline_usd nullability != is_percentage_based_bond",
+        )
+        if is_pct:
+            ec.check(cmin is None and cmax is None, f"state-bonds[{sc}]: percentage bond must have min/max=null")
+        else:
+            ec.check(
+                cmin is not None and cmax is not None and cmin <= cbase <= cmax,
+                f"state-bonds[{sc}]: expected min ({cmin}) <= baseline ({cbase}) <= max ({cmax})",
+            )
+        ec.check(
+            r["dealer_bond_min_usd"] <= r["dealer_bond_baseline_usd"] <= r["dealer_bond_max_usd"],
+            f"state-bonds[{sc}]: expected dealer min <= baseline <= max",
+        )
         ec.check(
             (r["notary_bond_usd"] is not None) == r["notary_bond_required"],
             f"state-bonds[{sc}]: notary_bond_usd nullability != notary_bond_required",
         )
+        if sc in MUNICIPAL_ONLY_BOND_STATES:
+            ec.check(
+                r["contractor_board_url"] is None,
+                f"state-bonds[{sc}]: municipal-only jurisdiction must have contractor_board_url=null",
+            )
+        else:
+            ec.check(
+                isinstance(r["contractor_board_url"], str) and r["contractor_board_url"].startswith("https://"),
+                f"state-bonds[{sc}]: statewide jurisdiction missing HTTPS contractor_board_url",
+            )
 
-    # 6. State settlement exact cents & derived scheduled caps
-    settle_ttd: dict[str, int] = {}
+    # 6. State settlement exact cents & exact-cent derived scheduled caps
+    settle_ttd_exact: dict[str, float] = {}
     for r in loaded["state-settlement-2026"]["records"]:
         sc = r["state_code"]
-        settle_ttd[sc] = r["max_weekly_ttd_usd"]
+        settle_ttd_exact[sc] = r["max_weekly_ttd_exact_usd"]
         ec.check(r["max_weekly_ppd_usd"] <= r["max_weekly_ttd_usd"], f"state-settlement[{sc}]: PPD > TTD")
         ec.check(r["max_weekly_ppd_exact_usd"] <= r["max_weekly_ttd_exact_usd"], f"state-settlement[{sc}]: exact PPD > TTD")
         ec.check(
@@ -303,16 +343,28 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
             abs(r["max_weekly_ppd_exact_usd"] - r["max_weekly_ppd_usd"]) <= 0.51,
             f"state-settlement[{sc}]: exact PPD diverges from rounded integer by >$0.51",
         )
-        ec.check(r["arm_scheduled_max_usd"] == r["arm_weeks"] * r["max_weekly_ppd_usd"], f"state-settlement[{sc}]: arm max mismatch")
-        ec.check(r["leg_scheduled_max_usd"] == r["leg_weeks"] * r["max_weekly_ppd_usd"], f"state-settlement[{sc}]: leg max mismatch")
-        ec.check(r["hand_scheduled_max_usd"] == r["hand_weeks"] * r["max_weekly_ppd_usd"], f"state-settlement[{sc}]: hand max mismatch")
+        ec.check(
+            math.isclose(r["arm_scheduled_max_usd"], round(r["arm_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
+            f"state-settlement[{sc}]: arm exact-cent max mismatch",
+        )
+        ec.check(
+            math.isclose(r["leg_scheduled_max_usd"], round(r["leg_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
+            f"state-settlement[{sc}]: leg exact-cent max mismatch",
+        )
+        ec.check(
+            math.isclose(r["hand_scheduled_max_usd"], round(r["hand_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
+            f"state-settlement[{sc}]: hand exact-cent max mismatch",
+        )
 
-    # 7. BLS SAWW 2026 Q1 parity with settlement & 2019-2026 panel
+    # 7. BLS SAWW exact-cent TTD parity with settlement & 2019-2026 Q2 panel
     bls_2026 = {r["state_code"]: r for r in loaded["bls-saww-2026"]["records"]}
     for sc, r in bls_2026.items():
-        ec.check(r["statutory_max_ttd_usd"] == settle_ttd[sc], f"bls-saww[{sc}]: TTD mismatch vs state-settlement-2026")
+        ec.check(
+            math.isclose(r["statutory_max_ttd_usd"], settle_ttd_exact[sc], abs_tol=1e-6),
+            f"bls-saww[{sc}]: statutory_max_ttd_usd ({r['statutory_max_ttd_usd']}) != exact TTD ({settle_ttd_exact[sc]})",
+        )
         expected_ratio = round((r["statutory_max_ttd_usd"] / r["bls_avg_weekly_wage_usd"]) * 100.0, 1)
-        ec.check(math.isclose(r["ttd_cap_to_bls_saww_pct"], expected_ratio, abs_tol=0.11), f"bls-saww[{sc}]: ratio mismatch")
+        ec.check(math.isclose(r["ttd_cap_to_bls_saww_pct"], expected_ratio, abs_tol=1e-6), f"bls-saww[{sc}]: ratio mismatch")
 
     panel_recs = loaded["panel-bls-qcew-2019-2026"]["records"]
     panel_keys = {(r["state_code"], r["period_label"]) for r in panel_recs}
@@ -332,20 +384,20 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
             ):
                 ec.check(
                     r[col] is None,
-                    f"panel-bls-qcew[{sc},{r['year']}]: CIPSEA-suppressed row must have {col}=null",
+                    f"panel-bls-qcew[{sc},{r['period_label']}]: CIPSEA-suppressed row must have {col}=null",
                 )
         else:
             ec.check(
                 r["construction_employment"] is not None and r["construction_employment"] < r["total_covered_employment"],
-                f"panel-bls-qcew[{sc},{r['year']}]: disclosed con emp invalid or >= total",
+                f"panel-bls-qcew[{sc},{r['period_label']}]: disclosed con emp invalid or >= total",
             )
             ec.check(
                 r["construction_wages_usd"] is not None and r["construction_wages_usd"] < r["total_covered_wages_usd"],
-                f"panel-bls-qcew[{sc},{r['year']}]: disclosed con wages invalid or >= total",
+                f"panel-bls-qcew[{sc},{r['period_label']}]: disclosed con wages invalid or >= total",
             )
             ec.check(
                 r["construction_avg_weekly_wage_usd"] is not None and r["construction_avg_weekly_wage_usd"] >= 500,
-                f"panel-bls-qcew[{sc},{r['year']}]: disclosed con avg weekly wage missing or < 500",
+                f"panel-bls-qcew[{sc},{r['period_label']}]: disclosed con avg weekly wage missing or < 500",
             )
         if r["period_label"] == latest_saww_period and sc in bls_2026:
             ec.check(
@@ -353,13 +405,26 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
                 f"panel-bls-qcew[{sc},{latest_saww_period}]: SAWW mismatch vs bls-saww-2026",
             )
 
-    # 8. BLS SOII OSHA recordkeeping hierarchy invariant: DAFW <= DART <= TRC
-    for r in loaded["bls-soii-injury-rates-2021-2025"]["records"]:
+    # 8. BLS SOII 46-NAICS x 5-yr panel + uniform 1-decimal CSV formatting + OSHA hierarchy
+    soii_recs = loaded["bls-soii-injury-rates-2021-2025"]["records"]
+    soii_naics_set = {r["naics_code"] for r in soii_recs}
+    soii_leaf_naics = {r["naics_code"] for r in soii_recs if r["is_leaf_industry"]}
+    ec.check(len(soii_naics_set) == 46, f"bls-soii: expected 46 unique NAICS, got {len(soii_naics_set)}")
+    ec.check(len(soii_leaf_naics) == 43, f"bls-soii: expected 43 leaf NAICS, got {len(soii_leaf_naics)}")
+    for r in soii_recs:
         trc, dart, dafw = r["trc_rate_per_100_fte"], r["dart_rate_per_100_fte"], r["dafw_rate_per_100_fte"]
         if trc is not None and dart is not None:
             ec.check(dart <= trc + 1e-6, f"bls-soii[{r['naics_code']},{r['year']}]: DART ({dart}) > TRC ({trc})")
         if dart is not None and dafw is not None:
             ec.check(dafw <= dart + 1e-6, f"bls-soii[{r['naics_code']},{r['year']}]: DAFW ({dafw}) > DART ({dart})")
+    for idx, crow in enumerate(csv_tables.get("bls-soii-injury-rates-2021-2025", [])):
+        for col in ("trc_rate_per_100_fte", "dart_rate_per_100_fte", "dafw_rate_per_100_fte"):
+            v = crow[col]
+            if v != "":
+                ec.check(
+                    bool(re.fullmatch(r"\d+\.\d", v)),
+                    f"bls-soii.csv[{idx}].{col}: expected uniform 1-decimal format, got {v!r}",
+                )
 
     # 9. Federal & Intl invariants
     fed_recs = loaded["federal-and-intl-statutes-2026"]["records"]
@@ -368,21 +433,39 @@ def validate_domain_invariants(loaded: dict[str, dict[str, Any]], ec: Validation
         if r["statutory_ceiling_amount"] is not None:
             ec.check(r["statutory_ceiling_amount"] >= r["statutory_floor_amount"], f"federal[{r['statute_id']}]: ceiling < floor")
 
-    # 10. Compliance enforcement 2026 invariants (25 rules, FIPS/ISO parity, floor <= ceiling)
+    # 10. Compliance enforcement 2026 invariants (25 rules, ISO 3166-1 & strictly nullable ISO 3166-2)
     comp_recs = loaded["compliance-enforcement-2026"]["records"]
     ec.check(len({r["rule_id"] for r in comp_recs}) == 25, "compliance-enforcement-2026: expected 25 unique rule_ids")
     for r in comp_recs:
         jc = r["jurisdiction_code"]
         if jc in EXPECTED_50_STATES:
             ec.check(r["state_fips"] == EXPECTED_50_STATES[jc], f"compliance[{r['rule_id']}]: FIPS mismatch for {jc}")
+            ec.check(r["iso_3166_1"] == "US", f"compliance[{r['rule_id']}]: state rule must have iso_3166_1='US'")
             ec.check(r["iso_3166_2"] == f"US-{jc}", f"compliance[{r['rule_id']}]: ISO 3166-2 mismatch for {jc}")
         else:
             ec.check(jc in {"US", "GB"}, f"compliance[{r['rule_id']}]: unexpected jurisdiction_code {jc!r}")
             ec.check(r["state_fips"] is None, f"compliance[{r['rule_id']}]: non-state rule must have state_fips=null")
-            ec.check(r["iso_3166_2"] == jc, f"compliance[{r['rule_id']}]: ISO code mismatch for {jc}")
+            ec.check(r["iso_3166_1"] == jc, f"compliance[{r['rule_id']}]: iso_3166_1 mismatch for {jc}")
+            ec.check(r["iso_3166_2"] is None, f"compliance[{r['rule_id']}]: non-state rule must have iso_3166_2=null")
         fl, cl = r["penalty_or_threshold_floor"], r["penalty_or_threshold_ceiling"]
         if fl is not None and cl is not None:
             ec.check(cl >= fl, f"compliance[{r['rule_id']}]: ceiling ({cl}) < floor ({fl})")
+
+    # 11. Atomic NAICS <-> Class Code Bridge dual referential integrity
+    bridge_recs = loaded["naics-class-code-bridge-2026"]["records"]
+    ec.check(len(bridge_recs) == 46, f"naics-class-code-bridge-2026: expected 46 rows, got {len(bridge_recs)}")
+    soii_meta = {r["naics_code"]: r for r in soii_recs}
+    for r in bridge_recs:
+        nc, cc_code = r["naics_code"], r["class_code"]
+        ec.check(nc in soii_meta, f"bridge[{nc},{cc_code}]: naics_code missing from bls-soii-injury-rates-2021-2025")
+        ec.check(cc_code in cc_by_code, f"bridge[{nc},{cc_code}]: class_code missing from class-codes-2026")
+        if nc in soii_meta:
+            ec.check(r["industry_name"] == soii_meta[nc]["industry_name"], f"bridge[{nc},{cc_code}]: industry_name drift")
+            ec.check(r["is_leaf_industry"] == soii_meta[nc]["is_leaf_industry"], f"bridge[{nc},{cc_code}]: is_leaf_industry drift")
+            ec.check(r["bls_supersector_code"] == soii_meta[nc]["bls_supersector_code"], f"bridge[{nc},{cc_code}]: supersector drift")
+        if cc_code in cc_by_code:
+            ec.check(r["class_short_title"] == cc_by_code[cc_code]["short_title"], f"bridge[{nc},{cc_code}]: class_short_title drift")
+            ec.check(r["class_category"] == cc_by_code[cc_code]["category"], f"bridge[{nc},{cc_code}]: class_category drift")
 
 
 def validate_checksums(ec: ValidationErrorCollector) -> int:
@@ -406,7 +489,18 @@ def validate_checksums(ec: ValidationErrorCollector) -> int:
     return len(lines)
 
 
-def validate_datapackage(loaded: dict[str, dict[str, Any]], ec: ValidationErrorCollector) -> None:
+def _as_key_list(val: str | list[str]) -> list[str]:
+    return [val] if isinstance(val, str) else list(val)
+
+
+def validate_datapackage(
+    loaded: dict[str, dict[str, Any]],
+    csv_tables: dict[str, list[dict[str, str]]],
+    ec: ValidationErrorCollector,
+) -> None:
+    """Enforce full Frictionless Tabular Data Package validation: resource parity,
+    field list parity, primaryKey non-null & uniqueness, field constraints (required,
+    unique, enum, pattern), and foreignKeys referential integrity."""
     ec.check(DATAPACKAGE_PATH.exists(), "Missing datapackage.json")
     if not DATAPACKAGE_PATH.exists():
         return
@@ -414,22 +508,91 @@ def validate_datapackage(loaded: dict[str, dict[str, Any]], ec: ValidationErrorC
     resources = dp.get("resources", [])
     ec.check(len(resources) == len(DATASETS), f"datapackage.json: expected {len(DATASETS)} resources, got {len(resources)}")
     by_name = {res["name"]: res for res in resources}
+
     for ds_id in DATASETS:
         res = by_name.get(ds_id)
         ec.check(res is not None, f"datapackage.json: missing resource {ds_id}")
         if not res:
             continue
         ec.check((ROOT / res["path"]).exists(), f"datapackage.json: missing file {res['path']}")
-        dp_fields = [f["name"] for f in res.get("schema", {}).get("fields", [])]
+        schema = res.get("schema", {})
+        fields = schema.get("fields", [])
+        dp_fields = [f["name"] for f in fields]
         ec.check(
             dp_fields == loaded[ds_id]["fields"],
             f"datapackage.json[{ds_id}]: schema fields mismatch ({len(dp_fields)} vs {len(loaded[ds_id]['fields'])})",
         )
 
+        # 1. Primary Key uniqueness & non-nullability (prevents duplicate PK bugs like panel-bls-qcew)
+        pk_spec = schema.get("primaryKey")
+        if pk_spec:
+            pk_cols = _as_key_list(pk_spec)
+            seen_pk: set[tuple[Any, ...]] = set()
+            dup_count = 0
+            null_count = 0
+            for idx, rec in enumerate(loaded[ds_id]["records"]):
+                tup = tuple(rec.get(c) for c in pk_cols)
+                if any(v is None or v == "" for v in tup):
+                    null_count += 1
+                elif tup in seen_pk:
+                    dup_count += 1
+                else:
+                    seen_pk.add(tup)
+            ec.check(null_count == 0, f"datapackage.json[{ds_id}]: {null_count} null primaryKey {pk_cols} value(s)")
+            ec.check(dup_count == 0, f"datapackage.json[{ds_id}]: {dup_count} duplicate primaryKey {pk_cols} tuple(s)")
+
+            # Also verify on CSV strings
+            csv_seen = {tuple(row[c] for c in pk_cols) for row in csv_tables.get(ds_id, [])}
+            ec.check(
+                len(csv_seen) == len(csv_tables.get(ds_id, [])),
+                f"datapackage.json[{ds_id}]: CSV primaryKey {pk_cols} uniqueness failed",
+            )
+
+        # 2. Field constraints (required, unique, enum, pattern)
+        for fspec in fields:
+            fname = fspec["name"]
+            cons = fspec.get("constraints", {})
+            vals = [rec.get(fname) for rec in loaded[ds_id]["records"]]
+            if cons.get("required"):
+                missing = sum(1 for v in vals if v is None or v == "")
+                ec.check(missing == 0, f"datapackage.json[{ds_id}].{fname}: required field has {missing} null/empty value(s)")
+            if cons.get("unique"):
+                non_null = [v for v in vals if v is not None]
+                ec.check(len(non_null) == len(set(non_null)), f"datapackage.json[{ds_id}].{fname}: unique constraint violated")
+            if "enum" in cons:
+                bad_enum = [v for v in vals if v is not None and v not in cons["enum"]]
+                ec.check(not bad_enum, f"datapackage.json[{ds_id}].{fname}: enum constraint failed on {bad_enum[:3]}")
+            if "pattern" in cons:
+                pat = re.compile(cons["pattern"])
+                bad_pat = [v for v in vals if isinstance(v, str) and not pat.search(v)]
+                ec.check(not bad_pat, f"datapackage.json[{ds_id}].{fname}: pattern {cons['pattern']} failed on {bad_pat[:3]}")
+
+        # 3. Foreign Keys referential integrity
+        for fk in schema.get("foreignKeys", []):
+            src_cols = _as_key_list(fk["fields"])
+            ref_ds = fk["reference"]["resource"]
+            ref_cols = _as_key_list(fk["reference"]["fields"])
+            ec.check(ref_ds in loaded, f"datapackage.json[{ds_id}]: foreignKey target resource {ref_ds!r} not found")
+            if ref_ds not in loaded:
+                continue
+            ref_keys = {tuple(r.get(c) for c in ref_cols) for r in loaded[ref_ds]["records"]}
+            orphans = 0
+            for rec in loaded[ds_id]["records"]:
+                tup = tuple(rec.get(c) for c in src_cols)
+                if all(v is None for v in tup):
+                    continue
+                if tup not in ref_keys:
+                    orphans += 1
+            ec.check(
+                orphans == 0,
+                f"datapackage.json[{ds_id}]: {orphans} foreignKey orphan(s) for {src_cols} -> {ref_ds}.{ref_cols}",
+            )
+
 
 def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErrorCollector) -> None:
     """Enforce cross-document parity so README, CITATION.cff, .zenodo.json, datapackage.json,
-    METHODOLOGY.md, and CODEBOOK.md can never drift on version, row counts, ORCID, or repo URL."""
+    METHODOLOGY.md, and CODEBOOK.md can never drift on version, row counts, ORCID, repo URL,
+    or legacy 'strictly 1NF' / private-script claims."""
     dp = json.loads(DATAPACKAGE_PATH.read_text(encoding="utf-8"))
     version = dp.get("version", "")
     total_rows = sum(loaded[d]["record_count"] for d in DATASETS)
@@ -443,6 +606,7 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
     ec.check(bool(re.fullmatch(r"20\d{2}\.\d{2}\.\d+", version)), f"datapackage.json: invalid version {version!r}")
     ec.check(f"{total_rows} observations" in dp.get("description", ""), f"datapackage.json: description missing '{total_rows} observations'")
     ec.check(f"{panel_rows} rows" in dp.get("description", ""), f"datapackage.json: description missing '{panel_rows} rows'")
+    ec.check("strictly 1nf" not in dp.get("description", "").lower(), "datapackage.json: legacy 'strictly 1NF' claim found")
 
     # CITATION.cff parity
     cff_path = ROOT / "CITATION.cff"
@@ -455,6 +619,7 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
         ec.check("https://orcid.org/0009-0006-5709-4716" in cff, "CITATION.cff: missing author ORCID URL")
         ec.check("https://github.com/compbond/compbond-open-data" in cff, "CITATION.cff: missing canonical org URL")
         ec.check("Re-Min/compbond-open-data" not in cff, "CITATION.cff: legacy Re-Min URL found")
+        ec.check("strictly first normal form" not in cff.lower(), "CITATION.cff: legacy 'strictly First Normal Form' claim found")
 
     # .zenodo.json parity
     zen_path = ROOT / ".zenodo.json"
@@ -468,6 +633,7 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
         ec.check(f"{panel_rows} rows" in desc, f".zenodo.json: description missing '{panel_rows} rows'")
         ec.check(f"{suppressed_count} suppressed cells" in desc, f".zenodo.json: description missing '{suppressed_count} suppressed cells'")
         ec.check(latest_saww_period in desc, f".zenodo.json: description missing latest BLS period '{latest_saww_period}'")
+        ec.check("strictly first normal form" not in desc.lower(), ".zenodo.json: legacy 'strictly First Normal Form' claim found")
         creators = zen.get("creators", [])
         ec.check(
             bool(creators) and bool(re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", creators[0].get("orcid", ""))),
@@ -484,8 +650,9 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
         ec.check(f"{total_rows} observations" in readme, f"README.md: missing '{total_rows} observations'")
         ec.check(f"({panel_rows} Rows)" in readme or f", {panel_rows} Rows)" in readme, f"README.md: missing panel row count {panel_rows}")
         ec.check("Re-Min/compbond-open-data" not in readme, "README.md: legacy Re-Min URL found")
+        ec.check("strictly **first normal form" not in readme.lower(), "README.md: legacy 'strictly First Normal Form' claim found")
 
-    # METHODOLOGY.md & CODEBOOK.md parity
+    # METHODOLOGY.md & CODEBOOK.md parity + open-source collector existence
     for doc_name in ("METHODOLOGY.md", "CODEBOOK.md"):
         doc_path = ROOT / doc_name
         if doc_path.exists():
@@ -493,6 +660,11 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
             ec.check(f"v{version}" in txt, f"{doc_name}: missing version v{version}")
             ec.check(f"{total_rows} observations" in txt, f"{doc_name}: missing '{total_rows} observations'")
             ec.check("Re-Min/compbond-open-data" not in txt, f"{doc_name}: legacy Re-Min URL found")
+            ec.check("compbond/scripts/build-bls-panel.mjs" not in txt, f"{doc_name}: private repo script reference found")
+            ec.check("strictly **first normal form" not in txt.lower(), f"{doc_name}: legacy 'strictly First Normal Form' claim found")
+
+    for collector in ("scripts/fetch_bls_qcew_panel.mjs", "scripts/fetch_bls_soii_rates.mjs"):
+        ec.check((ROOT / collector).exists(), f"Missing standalone public BLS collector: {collector}")
 
     # Canonical repository_url & schema $id check
     for ds_id in DATASETS:
@@ -509,6 +681,7 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
 def main() -> int:
     ec = ValidationErrorCollector()
     loaded: dict[str, dict[str, Any]] = {}
+    csv_tables: dict[str, list[dict[str, str]]] = {}
 
     for ds_id in DATASETS:
         json_path = DATA_DIR / f"{ds_id}.json"
@@ -523,12 +696,12 @@ def main() -> int:
         loaded[ds_id] = payload
 
         validate_against_schema(payload, schema, ds_id, ec)
-        validate_csv_json_parity(ds_id, payload, ec)
+        csv_tables[ds_id] = validate_csv_json_parity(ds_id, payload, ec)
         validate_prose_hygiene(ds_id, payload.get("records", []), ec)
 
     if len(loaded) == len(DATASETS):
-        validate_domain_invariants(loaded, ec)
-        validate_datapackage(loaded, ec)
+        validate_domain_invariants(loaded, csv_tables, ec)
+        validate_datapackage(loaded, csv_tables, ec)
         validate_metadata_sync(loaded, ec)
 
     checksum_count = validate_checksums(ec)
@@ -542,9 +715,10 @@ def main() -> int:
     total_rows = sum(loaded[d]["record_count"] for d in DATASETS)
     print(
         f"ALL CHECKS PASSED: {len(DATASETS)} datasets ({total_rows} records), "
-        f"100% CSV<->JSON 1NF parity, 50-state & 51-jurisdiction FIPS referential integrity, "
-        f"Oregon DCBS & BLS QCEW/SOII empirical invariants, Draft 2020-12 JSON Schema compliance, "
-        f"datapackage.json + cross-doc metadata parity, and {checksum_count} SHA-256 digests verified."
+        f"100% CSV<->JSON parity, Frictionless PK/FK uniqueness & referential integrity, "
+        f"50-state & 51-jurisdiction FIPS/ISO integrity, exact-cent arithmetic, "
+        f"Oregon DCBS & BLS QCEW/SOII (46 NAICS) invariants, Draft 2020-12 JSON Schemas, "
+        f"cross-doc metadata parity, and {checksum_count} SHA-256 digests verified."
     )
     return 0
 

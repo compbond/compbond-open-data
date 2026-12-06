@@ -2,8 +2,8 @@
   "profile": "tabular-data-package",
   "name": "compbond-open-data",
   "title": "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Academic Open Datasets",
-  "description": "Publication-grade, strictly 1NF CC BY 4.0 empirical datasets spanning 10 tables (879 observations): 50 US workers' compensation class code benchmarks, all 50 states' rating bureaus, statutes, ghost policy rules, surety bond statutory limits with parsed numeric bounds, active 2026 TTD/PPD exact-cent benefit ceilings, 14 US federal & UK statutory programs, a quarterly BLS QCEW 2026 Q2 SAWW snapshot, a balanced 2019–2026 Q2 51-jurisdiction BLS QCEW longitudinal panel (459 rows across 9 periods), the verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions), 2021–2025 official BLS SOII occupational injury incidence rates (16 NAICS × 5 years), and 25 verified 2026 US federal, state, and UK compliance enforcement & penalty rules — standardized with US Census FIPS codes, ISO 3166-2 identifiers, Draft 2020-12 JSON Schemas, and SHA-256 verification.",
-  "version": "2026.12.5",
+  "description": "Publication-grade, harmonized relational CC BY 4.0 empirical datasets spanning 11 tables (1075 observations) across a four-tier epistemic provenance taxonomy: Tier 1 official U.S. BLS APIs — a balanced 2019–2026 Q2 51-jurisdiction BLS QCEW longitudinal panel (459 rows across 9 periods with 40 CIPSEA null cells), a quarterly BLS QCEW 2026 Q2 SAWW snapshot joined on exact-cent TTD caps, and 2021–2025 official BLS SOII occupational injury incidence rates unified across 46 NAICS industries x 5 years (230 rows); Tier 2 primary statutory codifications — 50-state rating bureaus and ghost policy rules, 50-state surety bond limits with parsed numeric bounds, percentage-based flags, and nullable municipal URLs, active 2026 exact-cent weekly TTD/PPD ceilings and scheduled limb maximums, 14 US federal & UK statutory programs (through 91 FR 45661), and 25 verified 2026 compliance enforcement rules standardized with ISO 3166-1 and nullable ISO 3166-2 codes; Tier 3 verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions); and Tier 4 heuristic reference benchmarks — 50 core US workers' comp class code benchmark ranges and an atomic 1NF NAICS-to-class-code bridge table (46 rows) — standardized with US Census FIPS codes, 11 Draft 2020-12 JSON Schemas, verified primary and foreign keys, and SHA-256 verification.",
+  "version": "2026.12.6",
   "homepage": "https://compbond.com/methodology",
   "id": "https://doi.org/10.5281/zenodo.24745495",
   "created": "2026-12-01",
@@ -475,7 +475,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "2026 50-State US Surety Bond Statutory Limits, Parsed Numeric Bounds & Agency Forms",
-      "description": "50-state statutory contractor license, auto dealer, bonded vehicle title, and notary surety bond requirements with primary enabling statutes, official DMV/licensing board form numbers, and hand-audited parsed numeric min/max bounds and notary mandate flags.",
+      "description": "Tier 2 50-state statutory contractor license, auto dealer, bonded vehicle title, and notary surety bond requirements with primary enabling statutes, official DMV/licensing board form numbers, parsed numeric min/max/baseline bounds, percentage-based bond flag (DE), nullable municipal board URLs, and notary mandate flags.",
       "schema": {
         "primaryKey": "state_code",
         "foreignKeys": [
@@ -587,7 +587,7 @@
             "name": "contractor_bond_baseline_usd",
             "type": "integer",
             "constraints": {
-              "required": true,
+              "required": false,
               "minimum": 1000
             }
           },
@@ -615,6 +615,13 @@
             }
           },
           {
+            "name": "is_percentage_based_bond",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
             "name": "contractor_board",
             "type": "string",
             "constraints": {
@@ -626,7 +633,7 @@
             "type": "string",
             "format": "uri",
             "constraints": {
-              "required": true
+              "required": false
             }
           },
           {
@@ -793,7 +800,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "2026 50-State US Workers' Compensation Exact-Cent Weekly Caps & Body-Part PPD Schedules",
-      "description": "Active 2026 statutory TTD/PPD weekly maximums (both rounded integer and exact published cent precision), wage-base classification (gross AWW vs. spendable after-tax), monthly-converted flags (AZ, NV, WA, WY), effective rate windows, waiting periods, 8 scheduled limb/sensory week schedules, derived extremity ceilings, claim deadlines, and attorney fee caps across all 50 states.",
+      "description": "Tier 2 active 2026 statutory TTD/PPD weekly maximums (both rounded integer and exact published cent precision), wage-base classification (gross AWW vs. spendable after-tax), monthly-converted flags (AZ, NV, WA, WY), effective rate windows, waiting periods, 8 scheduled limb/sensory week schedules, exact-cent derived extremity ceilings, claim deadlines, and attorney fee caps across all 50 states.",
       "schema": {
         "primaryKey": "state_code",
         "foreignKeys": [
@@ -1023,21 +1030,21 @@
           },
           {
             "name": "arm_scheduled_max_usd",
-            "type": "integer",
+            "type": "number",
             "constraints": {
               "required": true
             }
           },
           {
             "name": "leg_scheduled_max_usd",
-            "type": "integer",
+            "type": "number",
             "constraints": {
               "required": true
             }
           },
           {
             "name": "hand_scheduled_max_usd",
-            "type": "integer",
+            "type": "number",
             "constraints": {
               "required": true
             }
@@ -1118,7 +1125,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "2026 US Federal & UK Statutory Surety Bond, Tax, WCMSA & Compulsory EL Thresholds",
-      "description": "Normalized reference table of 9 exact US federal and UK statutory programs: ERISA Section 412 (standard & employer securities), FMCSA BMC-84 & BMC-85, Federal Miller Act, US CBP Activity Code 1 Continuous Bond, IRC § 104(a)(1), CMS WCMSA thresholds, and UK Employers' Liability Compulsory Insurance Act 1969.",
+      "description": "Tier 2 normalized reference table of 14 exact US federal and UK statutory programs: ERISA Section 412 (standard, employer securities & 5% NQA bond audit waiver), FMCSA BMC-84 & BMC-85 (updated through 91 FR 45661), SBA Surety Bond Guarantee, Federal Miller Act, Davis-Bacon ERISA fringe rule, US CBP Activity Code 1 & 15-day cure, IRC § 104(a)(1), CMS WCMSA thresholds, and UK Employers' Liability Compulsory Insurance Act 1969 & sole-director exemption.",
       "schema": {
         "primaryKey": "statute_id",
         "fields": [
@@ -1255,7 +1262,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "2026 50-State Official BLS QCEW Average Weekly Wage (SAWW) & Statutory TTD Cap Adequacy Ratio",
-      "description": "Quarterly synced U.S. Bureau of Labor Statistics QCEW Total Covered (Industry 10) Average Weekly Wages across all 50 US states joined by US Census FIPS against CompBond active 2026 statutory TTD caps.",
+      "description": "Tier 1 quarterly synced U.S. Bureau of Labor Statistics QCEW 2026 Q2 Total Covered (Industry 10) Average Weekly Wages across all 50 US states joined by US Census FIPS against CompBond active 2026 exact-cent statutory TTD caps.",
       "schema": {
         "primaryKey": "state_code",
         "foreignKeys": [
@@ -1375,7 +1382,7 @@
           },
           {
             "name": "statutory_max_ttd_usd",
-            "type": "integer",
+            "type": "number",
             "constraints": {
               "required": true
             }
@@ -1432,7 +1439,7 @@
       "schema": {
         "primaryKey": [
           "state_code",
-          "year"
+          "period_label"
         ],
         "foreignKeys": [
           {
@@ -1818,8 +1825,8 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "title": "BLS SOII 2021–2025 Nonfatal Occupational Injury & Illness Incidence Rates by Industry (16 NAICS × 5 Years)",
-      "description": "Official U.S. Bureau of Labor Statistics Survey of Occupational Injuries and Illnesses (SOII) Private Industry (area=100) TRC, DART, and DAFW incidence rates per 100 full-time equivalent (FTE) workers across 16 core NAICS industries (2021–2025), mapped to CompBond's 4-digit workers' compensation class codes with exact official BLS Series IDs.",
+      "title": "BLS SOII 2021–2025 Nonfatal Occupational Injury & Illness Incidence Rates by Industry (46 NAICS × 5 Years)",
+      "description": "Tier 1 official U.S. Bureau of Labor Statistics Survey of Occupational Injuries and Illnesses (SOII) Private Industry (area=100) TRC, DART, and DAFW incidence rates per 100 full-time equivalent (FTE) workers unified across 46 NAICS industries (43 mutually exclusive leaf industries + 3 parent benchmarks, 2021–2025) with exact official BLS Series IDs. Join via naics-class-code-bridge-2026 for atomic 1NF linkage to class-codes-2026.",
       "schema": {
         "primaryKey": [
           "naics_code",
@@ -1834,11 +1841,25 @@
             }
           },
           {
+            "name": "is_leaf_industry",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
             "name": "bls_supersector_code",
             "type": "string",
             "constraints": {
               "required": true,
               "pattern": "^[A-Z0-9]{3}$"
+            }
+          },
+          {
+            "name": "supersector_name",
+            "type": "string",
+            "constraints": {
+              "required": true
             }
           },
           {
@@ -1956,7 +1977,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "2026 US Federal, State & UK Workers' Comp, Surety Bond & Audit Enforcement Rules (25 Rules)",
-      "description": "Normalized 1NF table of 25 primary-source 2026 statutory enforcement deadlines, penalty schedules, stop-work orders, and audit/exemption rules across US federal CFR schedules (49 CFR § 387.307, 29 CFR § 2520.104-46, 19 CFR § 113.13, 13 CFR Part 115), key US states (CA, FL, NY, TX, WA, OH), NCCI endorsements, and UK HSE/HMRC mandates.",
+      "description": "Tier 2 harmonized relational table of 25 primary-source 2026 statutory enforcement deadlines, penalty schedules, stop-work orders, and audit/exemption rules across US federal CFR schedules (49 CFR § 387.307, 29 CFR § 2520.104-46, 19 CFR § 113.13, 13 CFR Part 115), key US states (CA, FL, NY, TX, WA, OH), NCCI endorsements, and UK HSE/HMRC mandates, standardized with ISO 3166-1 country codes and strictly nullable ISO 3166-2 subdivision codes.",
       "schema": {
         "primaryKey": "rule_id",
         "fields": [
@@ -1985,10 +2006,22 @@
             }
           },
           {
+            "name": "iso_3166_1",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "US",
+                "GB"
+              ]
+            }
+          },
+          {
             "name": "iso_3166_2",
             "type": "string",
             "constraints": {
-              "required": true
+              "required": false,
+              "pattern": "^US-[A-Z]{2}$"
             }
           },
           {
@@ -2107,6 +2140,114 @@
             "format": "uri",
             "constraints": {
               "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "naics-class-code-bridge-2026",
+      "profile": "tabular-data-resource",
+      "path": "data/naics-class-code-bridge-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "2026 Atomic NAICS-to-Workers' Compensation Class Code Crosswalk Bridge (46 Pairs)",
+      "description": "Tier 4 atomic First Normal Form (1NF) many-to-many relational bridge decomposing every validated (naics_code, class_code) link between bls-soii-injury-rates-2021-2025 (46 NAICS) and class-codes-2026 (50 core US workers' compensation class codes) with strict foreign-key referential integrity.",
+      "schema": {
+        "primaryKey": [
+          "naics_code",
+          "class_code"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "class_code",
+            "reference": {
+              "resource": "class-codes-2026",
+              "fields": "code"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "name": "naics_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{3,6}$"
+            }
+          },
+          {
+            "name": "class_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{4}$"
+            }
+          },
+          {
+            "name": "bls_supersector_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "pattern": "^[A-Z0-9]{3}$"
+            }
+          },
+          {
+            "name": "industry_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_leaf_industry",
+            "type": "boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "class_short_title",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "class_category",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Office & Sales",
+                "Construction & Trades",
+                "Transportation & Logistics",
+                "Services & Hospitality",
+                "Retail & Wholesale",
+                "Healthcare & Professional"
+              ]
+            }
+          },
+          {
+            "name": "mapping_basis",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "direct_trade_match",
+                "sector_alignment"
+              ]
+            }
+          },
+          {
+            "name": "provenance_tier",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "heuristic_crosswalk"
+              ]
             }
           }
         ]

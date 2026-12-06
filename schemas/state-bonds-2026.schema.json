@@ -43,8 +43,8 @@
     "fields": {
       "type": "array",
       "items": { "type": "string" },
-      "minItems": 36,
-      "maxItems": 36
+      "minItems": 37,
+      "maxItems": 37
     },
     "records": {
       "type": "array",
@@ -68,6 +68,7 @@
           "contractor_bond_min_usd",
           "contractor_bond_max_usd",
           "contractor_is_tiered",
+          "is_percentage_based_bond",
           "contractor_board",
           "contractor_board_url",
           "dealer_statute",
@@ -121,12 +122,13 @@
           },
           "contractor_statute": { "type": "string", "minLength": 4 },
           "contractor_bond_amount": { "type": "string", "minLength": 3 },
-          "contractor_bond_baseline_usd": { "type": "integer", "minimum": 1000, "maximum": 1000000 },
+          "contractor_bond_baseline_usd": { "type": ["integer", "null"], "minimum": 1000, "maximum": 1000000 },
           "contractor_bond_min_usd": { "type": ["integer", "null"], "minimum": 1000, "maximum": 1000000 },
           "contractor_bond_max_usd": { "type": ["integer", "null"], "minimum": 1000, "maximum": 1000000 },
           "contractor_is_tiered": { "type": "boolean" },
+          "is_percentage_based_bond": { "type": "boolean" },
           "contractor_board": { "type": "string", "minLength": 3 },
-          "contractor_board_url": { "type": "string", "pattern": "^https://" },
+          "contractor_board_url": { "type": ["string", "null"], "pattern": "^https://" },
           "dealer_statute": { "type": "string", "minLength": 4 },
           "dealer_bond_form": { "type": "string", "minLength": 3 },
           "dealer_bond_amount": { "type": "string", "minLength": 3 },

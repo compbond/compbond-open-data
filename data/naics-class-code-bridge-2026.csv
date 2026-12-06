@@ -1,0 +1,47 @@
+naics_code,class_code,bls_supersector_code,industry_name,is_leaf_industry,class_short_title,class_category,mapping_basis,provenance_tier
+111,0042,NRM,Crop Production (Agriculture),true,Landscaping & Lawn Care,Construction & Trades,sector_alignment,heuristic_crosswalk
+2361,5403,CON,Residential Building Construction,true,Commercial Carpentry,Construction & Trades,direct_trade_match,heuristic_crosswalk
+2361,5645,CON,Residential Building Construction,true,Residential Carpentry,Construction & Trades,direct_trade_match,heuristic_crosswalk
+2362,5403,CON,Nonresidential Building Construction,true,Commercial Carpentry,Construction & Trades,direct_trade_match,heuristic_crosswalk
+2362,5606,CON,Nonresidential Building Construction,true,Construction Executive / PM,Construction & Trades,direct_trade_match,heuristic_crosswalk
+237,5506,CON,Heavy and Civil Engineering Construction,true,Asphalt & Road Paving,Construction & Trades,sector_alignment,heuristic_crosswalk
+238,5183,CON,Specialty Trade Contractors,false,Plumbing Contractors,Construction & Trades,sector_alignment,heuristic_crosswalk
+238,5190,CON,Specialty Trade Contractors,false,Electrical Contractors,Construction & Trades,sector_alignment,heuristic_crosswalk
+238,5551,CON,Specialty Trade Contractors,false,Roofing Contractors,Construction & Trades,sector_alignment,heuristic_crosswalk
+2381,5022,CON,"Foundation, Structure, and Building Exterior Contractors",false,Masonry & Brickwork,Construction & Trades,sector_alignment,heuristic_crosswalk
+2381,5551,CON,"Foundation, Structure, and Building Exterior Contractors",false,Roofing Contractors,Construction & Trades,sector_alignment,heuristic_crosswalk
+238110,5221,CON,Poured Concrete Foundation and Structure Contractors,true,Flatwork Concrete,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238140,5022,CON,Masonry Contractors,true,Masonry & Brickwork,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238160,5551,CON,Roofing Contractors,true,Roofing Contractors,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238210,5190,CON,Electrical Contractors and Other Wiring Installation,true,Electrical Contractors,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238220,5183,CON,"Plumbing, Heating, and Air-Conditioning Contractors",true,Plumbing Contractors,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238220,5537,CON,"Plumbing, Heating, and Air-Conditioning Contractors",true,HVAC Contractors,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238310,5445,CON,Drywall and Insulation Contractors,true,Drywall & Sheetrock,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238320,5474,CON,Painting and Wall Covering Contractors,true,Painting Contractors,Construction & Trades,direct_trade_match,heuristic_crosswalk
+238910,6217,CON,Site Preparation Contractors,true,Excavation & Grading,Construction & Trades,direct_trade_match,heuristic_crosswalk
+423,8018,TTU,"Merchant Wholesalers, Durable Goods",true,Wholesale & E-Commerce Fulfillment,Retail & Wholesale,sector_alignment,heuristic_crosswalk
+423,8292,TTU,"Merchant Wholesalers, Durable Goods",true,3PL & Storage Warehouses,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+424,7380,TTU,"Merchant Wholesalers, Nondurable Goods",true,Commercial Delivery Drivers,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+424,8018,TTU,"Merchant Wholesalers, Nondurable Goods",true,Wholesale & E-Commerce Fulfillment,Retail & Wholesale,sector_alignment,heuristic_crosswalk
+444,8232,TTU,Building Material and Garden Equipment Dealers,true,Lumber & Building Supply,Retail & Wholesale,sector_alignment,heuristic_crosswalk
+4451,8006,TTU,Grocery and Convenience Retailers,true,Grocery & Convenience Stores,Retail & Wholesale,direct_trade_match,heuristic_crosswalk
+484,7219,TTU,Truck Transportation,true,Commercial Trucking,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+484,7380,TTU,Truck Transportation,true,Commercial Delivery Drivers,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+492,7219,TTU,Couriers and Messengers,true,Commercial Trucking,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+492,7380,TTU,Couriers and Messengers,true,Commercial Delivery Drivers,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+493,8292,TTU,Warehousing and Storage,true,3PL & Storage Warehouses,Transportation & Logistics,sector_alignment,heuristic_crosswalk
+522,8742,FIA,Credit Intermediation and Related Activities,true,Outside Sales,Office & Sales,sector_alignment,heuristic_crosswalk
+522,8810,FIA,Credit Intermediation and Related Activities,true,Clerical Office,Office & Sales,sector_alignment,heuristic_crosswalk
+541,8803,PBS,"Professional, Scientific, and Technical Services",true,CPA & Accounting Firms,Healthcare & Professional,sector_alignment,heuristic_crosswalk
+541,8810,PBS,"Professional, Scientific, and Technical Services",true,Clerical Office,Office & Sales,sector_alignment,heuristic_crosswalk
+541,8820,PBS,"Professional, Scientific, and Technical Services",true,Law Firms & Attorneys,Healthcare & Professional,sector_alignment,heuristic_crosswalk
+561720,9014,PBS,Janitorial Services,true,Janitorial & Cleaning,Services & Hospitality,direct_trade_match,heuristic_crosswalk
+561730,0042,PBS,Landscaping Services,true,Landscaping & Lawn Care,Construction & Trades,direct_trade_match,heuristic_crosswalk
+561730,9102,PBS,Landscaping Services,true,Parks & Golf Grounds,Services & Hospitality,direct_trade_match,heuristic_crosswalk
+621,8832,EHS,Ambulatory Health Care Services,true,Medical Clinics & Doctors,Healthcare & Professional,sector_alignment,heuristic_crosswalk
+6231,8829,EHS,Nursing Care Facilities (Skilled Nursing),true,Nursing & Assisted Living,Healthcare & Professional,direct_trade_match,heuristic_crosswalk
+6233,8829,EHS,Continuing Care Retirement Communities and Assisted Living,true,Nursing & Assisted Living,Healthcare & Professional,direct_trade_match,heuristic_crosswalk
+721,9052,LEH,Accommodation (Hotels and Motels),true,Hotels & Motels,Services & Hospitality,sector_alignment,heuristic_crosswalk
+722511,9079,LEH,Full-Service Restaurants,true,Restaurants & Cafes,Services & Hospitality,direct_trade_match,heuristic_crosswalk
+722513,9079,LEH,Limited-Service Restaurants,true,Restaurants & Cafes,Services & Hospitality,direct_trade_match,heuristic_crosswalk
+8111,8380,OTS,Automotive Repair and Maintenance,true,Auto Repair Shops,Services & Hospitality,direct_trade_match,heuristic_crosswalk

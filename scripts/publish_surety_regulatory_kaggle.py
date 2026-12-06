@@ -250,7 +250,7 @@ def build_description() -> str:
 
 ## Abstract & Research Scope
 
-This research-grade relational dataset provides the **first open, strictly First Normal Form (1NF), SHA-256 verified 50-state regulatory database of U.S. commercial surety bonds, contractor licensing, motor vehicle dealer bonding, DMV bonded vehicle titles, and federal commercial surety statutes (`168` rows · `106` fully documented columns across `4` CSV tables)**.
+This research-grade relational dataset provides the **first open, harmonized relational, SHA-256 verified 50-state regulatory database of U.S. commercial surety bonds, contractor licensing, motor vehicle dealer bonding, DMV bonded vehicle titles, and federal commercial surety statutes (`168` rows · `106` fully documented columns across `4` CSV tables)**.
 
 Every state record carries standardized **2-digit U.S. Census FIPS (`01`–`56`)**, **ISO 3166-2 (`US-AL`–`US-WY`)**, and **Census Region / Division** keys for one-line joins in SQL, DuckDB, Python (`pandas`/`polars`), or R (`tidyverse`) with Census, BLS QCEW, or municipal permit microdata.
 

@@ -4,12 +4,12 @@ CompBond Academic Vertical Package #2 — QA Auditor & Econometric Reproduction 
 ====================================================================================
 Dataset : US Workplace Safety, Wages & OSHA Injury Panel (2019-2026)
 Slug    : compbond/us-workplace-safety-wages-osha-panel
-DOI     : https://doi.org/10.5281/zenodo.24745495 (v2: 10.5281/zenodo.24822180)
+DOI     : https://doi.org/10.5281/zenodo.24745495 (Concept DOI — resolves to latest release)
 License : CC BY 4.0 (canonical upstream) / CC BY-SA 4.0 (Kaggle distribution)
 
 Zero external dependencies (Python 3.9+ standard library only).
-Runs a 7-point academic integrity & 1NF verification audit across all 4 CSV tables
-(740 observations, 88 columns) and reproduces every econometric test, correlation,
+Runs a 7-point academic integrity & relational verification audit across all 4 CSV tables
+(791 observations, 91 columns) and reproduces every econometric test, correlation,
 OLS regression, Student-t p-value, and regional/institutional summary reported in
 the dataset descriptor.
 
