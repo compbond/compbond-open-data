@@ -106,7 +106,7 @@ Release v2026.12.7 enables four interdisciplinary research streams: (a) labor an
 
 ## Declarations
 
-**Data Availability & Licensing:** Permanently archived on Zenodo (Concept DOI [https://doi.org/10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495)) and GitHub ([https://github.com/compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)). Underlying U.S. federal statistics (17 U.S.C. § 105), enacted statutes (*Georgia v. Public.Resource.Org*, 2020), and Oregon agency reports reside in the public domain; CompBond's relational compilation, schemas, derived fields, documentation, and Tier 4 tables are licensed CC BY 4.0, and all code/scripts are dual-licensed MIT.
+**Data Availability & Licensing:** Permanently archived on Zenodo (Concept DOI [https://doi.org/10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495)) and GitHub ([https://github.com/compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)). Underlying U.S. federal statistics (17 U.S.C. § 105), enacted statutes (*Georgia v. Public.Resource.Org, Inc.*, 590 U.S. 255 [2020]), and Oregon agency reports reside in the public domain; CompBond's relational compilation, schemas, derived fields, documentation, and Tier 4 tables are licensed CC BY 4.0, and all code/scripts are dual-licensed MIT.
 
 **Funding & Ethics:** No external funding or industry sponsorship was received. Only aggregated public statistics and enacted statutes were analyzed; no human-subjects data were collected.
 

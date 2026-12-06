@@ -56,8 +56,8 @@ Tier 2 tables—`state-settlement-2026` (50 rows), `state-bonds-2026` (50 rows),
    To eliminate rounding drift across all 21 states with fractional-cent PPD caps and 23 states with fractional-cent TTD caps, derived extremity ceilings (`arm_scheduled_max_usd`, `leg_scheduled_max_usd`, `hand_scheduled_max_usd`) are computed strictly as $\operatorname{round}_2(\text{Scheduled Weeks} \times \text{Exact Weekly PPD})$. For example, New York's 312-week arm schedule evaluates cleanly to $399,828.00 (312 × $1,281.50) rather than $399,984 (a $156.00 integer-rounding error). Likewise, `bls-saww-2026.statutory_max_ttd_usd` matches `max_weekly_ttd_exact_usd` to the cent across all 50 states.
 2. **Spendable (After-Tax) vs. Gross Wage-Base Classification:** Every state row in `state-settlement-2026` codes `wage_base_type`, distinguishing the **5 active spendable after-tax states** (AK 80%, CT 75%, IA 80%, ME 80%, MI 80%, which apply official tax-exemption schedules to net spendable earnings) from the **45 gross-AWW states** (typically 66.67% of gross wages, with statutory exceptions at 60% in MA, NH, and WA base single rate; 62% in RI, which repealed its legacy 75% spendable base for new injuries effective January 1, 2022 under R.I. Gen. Laws § 28-33-17; 67% in ID; and 70% in NJ, OK, and TX).
 3. **Surety Numeric Bounds, Percentage Flag, and Municipal Nullability:** `state-bonds-2026` parses statutory contractor and dealer limits into audited numeric bounds (`min <= baseline <= max`) alongside explicit structural flags. Forty-nine states enforce fixed-USD contractor baselines (`is_percentage_based_bond = false`, including North Carolina reconciled at $175,000 within $175,000–$1,000,000), while **Delaware** enforces a 6% contract-value nonresident contractor tax bond (30 Del. C. § 2502(b), `is_percentage_based_bond = true`, all three USD bound columns strictly `null`). Across the **7 purely municipal-regulated states** lacking any statewide contractor board portal (CO, IN, KY, MO, NY, OH, WY), `contractor_board_url` is strictly `null` rather than substituting an individual city website. Mandatory notary surety bonds apply in **30 of 50 states** (`notary_bond_required = true`, median $10,000, maximum $50,000 in Alabama; strictly `null` whenever `false`).
-4. **Federal and International Statutory Coverage:** `federal-and-intl-statutes-2026` (14 rows) documents federal bonding and compliance thresholds updated through July 21, 2026 (91 FR 45661 FMCSA BMC-84 broker financial security rule, 49 CFR § 387.307; ERISA Section 412, 29 U.S.C. § 1112 & 29 CFR § 2520.104-46; SBA 13 CFR Part 115; Federal Miller Act 40 U.S.C. §§ 3131–3134; U.S. CBP 19 CFR Part 113; IRS 26 U.S.C. § 104(a)(1); CMS WCMSA) alongside UK Employers' Liability (SI 1998/2573) and 12% Insurance Premium Tax comparators.
-5. **Strict ISO 3166-1 / Nullable ISO 3166-2 Separation:** `compliance-enforcement-2026` (25 rows) stores country identifiers strictly in `iso_3166_1` (US or GB) and restricts `iso_3166_2` strictly to U.S. state rules (US-XX, $n = 13$), coding all 12 federal and UK-wide rules as `null` to prevent invalid country-in-subdivision overloading.
+4. **Federal and International Statutory Coverage:** `federal-and-intl-statutes-2026` (14 rows) documents federal bonding and compliance thresholds updated through July 21, 2026 (91 FR 45661 FMCSA BMC-84 broker financial security rule, 49 CFR § 387.307; ERISA Section 412, 29 U.S.C. § 1112 & 29 CFR § 2520.104-46; SBA 13 CFR Part 115; Federal Miller Act 40 U.S.C. §§ 3131–3134; U.S. CBP 19 CFR Part 113; IRS 26 U.S.C. § 104(a)(1); CMS WCMSA) alongside two UK Employers' Liability comparator rows (Employers' Liability [Compulsory Insurance] Act 1969 and SI 1998/2573 Reg. 9 sole-director 50% exemption).
+5. **Strict ISO 3166-1 / Nullable ISO 3166-2 Separation:** `compliance-enforcement-2026` (25 rows, including the UK HSE £2,500/day uninsured Employers' Liability fine and HMRC 12% standard Insurance Premium Tax comparator under Finance Act 1994 in `uk-hse-elci-2500-daily-fine`) stores country identifiers strictly in `iso_3166_1` (US or GB) and restricts `iso_3166_2` strictly to U.S. state rules (US-XX, $n = 13$), coding all 12 federal and UK-wide rules as `null` to prevent invalid country-in-subdivision overloading.
 
 ### 2.3 Tier 3: Verbatim Official Agency Benchmark Digitization
 
@@ -222,7 +222,7 @@ node scripts/fetch_bls_soii_rates.mjs
 ```python
 import pandas as pd
 
-BASE = "https://raw.githubusercontent.com/compbond/compbond-open-data/main/data"
+BASE = "https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data"
 soii = pd.read_csv(f"{BASE}/bls-soii-injury-rates-2021-2025.csv", dtype={"naics_code": str})
 bridge = pd.read_csv(f"{BASE}/naics-class-code-bridge-2026.csv", dtype={"naics_code": str, "class_code": str})
 codes = pd.read_csv(f"{BASE}/class-codes-2026.csv", dtype={"code": str})
@@ -238,7 +238,7 @@ joined = (
 
 ```r
 library(readr); library(dplyr)
-base <- "https://raw.githubusercontent.com/compbond/compbond-open-data/main/data"
+base <- "https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data"
 settle <- read_csv(file.path(base, "state-settlement-2026.csv"), show_col_types = FALSE)
 saww   <- read_csv(file.path(base, "bls-saww-2026.csv"), show_col_types = FALSE)
 
@@ -256,10 +256,10 @@ SELECT w.bureau_type,
        ROUND(AVG(w.oregon_dcbs_2024_index_usd), 2) AS mean_dcbs_usd,
        ROUND(AVG(b.ttd_cap_to_bls_saww_pct), 1)    AS mean_q2_adequacy_pct
 FROM read_csv_auto(
-       'https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-wc-2026.csv'
+       'https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data/state-wc-2026.csv'
      ) AS w
 JOIN read_csv_auto(
-       'https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/bls-saww-2026.csv'
+       'https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data/bls-saww-2026.csv'
      ) AS b
   USING (state_fips)
 GROUP BY w.bureau_type

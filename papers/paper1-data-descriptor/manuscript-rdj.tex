@@ -102,10 +102,11 @@ All 11 core tables ship as byte-synchronized UTF-8 CSV/JSON pairs (22 files), go
 
 \begin{table}[htbp]
   \centering
-  \footnotesize
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
   \caption{Core relational inventory of CompBond Open Data v2026.12.7 (CompBond Schema 2.3.0).}
   \label{tab:p1tbl1}
-  \begin{tabularx}{\textwidth}{llrr>{\hsize=0.68\hsize\raggedright\arraybackslash}Xr>{\hsize=1.32\hsize\raggedright\arraybackslash}X}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.42in}lrr>{\hsize=0.72\hsize\raggedright\arraybackslash}Xr>{\hsize=1.28\hsize\raggedright\arraybackslash}X}
     \toprule
     \textbf{Table Name} & \textbf{Tier} & \textbf{Rows} & \textbf{Cols} & \textbf{Primary Key} & \textbf{FKs} & \textbf{Scope} \\
     \midrule
@@ -133,7 +134,7 @@ All 11 core tables ship as byte-synchronized UTF-8 CSV/JSON pairs (22 files), go
   \footnotesize
   \caption{Cross-table validation benchmarks reproduced directly via \texttt{replicate\_paper1.py} (standard half-up rounding).}
   \label{tab:p1tbl2}
-  \begin{tabularx}{\textwidth}{l>{\hsize=0.68\hsize\raggedright\arraybackslash}X>{\hsize=1.32\hsize\raggedright\arraybackslash}Xl}
+  \begin{tabularx}{\textwidth}{l>{\hsize=0.72\hsize\raggedright\arraybackslash}X>{\hsize=1.28\hsize\raggedright\arraybackslash}Xl}
     \toprule
     \textbf{Validation Metric} & \textbf{Scope} & \textbf{Verified Result (v2026.12.7)} & \textbf{Tier} \\
     \midrule
@@ -178,7 +179,7 @@ Release v2026.12.7 enables four interdisciplinary research streams: (a) labor an
 
 \section*{Declarations}
 
-\textbf{Data Availability \& Licensing:} Permanently archived on Zenodo (Concept DOI \url{https://doi.org/10.5281/zenodo.24745495}) and GitHub (\url{https://github.com/compbond/compbond-open-data}). Underlying U.S. federal statistics (17 U.S.C. \S\, 105), enacted statutes (\emph{Georgia v. Public.Resource.Org}, 2020), and Oregon agency reports reside in the public domain; CompBond's relational compilation, schemas, derived fields, documentation, and Tier 4 tables are licensed CC BY 4.0, and all code/scripts are dual-licensed MIT.
+\textbf{Data Availability \& Licensing:} Permanently archived on Zenodo (Concept DOI \url{https://doi.org/10.5281/zenodo.24745495}) and GitHub (\url{https://github.com/compbond/compbond-open-data}). Underlying U.S. federal statistics (17 U.S.C. \S\, 105), enacted statutes (\emph{Georgia v. Public.Resource.Org, Inc.}, 590 U.S. 255 [2020]), and Oregon agency reports reside in the public domain; CompBond's relational compilation, schemas, derived fields, documentation, and Tier 4 tables are licensed CC BY 4.0, and all code/scripts are dual-licensed MIT.
 
 \textbf{Funding \& Ethics:} No external funding or industry sponsorship was received. Only aggregated public statistics and enacted statutes were analyzed; no human-subjects data were collected.
 

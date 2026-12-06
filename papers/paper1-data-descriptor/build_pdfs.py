@@ -69,8 +69,8 @@ def render_math_expr(expr: str) -> str:
     else:
         s = s.replace(r"\left(", "(").replace(r"\right)", ")")
     s = s.replace(r"\!", "")
+    s = re.sub(r"\s*\\times\s*", " &times; ", s)
     replacements = [
-        (r"\times", "&times;"),
         (r"\div", "&divide;"),
         (r"\le", "&le;"),
         (r"\ge", "&ge;"),
@@ -128,6 +128,11 @@ def inline_md(text: str, soft_break_code: bool = False) -> str:
     t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
     # Use true typographic minus sign for negative decimals in prose (outside URLs/tags)
     t = re.sub(r"(?<=[\s=(])-(?=[0-9]+\.[0-9])", "&minus;", t)
+    # Prevent hyphenation of proper name CompBond (outside HTML tags)
+    t = "".join(
+        seg if seg.startswith("<") else seg.replace("CompBond", '<span class="nowrap">CompBond</span>')
+        for seg in re.split(r"(<[^>]+>)", t)
+    )
 
     for i, mhtml in enumerate(math_slots):
         t = t.replace(f"\x00MATH{i}\x00", mhtml)
@@ -296,7 +301,7 @@ def md_to_academic_html(
                 else:
                     aligns.append("left")
 
-            nowrap_headers = {"tier", "epistemic tier", "rows", "cols", "fks", "states", "n", "fk", "period", "period type", "year"}
+            nowrap_headers = {"tier", "epistemic tier", "rows", "cols", "fks", "states", "n", "fk", "period", "period type", "year", "metadata field"}
             col_nowrap = [
                 (re.sub(r"[*_`]", "", h).strip().lower() in nowrap_headers) or (aligns[idx] == "right")
                 for idx, h in enumerate(headers)
@@ -304,7 +309,7 @@ def md_to_academic_html(
             nw_attr = ' class="nowrap"'
 
             thead = "<tr>" + "".join(
-                f'<th style="text-align:{aligns[idx]}">{inline_md(h, soft_break_code=True)}</th>'
+                f'<th style="text-align:{aligns[idx]}">{inline_md(h, soft_break_code=False)}</th>'
                 for idx, h in enumerate(headers)
             ) + "</tr>"
             tbody_rows = []
@@ -315,7 +320,7 @@ def md_to_academic_html(
                 tbody_rows.append(
                     f"<tr{tr_cls}>"
                     + "".join(
-                        f'<td style="text-align:{aligns[idx] if idx < len(aligns) else "left"}"{nw_attr if (idx < len(col_nowrap) and col_nowrap[idx]) else ""}>{inline_md(c, soft_break_code=True)}</td>'
+                        f'<td style="text-align:{aligns[idx] if idx < len(aligns) else "left"}"{nw_attr if (idx < len(col_nowrap) and col_nowrap[idx]) else ""}>{inline_md(c, soft_break_code=False)}</td>'
                         for idx, c in enumerate(cells)
                     )
                     + "</tr>"
@@ -547,6 +552,7 @@ def md_to_academic_html(
     font-size: {decl_pt};
     line-height: {decl_lh};
     margin-bottom: 4pt;
+    text-align: left;
   }}
   ul, ol {{
     margin: 3.5pt 0 7pt 0;
@@ -560,7 +566,16 @@ def md_to_academic_html(
     text-decoration: underline;
     text-decoration-color: #9FB0C4;
     text-underline-offset: 1.4pt;
+    overflow-wrap: anywhere;
   }}
+  sub, sup {{
+    font-size: 72%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }}
+  sup {{ top: -0.42em; }}
+  sub {{ bottom: -0.22em; }}
   /* Subtle academic monospace for genuine code/filenames only (no heavy grey pills) */
   code {{
     font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
@@ -626,6 +641,9 @@ def md_to_academic_html(
     -webkit-hyphens: none;
   }}
   table.booktabs td.nowrap {{
+    white-space: nowrap;
+  }}
+  table.booktabs code {{
     white-space: nowrap;
   }}
   table.booktabs tbody tr:nth-child(even) {{ background: #FCFBFA; }}
@@ -825,6 +843,7 @@ def ascii_latex_escape(text: str, in_code: bool = False) -> str:
     uni_map = [
         ("§§", r"\S\S\,"),
         ("§", r"\S\,"),
+        ("£", r"\pounds{}"),
         ("—", "---"),
         ("–", "--"),
         ("·", r"\textperiodcentered{}"),
@@ -1045,12 +1064,16 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
             headers = [c.strip() for c in tbl_lines[0].strip("|").split("|")]
             aligns_raw = [c.strip() for c in tbl_lines[1].strip("|").split("|")]
             ncols = len(headers)
-            # Weighted tabularx column ratios so dense "Verified Result" / "Scope" columns never get squeezed
+            # Weighted tabularx column ratios so dense "Verified Result" / "Scope" / 7-col Table 1 never hit Overfull \hbox
+            is_inventory_7col = ncols == 7 and "table" in headers[0].lower()
             col_spec_parts: List[str] = []
             x_indices: List[int] = []
             for idx_c, (h, a) in enumerate(zip(headers, aligns_raw)):
                 hl = h.lower()
-                if a.endswith(":") and not a.startswith(":"):
+                if is_inventory_7col and idx_c == 0:
+                    # Allow long hyphenated table slugs (oregon-dcbs-wc-rate-ranking-2024) to wrap cleanly
+                    col_spec_parts.append(r">{\raggedright\arraybackslash}p{1.42in}")
+                elif a.endswith(":") and not a.startswith(":"):
                     col_spec_parts.append("r")
                 elif ncols == 2 and idx_c == 1:
                     col_spec_parts.append("X")
@@ -1064,9 +1087,9 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
                 col_spec_parts[-1] = "X"
                 x_indices.append(ncols - 1)
             if len(x_indices) == 2:
-                # 2 X columns: weight narrower first (Scope / Primary Key) = 0.68, wider second (Result / Provenance) = 1.32
-                col_spec_parts[x_indices[0]] = r">{\hsize=0.68\hsize\raggedright\arraybackslash}X"
-                col_spec_parts[x_indices[1]] = r">{\hsize=1.32\hsize\raggedright\arraybackslash}X"
+                # 2 X columns: weight narrower first (Scope / Primary Key) = 0.72, wider second (Result / Provenance) = 1.28
+                col_spec_parts[x_indices[0]] = r">{\hsize=0.72\hsize\raggedright\arraybackslash}X"
+                col_spec_parts[x_indices[1]] = r">{\hsize=1.28\hsize\raggedright\arraybackslash}X"
             elif len(x_indices) == 1:
                 col_spec_parts[x_indices[0]] = r">{\raggedright\arraybackslash}X"
             col_spec = "".join(col_spec_parts)
@@ -1081,12 +1104,13 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
                     tex_rows.append(r"\midrule")
                 tex_rows.append(" & ".join(inline_md_to_tex(c, convert_xrefs=False) for c in cells) + r" \\")
 
+            tbl_size_cmd = "  \\scriptsize\n  \\setlength{\\tabcolsep}{4pt}\n" if is_inventory_7col else "  \\footnotesize\n"
             if cap_txt:
                 tbl_num += 1
                 body_tex.append(
                     "\\begin{table}[htbp]\n"
                     "  \\centering\n"
-                    "  \\footnotesize\n"
+                    f"{tbl_size_cmd}"
                     f"  \\caption{{{inline_md_to_tex(cap_txt, convert_xrefs=False)}}}\n"
                     f"  \\label{{tab:p1tbl{tbl_num}}}\n"
                     f"  \\begin{{tabularx}}{{\\textwidth}}{{{col_spec}}}\n"
@@ -1438,7 +1462,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
                 f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="40" w:after="40"/></w:pPr>{_docx_runs(h, 17, bold_all=True, color="14263C")}</w:p></w:tc>'
                 for c_idx, h in enumerate(headers)
             )
-            rows_xml.append(f"<w:tr><w:trPr><w:tblHeader/></w:trPr>{hdr_cells}</w:tr>")
+            rows_xml.append(f"<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>{hdr_cells}</w:tr>")
 
             data_rows = tbl_lines[2:]
             for r_idx, rln in enumerate(data_rows):
@@ -1454,7 +1478,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
                     f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="35" w:after="35"/></w:pPr>{_docx_runs(c, 16, bold_all=is_total)}</w:p></w:tc>'
                     for c_idx, c in enumerate(cells)
                 )
-                rows_xml.append(f"<w:tr>{rc}</w:tr>")
+                rows_xml.append(f"<w:tr><w:trPr><w:cantSplit/></w:trPr>{rc}</w:tr>")
 
             body_xml.append(
                 '<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9360" w:type="dxa"/>'
@@ -1572,8 +1596,11 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
             grid = tbl.find("w:tblGrid", ns)
             if grid is None or not grid.findall("w:gridCol", ns):
                 raise ValueError(f"DOCX table #{t_idx} missing mandatory ISO 29500 <w:tblGrid>!")
+            for r_idx, tr in enumerate(tbl.findall("w:tr", ns), 1):
+                if tr.find("w:trPr/w:cantSplit", ns) is None:
+                    raise ValueError(f"DOCX table #{t_idx} row #{r_idx} missing <w:cantSplit/>!")
 
-    print(f"Built {docx_path.name} ({docx_path.stat().st_size / 1024.0:.1f} KB, {len(media_files)} embedded 350-DPI PNG figures, {len(tbls)} ISO tblGrid tables, styles.xml, 1.0in APA 7 margins)")
+    print(f"Built {docx_path.name} ({docx_path.stat().st_size / 1024.0:.1f} KB, {len(media_files)} embedded 366-DPI PNG figures, {len(tbls)} ISO tblGrid+cantSplit tables, styles.xml, 1.0in APA 7 margins)")
     return docx_path
 
 
