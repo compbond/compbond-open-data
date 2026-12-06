@@ -26,6 +26,7 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -54,6 +55,7 @@ def find_chrome() -> str:
 def render_math_expr(expr: str) -> str:
     """Convert clean LaTeX inline/display math expressions into typographic HTML."""
     s = expr.strip()
+    has_frac = r"\frac" in s
     s = re.sub(r"\\operatorname\{([^}]+)\}", r'<span class="math-op">\1</span>', s)
     s = re.sub(r"\\text\{([^}]+)\}", r'<span class="math-rm">\1</span>', s)
     s = s.replace(r"\hat{\beta}", "<i>&beta;&#770;</i>")
@@ -62,7 +64,11 @@ def render_math_expr(expr: str) -> str:
         r'<span class="math-frac"><span class="num">\1</span><span class="den">\2</span></span>',
         s,
     )
-    s = s.replace(r"\left(", "(").replace(r"\right)", ")").replace(r"\!", "")
+    if has_frac:
+        s = s.replace(r"\left(", '<span class="math-bigp">(</span>').replace(r"\right)", '<span class="math-bigp">)</span>')
+    else:
+        s = s.replace(r"\left(", "(").replace(r"\right)", ")")
+    s = s.replace(r"\!", "")
     replacements = [
         (r"\times", "&times;"),
         (r"\div", "&divide;"),
@@ -77,9 +83,9 @@ def render_math_expr(expr: str) -> str:
     for k, v in replacements:
         s = s.replace(k, v)
     s = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", s)
+    s = re.sub(r"\^\{([^}]+)\}", lambda m: "<sup>" + m.group(1).replace("-", "&minus;") + "</sup>", s)
     s = re.sub(r"_([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^([0-9]+)", r"<sup>\1</sup>", s)
+    s = re.sub(r"\^(-?[0-9]+)", lambda m: "<sup>" + m.group(1).replace("-", "&minus;") + "</sup>", s)
     parts = re.split(r"(<[^>]+>|&[a-zA-Z0-9#]+;)", s)
     out = []
     for p in parts:
@@ -87,16 +93,21 @@ def render_math_expr(expr: str) -> str:
             out.append(p)
         else:
             p = re.sub(r"\b(n|r|R|t|p|U|z|H|N|SE)\b", r"<i>\1</i>", p)
+            # True typographic minus sign for numeric/symbolic negatives
+            p = re.sub(r"(^|[\s=(])-(?=[0-9])", r"\1&minus;", p)
             out.append(p)
     return '<span class="math">' + "".join(out) + "</span>"
 
 
-def inline_md(text: str) -> str:
+def inline_md(text: str, soft_break_code: bool = False) -> str:
     """Convert inline markdown + LaTeX math + links + code to clean HTML."""
     code_slots: List[str] = []
 
     def _code(m: re.Match[str]) -> str:
-        code_slots.append(f"<code>{html.escape(m.group(1))}</code>")
+        esc_code = html.escape(m.group(1))
+        if soft_break_code:
+            esc_code = esc_code.replace("_", "_<wbr>")
+        code_slots.append(f"<code>{esc_code}</code>")
         return f"\x00CODE{len(code_slots)-1}\x00"
 
     t = re.sub(r"`([^`]+)`", _code, text)
@@ -115,6 +126,8 @@ def inline_md(text: str) -> str:
     t = re.sub(r"(?<!href=\")(?<!>)(https?://[^\s<)]+)", r'<a href="\1">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
+    # Use true typographic minus sign for negative decimals in prose (outside URLs/tags)
+    t = re.sub(r"(?<=[\s=(])-(?=[0-9]+\.[0-9])", "&minus;", t)
 
     for i, mhtml in enumerate(math_slots):
         t = t.replace(f"\x00MATH{i}\x00", mhtml)
@@ -283,7 +296,7 @@ def md_to_academic_html(
                 else:
                     aligns.append("left")
 
-            nowrap_headers = {"tier", "epistemic tier", "rows", "cols", "fks", "states", "n", "fk", "period", "year"}
+            nowrap_headers = {"tier", "epistemic tier", "rows", "cols", "fks", "states", "n", "fk", "period", "period type", "year"}
             col_nowrap = [
                 (re.sub(r"[*_`]", "", h).strip().lower() in nowrap_headers) or (aligns[idx] == "right")
                 for idx, h in enumerate(headers)
@@ -291,7 +304,7 @@ def md_to_academic_html(
             nw_attr = ' class="nowrap"'
 
             thead = "<tr>" + "".join(
-                f'<th style="text-align:{aligns[idx]}">{inline_md(h)}</th>'
+                f'<th style="text-align:{aligns[idx]}">{inline_md(h, soft_break_code=True)}</th>'
                 for idx, h in enumerate(headers)
             ) + "</tr>"
             tbody_rows = []
@@ -302,7 +315,7 @@ def md_to_academic_html(
                 tbody_rows.append(
                     f"<tr{tr_cls}>"
                     + "".join(
-                        f'<td style="text-align:{aligns[idx] if idx < len(aligns) else "left"}"{nw_attr if (idx < len(col_nowrap) and col_nowrap[idx]) else ""}>{inline_md(c)}</td>'
+                        f'<td style="text-align:{aligns[idx] if idx < len(aligns) else "left"}"{nw_attr if (idx < len(col_nowrap) and col_nowrap[idx]) else ""}>{inline_md(c, soft_break_code=True)}</td>'
                         for idx, c in enumerate(cells)
                     )
                     + "</tr>"
@@ -352,12 +365,14 @@ def md_to_academic_html(
             j_next = i + 1
             while j_next < len(lines) and not lines[j_next].strip():
                 j_next += 1
-            is_code_label = (
-                j_next < len(lines)
-                and lines[j_next].strip().startswith("```")
-                and len(s) < 120
+            next_s = lines[j_next].strip() if j_next < len(lines) else ""
+            is_code_label = next_s.startswith("```") and len(s) < 120
+            is_lead_in = (
+                is_code_label
+                or (len(s) < 225 and s.endswith(":"))
+                or (len(s) < 175 and (next_s.startswith("![") or next_s.startswith("### ")))
             )
-            p_cls = ' class="code-label"' if is_code_label else ""
+            p_cls = ' class="code-label"' if is_code_label else (' class="lead-in"' if is_lead_in else "")
             emit(f"<p{p_cls}>{inline_md(s)}</p>")
         i += 1
 
@@ -365,11 +380,17 @@ def md_to_academic_html(
     flush_declarations()
 
     meta_html = "".join(f'<div class="meta-line">{inline_md(m)}</div>' for m in meta_lines)
+    # Keep year ranges like (2019–2026) unbroken on a single line in the title
+    title_html = re.sub(
+        r"(\(\d{4}[–-]\d{4}\))",
+        r'<span class="nowrap">\1</span>',
+        inline_md(title),
+    )
     # Slightly more compact page margins/figure sizing for RDJ to eliminate blank half-pages & orphan refs
     margin_in = "0.70in" if compact_rdj else "0.70in"
     body_pt = "9.4pt" if compact_rdj else "9.45pt"
     body_lh = "1.40" if compact_rdj else "1.40"
-    fig_max_w = "95%" if compact_rdj else "96%"
+    fig_max_w = "96%" if compact_rdj else "98%"
     ref_pt = "8.3pt" if compact_rdj else "7.85pt"
     ref_lh = "1.31" if compact_rdj else "1.22"
     ref_mb = "3pt" if compact_rdj else "1.9pt"
@@ -513,6 +534,11 @@ def md_to_academic_html(
     page-break-after: avoid;
     text-align: left;
   }}
+  p.lead-in {{
+    break-after: avoid;
+    page-break-after: avoid;
+  }}
+  .nowrap {{ white-space: nowrap; }}
   .declarations-block {{
     break-inside: avoid;
     page-break-inside: avoid;
@@ -542,6 +568,8 @@ def md_to_academic_html(
     color: #1B3654;
     background: none;
     padding: 0;
+    hyphens: none;
+    -webkit-hyphens: none;
   }}
   pre.code-block {{
     font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
@@ -586,12 +614,16 @@ def md_to_academic_html(
     padding: 4pt 4.5pt;
     border-bottom: 0.9pt solid #14263C;
     vertical-align: bottom;
+    hyphens: none;
+    -webkit-hyphens: none;
   }}
   table.booktabs tbody td {{
     padding: 3.2pt 4.5pt;
     border-bottom: 0.4pt solid #E6E2D9;
     vertical-align: top;
     text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
   }}
   table.booktabs td.nowrap {{
     white-space: nowrap;
@@ -634,6 +666,15 @@ def md_to_academic_html(
   }}
   .math {{ font-family: Georgia, "Times New Roman", serif; }}
   .math-op, .math-rm {{ font-style: normal; font-size: 92%; }}
+  .math-bigp {{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.15em;
+    font-weight: 300;
+    line-height: 0.8;
+    vertical-align: middle;
+    margin: 0 1pt;
+    color: #1A202C;
+  }}
   .math-frac {{
     display: inline-flex;
     flex-direction: column;
@@ -659,7 +700,7 @@ def md_to_academic_html(
 <body>
   <header class="title-block">
     <div class="header-kicker">{html.escape(header_kicker)}</div>
-    <h1>{inline_md(title)}</h1>
+    <h1>{title_html}</h1>
     {meta_html}
   </header>
   {"".join(body_blocks)}
@@ -809,8 +850,8 @@ def ascii_latex_escape(text: str, in_code: bool = False) -> str:
     return s
 
 
-def inline_md_to_tex(text: str, use_biblatex_cites: bool = True) -> str:
-    """Convert inline markdown + math + links + citations into pure 7-bit ASCII LaTeX."""
+def inline_md_to_tex(text: str, use_biblatex_cites: bool = True, convert_xrefs: bool = True) -> str:
+    """Convert inline markdown + math + links + citations + Figure/Table xrefs into pure 7-bit ASCII LaTeX."""
     slots: List[str] = []
 
     def put(tex_frag: str) -> str:
@@ -858,6 +899,11 @@ def inline_md_to_tex(text: str, use_biblatex_cites: bool = True) -> str:
         for pat, cmd in CITE_MAP:
             if pat in t:
                 t = t.replace(pat, put(cmd))
+
+    # 5b. Internal Figure/Table cross-references -> \ref{...} (excluding Oregon DCBS "Table 1 (pp. 11–12)")
+    if convert_xrefs:
+        t = re.sub(r"\bFigure\s+([1-3])\b", lambda m: put(f"Figure~\\ref{{fig:p1fig{m.group(1)}}}"), t)
+        t = re.sub(r"\bTable\s+([1-4])\b(?!\s*\(pp\.)", lambda m: put(f"Table~\\ref{{tab:p1tbl{m.group(1)}}}"), t)
 
     # 6. Bold & italic markers -> temporary sentinels before escaping
     t = re.sub(r"\*\*(.+?)\*\*", lambda m: "\x01BSTART\x01" + m.group(1) + "\x01BEND\x01", t)
@@ -920,15 +966,15 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
             # keep unnumbered sections (\section*) for Repository Overview, Declarations, Appendix A
             if re.match(r"^\d+\.\s+", h):
                 clean_h = re.sub(r"^\d+\.\s+", "", h)
-                body_tex.append(f"\n\\section{{{inline_md_to_tex(clean_h, use_biblatex_cites=False)}}}")
+                body_tex.append(f"\\section{{{inline_md_to_tex(clean_h, use_biblatex_cites=False, convert_xrefs=False)}}}")
             else:
-                body_tex.append(f"\n\\section*{{{inline_md_to_tex(h, use_biblatex_cites=False)}}}")
+                body_tex.append(f"\\section*{{{inline_md_to_tex(h, use_biblatex_cites=False, convert_xrefs=False)}}}")
             i += 1
             continue
 
         if s.startswith("### "):
             h = re.sub(r"^\d+\.\d+\s+", "", s[4:].strip())
-            body_tex.append(f"\n\\subsection{{{inline_md_to_tex(h, use_biblatex_cites=False)}}}")
+            body_tex.append(f"\\subsection{{{inline_md_to_tex(h, use_biblatex_cites=False, convert_xrefs=False)}}}")
             i += 1
             continue
 
@@ -975,7 +1021,7 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
                 "\\begin{figure}[htbp]\n"
                 "  \\centering\n"
                 f"  \\includegraphics[width=\\textwidth]{{{pdf_rel}}}\n"
-                f"  \\caption{{{inline_md_to_tex(cap_clean)}}}\n"
+                f"  \\caption{{{inline_md_to_tex(cap_clean, convert_xrefs=False)}}}\n"
                 f"  \\label{{fig:p1fig{fig_num}}}\n"
                 "\\end{figure}"
             )
@@ -983,7 +1029,6 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
             continue
 
         if s.startswith("|") and i + 1 < len(lines) and lines[i + 1].strip().startswith("|"):
-            tbl_num += 1
             tbl_lines = [s]
             i += 1
             while i < len(lines) and lines[i].strip().startswith("|"):
@@ -1000,46 +1045,69 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
             headers = [c.strip() for c in tbl_lines[0].strip("|").split("|")]
             aligns_raw = [c.strip() for c in tbl_lines[1].strip("|").split("|")]
             ncols = len(headers)
-            # Use tabularx with X on descriptive column(s) so wide tables never overflow margins
+            # Weighted tabularx column ratios so dense "Verified Result" / "Scope" columns never get squeezed
             col_spec_parts: List[str] = []
+            x_indices: List[int] = []
             for idx_c, (h, a) in enumerate(zip(headers, aligns_raw)):
                 hl = h.lower()
                 if a.endswith(":") and not a.startswith(":"):
                     col_spec_parts.append("r")
                 elif ncols == 2 and idx_c == 1:
                     col_spec_parts.append("X")
+                    x_indices.append(idx_c)
                 elif any(k in hl for k in ("scope", "provenance", "verified", "jurisdictions", "result", "primary key")):
                     col_spec_parts.append("X")
+                    x_indices.append(idx_c)
                 else:
                     col_spec_parts.append("l")
-            if "X" not in col_spec_parts:
+            if not x_indices:
                 col_spec_parts[-1] = "X"
+                x_indices.append(ncols - 1)
+            if len(x_indices) == 2:
+                # 2 X columns: weight narrower first (Scope / Primary Key) = 0.68, wider second (Result / Provenance) = 1.32
+                col_spec_parts[x_indices[0]] = r">{\hsize=0.68\hsize\raggedright\arraybackslash}X"
+                col_spec_parts[x_indices[1]] = r">{\hsize=1.32\hsize\raggedright\arraybackslash}X"
+            elif len(x_indices) == 1:
+                col_spec_parts[x_indices[0]] = r">{\raggedright\arraybackslash}X"
             col_spec = "".join(col_spec_parts)
 
             tex_rows: List[str] = []
-            tex_rows.append(" & ".join(r"\textbf{" + inline_md_to_tex(h, use_biblatex_cites=False) + "}" for h in headers) + r" \\")
+            tex_rows.append(" & ".join(r"\textbf{" + inline_md_to_tex(h, use_biblatex_cites=False, convert_xrefs=False) + "}" for h in headers) + r" \\")
             tex_rows.append(r"\midrule")
             for rln in tbl_lines[2:]:
                 cells = [c.strip() for c in rln.strip("|").split("|")]
                 is_total = any("Total" in c or "All 50" in c for c in cells[:1])
                 if is_total:
                     tex_rows.append(r"\midrule")
-                tex_rows.append(" & ".join(inline_md_to_tex(c) for c in cells) + r" \\")
+                tex_rows.append(" & ".join(inline_md_to_tex(c, convert_xrefs=False) for c in cells) + r" \\")
 
-            cap_cmd = f"  \\caption{{{inline_md_to_tex(cap_txt)}}}\n" if cap_txt else ""
-            body_tex.append(
-                "\\begin{table}[htbp]\n"
-                "  \\centering\n"
-                "  \\footnotesize\n"
-                f"{cap_cmd}"
-                f"  \\label{{tab:p1tbl{tbl_num}}}\n"
-                f"  \\begin{{tabularx}}{{\\textwidth}}{{{col_spec}}}\n"
-                "    \\toprule\n"
-                + "\n".join("    " + r for r in tex_rows)
-                + "\n    \\bottomrule\n"
-                "  \\end{tabularx}\n"
-                "\\end{table}"
-            )
+            if cap_txt:
+                tbl_num += 1
+                body_tex.append(
+                    "\\begin{table}[htbp]\n"
+                    "  \\centering\n"
+                    "  \\footnotesize\n"
+                    f"  \\caption{{{inline_md_to_tex(cap_txt, convert_xrefs=False)}}}\n"
+                    f"  \\label{{tab:p1tbl{tbl_num}}}\n"
+                    f"  \\begin{{tabularx}}{{\\textwidth}}{{{col_spec}}}\n"
+                    "    \\toprule\n"
+                    + "\n".join("    " + r for r in tex_rows)
+                    + "\n    \\bottomrule\n"
+                    "  \\end{tabularx}\n"
+                    "\\end{table}"
+                )
+            else:
+                # Unnumbered metadata summary table (never emit \label without \caption!)
+                body_tex.append(
+                    "\\begin{center}\n"
+                    "  \\footnotesize\n"
+                    f"  \\begin{{tabularx}}{{\\textwidth}}{{{col_spec}}}\n"
+                    "    \\toprule\n"
+                    + "\n".join("    " + r for r in tex_rows)
+                    + "\n    \\bottomrule\n"
+                    "  \\end{tabularx}\n"
+                    "\\end{center}"
+                )
             continue
 
         if s.startswith("- "):
@@ -1078,6 +1146,7 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
         i += 1
 
     abs_tex = "\n\n".join(inline_md_to_tex(p) for p in abstract_paras)
+    body_joined = "\n\n".join(body_tex)
     tex_doc = f"""% !TEX program = pdflatex
 % !BIB program = biber
 % Synchronized 100%-parity pure-ASCII APA 7 LaTeX source generated from {md_path.name}
@@ -1090,8 +1159,8 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
 \\usepackage{{csquotes}}
 \\usepackage{{geometry}}
 \\geometry{{margin=0.9in}}
-\\usepackage{{mathptmx}}
-\\usepackage{{amsmath,amssymb}}
+\\usepackage{{newtxtext,newtxmath}}
+\\usepackage{{amsmath}}
 \\usepackage{{booktabs,tabularx,array}}
 \\usepackage{{graphicx}}
 \\usepackage{{microtype}}
@@ -1112,7 +1181,7 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
   belowskip=8pt
 }}
 
-\\title{{\\textbf{{{inline_md_to_tex(title, use_biblatex_cites=False)}}}}}
+\\title{{\\textbf{{{inline_md_to_tex(title, use_biblatex_cites=False, convert_xrefs=False)}}}}}
 \\author{{%
   Shuo Yang\\thanks{{ORCID: \\href{{https://orcid.org/0009-0006-5709-4716}}{{0009-0006-5709-4716}}. Correspondence: \\texttt{{research@compbond.com}}. {ascii_latex_escape(doc_subtitle)}}} \\\\
   \\small Independent Researcher \\& Managing Editor, CompBond Research Desk \\\\
@@ -1127,11 +1196,11 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
 {abs_tex}
 
 \\vspace{{4pt}}
-\\noindent\\textbf{{Keywords:}} {inline_md_to_tex(keywords_txt, use_biblatex_cites=False)} \\\\
-\\noindent\\textbf{{JEL Classification:}} {inline_md_to_tex(jel_txt, use_biblatex_cites=False)}
+\\noindent\\textbf{{Keywords:}} {inline_md_to_tex(keywords_txt, use_biblatex_cites=False, convert_xrefs=False)} \\\\
+\\noindent\\textbf{{JEL Classification:}} {inline_md_to_tex(jel_txt, use_biblatex_cites=False, convert_xrefs=False)}
 \\end{{abstract}}
 
-{chr(10).join(body_tex)}
+{body_joined}
 
 \\printbibliography
 \\end{{document}}
@@ -1151,6 +1220,13 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
     if missing_keys:
         raise ValueError(f"Undefined citation keys in {tex_path.name}: {sorted(missing_keys)}")
 
+    # Verify all internal \ref{...} resolve to declared \label{...}
+    labels = set(re.findall(r"\\label\{([^}]+)\}", tex_doc))
+    refs = set(re.findall(r"\\ref\{([^}]+)\}", tex_doc))
+    missing_refs = refs - labels
+    if missing_refs or not refs:
+        raise ValueError(f"Cross-reference error in {tex_path.name}: refs={sorted(refs)}, labels={sorted(labels)}")
+
     # Verify balanced environments
     begins = re.findall(r"\\begin\{([^}]+)\}", tex_doc)
     ends = re.findall(r"\\end\{([^}]+)\}", tex_doc)
@@ -1158,7 +1234,7 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
         raise ValueError(f"Unbalanced LaTeX environments in {tex_path.name}: begins={begins} vs ends={ends}")
 
     tex_path.write_text(tex_doc, encoding="utf-8")
-    print(f"Built {tex_path.name} ({tex_path.stat().st_size / 1024.0:.1f} KB, 100% 7-bit ASCII, {len(cited_keys)} verified APA 7 biblatex keys)")
+    print(f"Built {tex_path.name} ({tex_path.stat().st_size / 1024.0:.1f} KB, 100% 7-bit ASCII, {len(cited_keys)} biblatex keys, {len(refs)}/{len(labels)} xrefs)")
 
 
 # ---------------------------------------------------------------------------
@@ -1184,11 +1260,13 @@ def _docx_runs(text: str, base_size_half_pt: int = 21, italic_all: bool = False,
         s = s.replace(r"\left(", "(").replace(r"\right)", ")").replace(r"\!", "").replace(r"\$", "$")
         s = re.sub(r"\_\{([^}]+)\}", r"_\1", s)
         s = re.sub(r"\^\{([^}]+)\}", r"^\1", s)
+        s = re.sub(r"(^|[\s=(^])-(?=[0-9])", r"\1−", s)
         return s
 
     t = re.sub(r"(?<!\\)\$(?![0-9\s])((?:[A-Za-z])|(?:\\\$|[^$\n])*?(?:[\\=_^<>]|\\times|\\beta|\\rho|\\div)(?:\\\$|[^$\n])*?)\$", _clean_math, text)
     # Strip markdown link syntax [label](url) -> label (url) if different, else url
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", lambda m: m.group(1) if m.group(1) == m.group(2) or m.group(2).endswith(m.group(1)) else f"{m.group(1)} ({m.group(2)})", t)
+    t = re.sub(r"(?<=[\s=(])-(?=[0-9]+\.[0-9])", "−", t)
 
     # Tokenize **bold**, *italic*, `code`
     tokens = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)", t)
@@ -1231,15 +1309,40 @@ def _docx_runs(text: str, base_size_half_pt: int = 21, italic_all: bool = False,
     return "".join(out)
 
 
+def _docx_col_widths(ncols: int, total_dxa: int = 9360) -> List[int]:
+    """Compute exact ISO/IEC 29500-1 <w:gridCol> widths summing to total_dxa (6.5 in)."""
+    if ncols == 2:
+        return [2400, total_dxa - 2400]
+    if ncols == 4:
+        # Metric | Scope | Verified Result | Tier
+        return [2120, 1840, 4660, total_dxa - 2120 - 1840 - 4660]
+    if ncols == 7:
+        # Table Name | Tier | Rows | Cols | Primary Key | FKs | Scope
+        return [2300, 620, 660, 560, 1760, 520, total_dxa - 2300 - 620 - 660 - 560 - 1760 - 520]
+    base = total_dxa // ncols
+    widths = [base] * ncols
+    widths[-1] += total_dxa - sum(widths)
+    return widths
+
+
 def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
-    """Build a valid, styled OOXML .docx for RDJ / Openjournals.nl with embedded 300-DPI PNG figures."""
+    """Build an ISO/IEC 29500-1 compliant OOXML .docx for RDJ / Openjournals.nl (1.0 in APA 7 margins, tblGrid, styles.xml)."""
     lines = md_path.read_text(encoding="utf-8").splitlines()
     body_xml: List[str] = []
     media_files: List[Tuple[str, str, Path]] = []  # (rId, target_name, path)
     img_counter = 0
 
-    def add_para(text: str, ppr: str = "", size: int = 21, italic: bool = False, bold: bool = False, color: Optional[str] = None) -> None:
-        ppr_tag = f"<w:pPr>{ppr}</w:pPr>" if ppr else ""
+    def add_para(
+        text: str,
+        ppr: str = "",
+        style_id: str = "Normal",
+        size: int = 21,
+        italic: bool = False,
+        bold: bool = False,
+        color: Optional[str] = None,
+    ) -> None:
+        style_xml = f'<w:pStyle w:val="{style_id}"/>' if style_id else ""
+        ppr_tag = f"<w:pPr>{style_xml}{ppr}</w:pPr>"
         body_xml.append(f"<w:p>{ppr_tag}{_docx_runs(text, size, italic, bold, color)}</w:p>")
 
     i = 0
@@ -1251,7 +1354,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
             continue
 
         if s.startswith("# "):
-            add_para(s[2:].strip(), ppr='<w:spacing w:before="0" w:after="160"/>', size=30, bold=True, color="14263C")
+            add_para(s[2:].strip(), ppr='<w:spacing w:before="0" w:after="160"/>', style_id="Title", size=30, bold=True, color="14263C")
             i += 1
             continue
 
@@ -1261,6 +1364,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
             add_para(
                 h,
                 ppr='<w:keepNext/><w:spacing w:before="240" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="D4CFC4"/></w:pBdr>',
+                style_id="Heading1",
                 size=24,
                 bold=True,
                 color="14263C",
@@ -1269,7 +1373,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
             continue
 
         if s.startswith("### "):
-            add_para(s[4:].strip(), ppr='<w:keepNext/><w:spacing w:before="180" w:after="80"/>', size=21, bold=True, color="14263C")
+            add_para(s[4:].strip(), ppr='<w:keepNext/><w:spacing w:before="180" w:after="80"/>', style_id="Heading2", size=21, bold=True, color="14263C")
             i += 1
             continue
 
@@ -1282,11 +1386,11 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
             media_name = f"media/fig{img_counter}.png"
             media_files.append((rid, media_name, img_path))
             pw, ph = _png_dimensions(img_path)
-            # Fit cleanly to 6.5 inches (5943600 EMU)
+            # Fit cleanly to 6.5 inches (5943600 EMU — exact printable width for 1.0 in APA 7 margins)
             cx = 5943600
             cy = int(round(cx * (ph / pw)))
             body_xml.append(
-                f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="140" w:after="60"/></w:pPr>'
+                f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="140" w:after="60"/></w:pPr>'
                 f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" '
                 f'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
                 f'<wp:extent cx="{cx}" cy="{cy}"/>'
@@ -1301,7 +1405,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
                 f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
                 f'</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'
             )
-            add_para(cap, ppr='<w:spacing w:before="40" w:after="160"/>', size=18, italic=True, color="2D3748")
+            add_para(cap, ppr='<w:spacing w:before="40" w:after="160"/>', style_id="Caption", size=18, italic=True, color="2D3748")
             i += 1
             continue
 
@@ -1319,16 +1423,20 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
                 cap_txt = lines[j].strip().strip("*")
                 i = j + 1
             if cap_txt:
-                add_para(cap_txt, ppr='<w:keepNext/><w:spacing w:before="140" w:after="60"/>', size=19, bold=True, color="14263C")
+                add_para(cap_txt, ppr='<w:keepNext/><w:spacing w:before="140" w:after="60"/>', style_id="Caption", size=19, bold=True, color="14263C")
 
             headers = [c.strip() for c in tbl_lines[0].strip("|").split("|")]
+            col_ws = _docx_col_widths(len(headers), 9360)
+            tbl_grid_xml = "<w:tblGrid>" + "".join(f'<w:gridCol w:w="{cw}"/>' for cw in col_ws) + "</w:tblGrid>"
+
             rows_xml: List[str] = []
             # Header row
             hdr_cells = "".join(
-                '<w:tc><w:tcPr><w:shd w:val="clear" w:color="auto" w:fill="FAF9F6"/>'
+                f'<w:tc><w:tcPr><w:tcW w:w="{col_ws[c_idx]}" w:type="dxa"/>'
+                '<w:shd w:val="clear" w:color="auto" w:fill="FAF9F6"/>'
                 '<w:tcBorders><w:top w:val="single" w:sz="12" w:color="14263C"/><w:bottom w:val="single" w:sz="8" w:color="14263C"/></w:tcBorders></w:tcPr>'
-                f'<w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>{_docx_runs(h, 17, bold_all=True, color="14263C")}</w:p></w:tc>'
-                for h in headers
+                f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="40" w:after="40"/></w:pPr>{_docx_runs(h, 17, bold_all=True, color="14263C")}</w:p></w:tc>'
+                for c_idx, h in enumerate(headers)
             )
             rows_xml.append(f"<w:tr><w:trPr><w:tblHeader/></w:trPr>{hdr_cells}</w:tr>")
 
@@ -1341,28 +1449,32 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
                 bdr_bot = '<w:bottom w:val="single" w:sz="12" w:color="14263C"/>' if is_last else '<w:bottom w:val="single" w:sz="4" w:color="E2DED5"/>'
                 shd = '<w:shd w:val="clear" w:color="auto" w:fill="F4F1EA"/>' if is_total else ""
                 rc = "".join(
-                    f'<w:tc><w:tcPr>{shd}<w:tcBorders>{bdr_top}{bdr_bot}</w:tcBorders></w:tcPr>'
-                    f'<w:p><w:pPr><w:spacing w:before="35" w:after="35"/></w:pPr>{_docx_runs(c, 16, bold_all=is_total)}</w:p></w:tc>'
-                    for c in cells
+                    f'<w:tc><w:tcPr><w:tcW w:w="{col_ws[c_idx] if c_idx < len(col_ws) else col_ws[-1]}" w:type="dxa"/>'
+                    f'{shd}<w:tcBorders>{bdr_top}{bdr_bot}</w:tcBorders></w:tcPr>'
+                    f'<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="35" w:after="35"/></w:pPr>{_docx_runs(c, 16, bold_all=is_total)}</w:p></w:tc>'
+                    for c_idx, c in enumerate(cells)
                 )
                 rows_xml.append(f"<w:tr>{rc}</w:tr>")
 
             body_xml.append(
-                '<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/>'
+                '<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9360" w:type="dxa"/>'
+                '<w:tblLayout w:type="fixed"/>'
                 '<w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/>'
                 '<w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>'
+                + tbl_grid_xml
                 + "".join(rows_xml)
                 + "</w:tbl>"
             )
-            body_xml.append('<w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr></w:p>')
+            body_xml.append('<w:p><w:pPr><w:pStyle w:val="Normal"/><w:spacing w:before="0" w:after="80"/></w:pPr></w:p>')
             continue
 
         if in_refs:
-            add_para(s, ppr='<w:ind w:left="540" w:hanging="540"/><w:spacing w:before="0" w:after="80" w:line="260" w:lineRule="auto"/>', size=18)
+            add_para(s, ppr='<w:ind w:left="720" w:hanging="720"/><w:spacing w:before="0" w:after="80" w:line="260" w:lineRule="auto"/>', style_id="Normal", size=18)
         else:
-            add_para(s, ppr='<w:spacing w:before="0" w:after="110" w:line="276" w:lineRule="auto"/>', size=20)
+            add_para(s, ppr='<w:spacing w:before="0" w:after="110" w:line="276" w:lineRule="auto"/>', style_id="Normal", size=20)
         i += 1
 
+    # APA 7 standard 1.0-inch (1440 twips) margins on US Letter (12240 x 15840 twips)
     doc_xml = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
@@ -1370,8 +1482,45 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
         "<w:body>"
         + "".join(body_xml)
         + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/>'
-        '<w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr>'
+        '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>'
         "</w:body></w:document>"
+    )
+
+    styles_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        '<w:docDefaults>'
+        '<w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault>'
+        '<w:pPrDefault><w:pPr><w:spacing w:after="110" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault>'
+        '</w:docDefaults>'
+        '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
+        '<w:name w:val="Normal"/><w:qFormat/>'
+        '</w:style>'
+        '<w:style w:type="paragraph" w:styleId="Title">'
+        '<w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/>'
+        '<w:pPr><w:spacing w:before="0" w:after="160"/></w:pPr>'
+        '<w:rPr><w:b/><w:color w:val="14263C"/><w:sz w:val="30"/></w:rPr>'
+        '</w:style>'
+        '<w:style w:type="paragraph" w:styleId="Heading1">'
+        '<w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+        '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/><w:outlineLvl w:val="0"/></w:pPr>'
+        '<w:rPr><w:b/><w:color w:val="14263C"/><w:sz w:val="24"/></w:rPr>'
+        '</w:style>'
+        '<w:style w:type="paragraph" w:styleId="Heading2">'
+        '<w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+        '<w:pPr><w:keepNext/><w:spacing w:before="180" w:after="80"/><w:outlineLvl w:val="1"/></w:pPr>'
+        '<w:rPr><w:b/><w:color w:val="14263C"/><w:sz w:val="21"/></w:rPr>'
+        '</w:style>'
+        '<w:style w:type="paragraph" w:styleId="Caption">'
+        '<w:name w:val="caption"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+        '<w:pPr><w:spacing w:before="40" w:after="120"/></w:pPr>'
+        '<w:rPr><w:i/><w:color w:val="2D3748"/><w:sz w:val="18"/></w:rPr>'
+        '</w:style>'
+        '<w:style w:type="table" w:default="1" w:styleId="TableGrid">'
+        '<w:name w:val="Table Grid"/>'
+        '<w:tblPr><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>'
+        '</w:style>'
+        '</w:styles>'
     )
 
     content_types = (
@@ -1381,6 +1530,7 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
         '<Default Extension="xml" ContentType="application/xml"/>'
         '<Default Extension="png" ContentType="image/png"/>'
         '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+        '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
         "</Types>"
     )
     root_rels = (
@@ -1389,9 +1539,12 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
         '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
         "</Relationships>"
     )
-    doc_rels_items = "".join(
-        f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="{mname}"/>'
-        for rid, mname, _ in media_files
+    doc_rels_items = (
+        '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        + "".join(
+            f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="{mname}"/>'
+            for rid, mname, _ in media_files
+        )
     )
     doc_rels = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -1402,12 +1555,25 @@ def build_rdj_docx(md_path: Path, docx_path: Path) -> Path:
     with zipfile.ZipFile(docx_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("[Content_Types].xml", content_types)
         zf.writestr("_rels/.rels", root_rels)
+        zf.writestr("word/styles.xml", styles_xml)
         zf.writestr("word/document.xml", doc_xml)
         zf.writestr("word/_rels/document.xml.rels", doc_rels)
         for _, mname, mpath in media_files:
             zf.write(mpath, f"word/{mname}")
 
-    print(f"Built {docx_path.name} ({docx_path.stat().st_size / 1024.0:.1f} KB, {len(media_files)} embedded 300-DPI PNG figures)")
+    # Automated ISO/IEC 29500-1 structural self-check on generated .docx
+    ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    with zipfile.ZipFile(docx_path, "r") as zf:
+        for xml_part in ("[Content_Types].xml", "_rels/.rels", "word/styles.xml", "word/document.xml", "word/_rels/document.xml.rels"):
+            ET.fromstring(zf.read(xml_part))
+        doc_root = ET.fromstring(zf.read("word/document.xml"))
+        tbls = doc_root.findall(".//w:tbl", ns)
+        for t_idx, tbl in enumerate(tbls, 1):
+            grid = tbl.find("w:tblGrid", ns)
+            if grid is None or not grid.findall("w:gridCol", ns):
+                raise ValueError(f"DOCX table #{t_idx} missing mandatory ISO 29500 <w:tblGrid>!")
+
+    print(f"Built {docx_path.name} ({docx_path.stat().st_size / 1024.0:.1f} KB, {len(media_files)} embedded 350-DPI PNG figures, {len(tbls)} ISO tblGrid tables, styles.xml, 1.0in APA 7 margins)")
     return docx_path
 
 

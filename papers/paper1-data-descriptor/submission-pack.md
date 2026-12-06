@@ -20,10 +20,10 @@ All fields below are synchronized directly with `outputs/paper1_metrics.json` (r
   - Primary submission file (editable manuscript per RDJ author guidelines): `manuscript-rdj.docx`
   - Reference typeset PDF: `manuscript-rdj.pdf`
   - Synchronized APA 7 LaTeX source & BibTeX: `manuscript-rdj.tex`, `references.bib`
-  - High-resolution figures (300-DPI PNG + lossless SVG/PDF): `figures/fig1_*.{png,svg,pdf}`, `figures/fig2_*.{png,svg,pdf}`, `figures/fig3_*.{png,svg,pdf}`
+  - High-resolution figures (350-DPI PNG + lossless SVG/PDF): `figures/fig1_*.{png,svg,pdf}`, `figures/fig2_*.{png,svg,pdf}`, `figures/fig3_*.{png,svg,pdf}`
 - **Compliance Verification:**
-  - Abstract: **184 words** (limit: ≤ 200 words)
-  - Body (Sections 1–5 incl. Tables 1–2 & Declarations): **2,138 words** (entire manuscript excl. References: **2,492 words**; limit: ≤ 2,500 words)
+  - Abstract: **182 words** (limit: ≤ 200 words)
+  - Body (Sections 1–5 incl. Tables 1–2 & Declarations): **2,088 words** (entire manuscript excl. References: **2,380 words** in `.docx` / **2,444 words** in Markdown; limit: ≤ 2,500 words)
   - Citation style: **APA 7** (`biblatex` `style=apa` in `.tex`; APA 7 hanging indent in `.docx` and `.pdf`)
   - Keywords (6; limit 2–8): `workers' compensation; commercial surety bonds; FAIR open data; BLS QCEW; occupational injury statistics; state regulatory panels`
   - Repository DOI: `https://doi.org/10.5281/zenodo.24745495` (permanently archived on Zenodo, open CC BY 4.0 data / MIT code)
@@ -49,7 +49,7 @@ All fields below are synchronized directly with `outputs/paper1_metrics.json` (r
 
 ## 3. Working Paper & Preprint Deposit (Zenodo, OSF Preprints / SocArXiv, SSRN — $0)
 
-Upload **`manuscript-working-paper.pdf`** (15 pages, full methodology, 4 Booktabs tables, 3 vector figures, Python/R/DuckDB reproduction recipes, and Appendix A audit log):
+Upload **`manuscript-working-paper.pdf`** (14 pages, full methodology, 4 Booktabs tables, 3 publication-grade vector figures, Python/R/DuckDB reproduction recipes, and Appendix A audit log):
 
 ### 3.1 Zenodo Working Paper Deposit (Bidirectional DOI Linking)
 - **Upload Type:** `Publication` → `Working paper`
@@ -80,5 +80,5 @@ Upload **`manuscript-working-paper.pdf`** (15 pages, full methodology, 4 Booktab
 - [ ] Publish GitHub Release `v2026.12.7` and record newly minted Zenodo `v2026.12.7` Version DOI in `CITATION.cff` and `README.md`.
 - [ ] Deposit `manuscript-working-paper.pdf` on Zenodo (`describes` → `10.5281/zenodo.24745495`), OSF Preprints / SocArXiv, and SSRN.
 - [ ] Add reciprocal `isDescribedBy` link on the Zenodo dataset record.
-- [ ] Submit `manuscript-rdj.docx` (+ `manuscript-rdj.pdf` + 300-DPI figures) to RDJ at `https://researchdatajournal.org/`.
+- [ ] Submit `manuscript-rdj.docx` (+ `manuscript-rdj.pdf` + 350-DPI figures) to RDJ at `https://researchdatajournal.org/`.
 - [ ] Link both the Zenodo dataset DOI (`10.5281/zenodo.24745495`) and the Paper 1 preprint DOI inside ORCID (`0009-0006-5709-4716`) Works so Google Scholar, OpenAlex, and Crossref/DataCite resolve the full author graph automatically.

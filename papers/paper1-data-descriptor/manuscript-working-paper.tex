@@ -10,8 +10,8 @@
 \usepackage{csquotes}
 \usepackage{geometry}
 \geometry{margin=0.9in}
-\usepackage{mathptmx}
-\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
 \usepackage{booktabs,tabularx,array}
 \usepackage{graphicx}
 \usepackage{microtype}
@@ -51,21 +51,26 @@ Cross-state empirical research on United States workers' compensation, occupatio
 \noindent\textbf{JEL Classification:} C81, G22, J28, J31, K23, L51
 \end{abstract}
 
-
 \section{Introduction and Motivation}
+
 Empirical inquiry into United States workplace risk regulation sits at the intersection of labor economics, social insurance, actuarial science, occupational epidemiology, and administrative law. Unlike centrally administered national systems such as Social Security Disability Insurance (SSDI) or the United Kingdom's Employers' Liability (Compulsory Insurance) Act 1969, American workers' compensation and commercial surety bonding operate as highly fragmented subnational regimes. Every U.S. state enacts its own statutory wage-replacement formulas, weekly benefit ceilings, waiting periods, scheduled extremity duration tables, medical impairment guidelines, and coverage exemptions. These statutory differences are overlaid onto three structurally distinct actuarial governance architectures: \textbf{35 states} administered under National Council on Compensation Insurance (NCCI) advisory frameworks, \textbf{11 states} governed by autonomous independent rating bureaus (CA, DE, IN, MA, MI, MN, NC, NJ, NY, PA, WI), and \textbf{4 monopolistic state funds} (ND, OH, WA, WY) where private workers' compensation underwriting is prohibited by statute. Commercial surety bond mandates---protecting consumers, subcontractors, and state treasuries across construction contracting, motor-vehicle retailing, Department of Motor Vehicles (DMV) bonded titling, and notary commissioning---exhibit even deeper administrative dispersion across more than 150 state licensing commissions, revenue agencies, and local municipal authorities.
+
 Over four decades, foundational scholarship has established the economic importance of these interstate institutional differences. Seminal econometric studies demonstrated how statutory benefit generosity alters claim incidence, injury duration, and employer wage pass-through \parencite{krueger1990incentive,gruber1991incidence}, while subsequent work examined benefit adequacy, moral hazard, and interactions with federal disability programs \parencite{guo2010workers,bronchetti2012revisiting}. In parallel, occupational safety researchers investigated secular injury declines alongside systematic underreporting and survey-scope limitations in the Bureau of Labor Statistics Survey of Occupational Injuries and Illnesses \parencite{boden2008capture,ruser2008examining}. Yet despite the richness of this theoretical literature, contemporary cross-state empirical work remains bottlenecked by five recurring data-engineering obstacles:
+
 \begin{enumerate}
   \item \textbf{Non-Machine-Readable Statutory Bulletins:} State workers' compensation agencies publish annual and mid-year maximum Temporary Total Disability (TTD) and Permanent Partial Disability (PPD) rate resets inside heterogeneous PDF circulars and HTML tables. Four jurisdictions codify monthly rather than weekly statutory caps, five currently compute weekly indemnity from after-tax spendable earnings rather than gross Average Weekly Wage (AWW), and nearly half publish fractional-cent ceilings that generate substantial dollar errors when naively rounded to integers prior to multiplying by scheduled extremity weeks.
   \item \textbf{Unflagged Privacy Suppressions in Federal Wage Downloads:} Raw CSV downloads from the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW) encode complementary disclosure suppressions under the Confidential Information Protection and Statistical Efficiency Act (CIPSEA, \texttt{disclosure\_code = "N"}) as literal numeric zeros (\texttt{0}). Ingesting raw BLS construction-sector files without inspecting \texttt{disclosure\_code} silently treats suppressed states as having zero construction wages and zero construction employment, severely biasing interstate payroll-share regressions.
-  \item \textbf{First-Quarter Bonus Seasonality Distortion:} Because executive bonuses, profit-sharing payouts, and equity vestings concentrate heavily in the first calendar quarter, calculating workers' compensation benefit adequacy ratios ($\text{TTD Cap} \div \text{SAWW}$) against first-quarter QCEW snapshots artificially depresses apparent statutory adequacy by 8.5 to 16.1 percentage points relative to full-year 2025 averages and by 14.7 to 19.4 percentage points relative to bonus-free second-quarter benchmarks in finance- and headquarters-intensive states.
+  \item \textbf{First-Quarter Bonus Seasonality Distortion:} Because executive bonuses, profit-sharing payouts, and equity vestings concentrate heavily in the first calendar quarter, calculating workers' compensation benefit adequacy ratios ($\text{TTD Cap} \div \text{SAWW}$) against first-quarter QCEW snapshots artificially depresses apparent statutory adequacy by 8.5 to 16.1 percentage points relative to full-year 2025 averages and by 10.2 to 19.4 percentage points relative to bonus-free second-quarter benchmarks across major finance- and headquarters-intensive states (CT, IL, MA, NY, and NJ).
   \item \textbf{Absence of Open NAICS-to-Class-Code Crosswalks:} Federal occupational injury statistics (BLS SOII) are indexed by North American Industry Classification System (NAICS) codes, whereas commercial workers' compensation underwriting and loss-cost manuals use 4-digit governing class codes. Because proprietary manuals published by NCCI Holdings, Inc. are strictly copyrighted, researchers lack a transparent, non-copyright, normalized crosswalk table connecting public federal injury panels to commercial trade risk tiers.
   \item \textbf{Empirical Neglect of Commercial Surety Regulation:} While aggregate annual summaries such as National Academy of Social Insurance reports \parencite{nasi2026wc} and the biennial Oregon Workers' Compensation Premium Rate Ranking \parencite{oregondcbs2024} track workers' compensation macro trends, no harmonized, machine-readable 50-state relational dataset integrates commercial contractor license bonds, auto dealer bonds, DMV bonded-title statutes, notary bond mandates, and federal surety enforcement clocks (ERISA Section 412, FMCSA BMC-84, CBP continuous customs bonds, and SBA performance guarantees) alongside workers' compensation and labor-market exposure panels.
 \end{enumerate}
+
 \textbf{CompBond Open Data v2026.12.7} \parencite{yang2026compbond} addresses all five barriers within a single, open, FAIR-compliant \parencite{wilkinson2016fair} relational corpus archived permanently on Zenodo (Concept DOI: \texttt{10.5281/zenodo.24745495}; prior release v2026.12.6 Version DOI: \texttt{10.5281/zenodo.24890049}) under a dual license (CC BY 4.0 for data compilation and documentation, acknowledging underlying public-domain U.S. government works; MIT License for code and collectors). Grounded in classical relational database normalization \parencite{codd1970relational}, tidy tabular conventions \parencite{wickham2014tidy}, Frictionless Data Package Version 2 specifications \parencite{frictionless2024}, and structured datasheet documentation \parencite{gebru2021datasheets}, this release serves as a unified methodological anchor for downstream empirical studies on workers' compensation adequacy, occupational safety dynamics, and commercial surety regulatory asymmetry.
 
 \section{Four-Tier Epistemic Provenance Architecture and Compilation Protocol}
-Multi-source socio-legal datasets frequently fail peer review when objective government statistics, primary statutory texts, agency benchmark reports, and author-constructed heuristic indicators are blended together without epistemic boundaries. Release v2026.12.7 resolves this structural risk by partitioning all 11 core tables and analytic fields across a strict \textbf{four-tier epistemic taxonomy} (Figure 1). Downstream econometricians can filter strictly to Tiers 1--3 for pure government and statutory causal designs while utilizing Tier 4 tables transparently for exploratory benchmarking and occupational crosswalks.
+
+Multi-source socio-legal datasets frequently fail peer review when objective government statistics, primary statutory texts, agency benchmark reports, and author-constructed heuristic indicators are blended together without epistemic boundaries. Release v2026.12.7 resolves this structural risk by partitioning all 11 core tables and analytic fields across a strict \textbf{four-tier epistemic taxonomy} (Figure~\ref{fig:p1fig1}). Downstream econometricians can filter strictly to Tiers 1--3 for pure government and statutory causal designs while utilizing Tier 4 tables transparently for exploratory benchmarking and occupational crosswalks.
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_relational_er_epistemic_architecture.pdf}
@@ -74,14 +79,18 @@ Multi-source socio-legal datasets frequently fail peer review when objective gov
 \end{figure}
 
 \subsection{Tier 1: Official Federal Statistical APIs (100\% Public-API Reproducible)}
+
 All Tier 1 observations are fetched directly from official U.S. Department of Labor servers using two standalone, zero-API-key Node.js 18+ collectors distributed inside \texttt{scripts/}:
+
 \begin{itemize}
   \item \textbf{BLS QCEW Longitudinal Panel and Bonus-Free SAWW Snapshot (\texttt{scripts/fetch\_bls\_qcew\_panel.mjs}):} Queries the official BLS QCEW Open Data CSV API (\url{https://data.bls.gov/cew/data/api/}; \cite{blsqcew2026}) across all 50 states plus the District of Columbia (51 jurisdictions) over nine periods: seven annual averages (2019 through 2025, \texttt{period\_type = "annual"}) and two 2026 quarterly releases (2026 Q1 Rev. 1 and bonus-free 2026 Q2, \texttt{period\_type = "quarterly"}). Two sector slices are extracted per jurisdiction-period: All-Industry Total Covered (\texttt{own\_code = 0}, \texttt{industry\_code = 10}, \texttt{agglvl\_code = 50}, \texttt{size\_code = 0}) and Private Construction (\texttt{own\_code = 5}, \texttt{industry\_code = 23}, \texttt{agglvl\_code = 54}, \texttt{size\_code = 0}). The script deterministically sorts rows by (\texttt{state\_fips}, \texttt{year}, \texttt{period\_label}), inspects \texttt{disclosure\_code === "N"} to prevent zero corruption, writes \texttt{panel-bls-qcew-2019-2026.\{csv,json\}} (459 rows, 25 columns), and joins the bonus-free 2026 Q2 Statewide Average Weekly Wage (SAWW) against exact-cent statutory TTD caps from \texttt{state-settlement-2026.json} to emit \texttt{bls-saww-2026.\{csv,json\}} (50 rows, 19 columns, uniform \texttt{schema\_version = "2.3.0"}).
   \item \textbf{Unified 46-NAICS BLS SOII Injury Incidence Panel (\texttt{scripts/fetch\_bls\_soii\_rates.mjs}):} Queries the official BLS SOII Public Data API v1 (\url{https://api.bls.gov/publicAPI/v1/timeseries/data/}; \cite{blssoii2026}) for 2021--2025 national private-industry (\texttt{area\_code = 100}) annual incidence rates per 100 full-time equivalent (FTE) workers (\texttt{data\_type = 3}) across three severity tiers: Total Recordable Cases (TRC, \texttt{case\_type = 1}, series suffix \texttt{31100}), Days Away, Restricted, or Transferred (DART, \texttt{case\_type = 2}, suffix \texttt{32100}), and Days Away from Work (DAFW, \texttt{case\_type = 3}, suffix \texttt{33100}). To eliminate earlier scope divergence between core and vertical distributions, all \textbf{46 NAICS industries $\times$ 5 years = 230 rows} are unified directly inside \texttt{bls-soii-injury-rates-2021-2025.\{csv,json\}}, preserving verbatim BLS series IDs, uniform 1-decimal CSV formatting, and an explicit \texttt{is\_leaf\_industry} boolean separating \textbf{43 mutually exclusive leaf industries} from \textbf{3 nested parent aggregates} (000000 All Private Industry, 238 Specialty Trade Contractors, and 2381 Foundation, Structure, and Building Exterior Contractors).
 \end{itemize}
 
 \subsection{Tier 2: Primary Statutory and Regulatory Codifications}
+
 Tier 2 tables---\texttt{state-settlement-2026} (50 rows), \texttt{state-bonds-2026} (50 rows), \texttt{federal-and-intl-statutes-2026} (14 rows), \texttt{compliance-enforcement-2026} (25 rows), and the institutional governance and statute fields of \texttt{state-wc-2026} (50 rows)---codify active 2026 primary legal texts on a semi-annual verification cycle aligned with dominant January 1, July 1, and October 1 statutory reset dates, supplemented by an automated daily \texttt{.gov} endpoint freshness sentinel. Five technical standardization rules enforce cross-jurisdiction precision:
+
 \begin{enumerate}
   \item \textbf{Exact-Cent Cap Storage and Exact 52/12 Monthly Normalization:} \texttt{state-settlement-2026} stores both whole-dollar display figures (\texttt{max\_weekly\_ttd\_usd}, \texttt{max\_weekly\_ppd\_usd}) and exact statutory cents (\texttt{max\_weekly\_ttd\_exact\_usd}, \texttt{max\_weekly\_ppd\_exact\_usd}). Four states codify statutory disability maximums on a monthly basis (\texttt{is\_monthly\_converted = true}): \textbf{Arizona} (A.R.S. \S\, 23-1041(E), \$4,087.33/mo $\to$ \$943.23/wk), \textbf{Nevada} (NRS 616C.475, \$5,691.79/mo $\to$ \$1,313.49/wk), \textbf{Washington} (RCW 51.32.060, \$9,981.00/mo $\to$ \$2,303.31/wk), and \textbf{Wyoming} (Wyo. Stat. \S\, 27-14-403, \$5,620.33/mo $\to$ \$1,297.00/wk; PPD two-thirds = \$864.67/wk). All four are converted strictly via exact rational division by 52/12 weeks per month (\texttt{ROUND\_HALF\_UP} to the nearest cent, eliminating 1-cent truncation drift from 4.3333 approximations):
   \begin{equation}
@@ -94,19 +103,23 @@ Tier 2 tables---\texttt{state-settlement-2026} (50 rows), \texttt{state-bonds-20
 \end{enumerate}
 
 \subsection{Tier 3: Verbatim Official Agency Benchmark Digitization}
+
 \texttt{oregon-dcbs-wc-rate-ranking-2024} (51 rows, 16 columns) transcribes verbatim Table 1 (pp. 11--12) of the biennial \emph{2024 Oregon Workers' Compensation Premium Rate Ranking Summary} (Report 440-2083; \cite{oregondcbs2024}). By applying a constant 50-classification Oregon payroll mix across all 50 states and the District of Columbia, Oregon DCBS isolates interstate insurance pricing differentials from cross-state industrial composition, spanning \textbf{\$0.50 per \$100 payroll} in North Dakota (Rank \#51, 45\% of median) to \textbf{\$2.52} in Hawaii (Rank \#1, 231\% of median), with a 51-jurisdiction study median of \textbf{\$1.09} (NJ \#2 \$2.16, NY \#3 \$1.98, CA \#4 \$1.86, DC \#43 \$0.73; 50-state median excluding DC is \$1.10, exact \$1.095). These pure-government index rates are joined 1:1 into \texttt{state-wc-2026} for zero-friction cross-table joins.
 
 \subsection{Tier 4: Heuristic Public Benchmarks and Atomic 1NF Bridge}
+
 \texttt{class-codes-2026} (50 core underwriting codes, 17 columns; median midpoint \$5.13 per \$100 payroll [exact \$5.125], mean \$5.81, range \$0.22 for 8803 CPA \& Accounting to \$22.15 for 5551 Roofing) and \texttt{state-wc-2026.rate\_multiplier} represent broad, publicly observable benchmark intervals compiled exclusively from public State Department of Insurance filings, independent rating bureaus, and state fund rate tables. \textbf{CompBond does not scrape, reproduce, or distribute copyrighted NCCI Holdings, Inc. manuals or proprietary subscriber loss-cost tables.} To support lossless relational joins between BLS SOII injury rates and underwriting risk classes without repeating delimited lists, \texttt{naics-class-code-bridge-2026} decomposes \textbf{46 validated atomic (\texttt{naics\_code}, \texttt{class\_code}) pairs} linking \textbf{32 NAICS industries} to \textbf{31 core class codes} (22 \texttt{direct\_trade\_match} and 24 \texttt{sector\_alignment}).
 
 \section{Relational Schema, Extended Verticals, and Verification Suite}
-All 11 core tables are delivered as byte-synchronized UTF-8 CSV and JSON pairs (22 data files, 1,075 total rows, 239 total typed fields), accompanied by 11 strict Draft 2020-12 JSON Schemas (\texttt{additionalProperties: false}, uniform \texttt{schema\_version = "2.3.0"}), a Frictionless Data Package Version 2 manifest (\texttt{datapackage.json}; \cite{frictionless2024}), and a SHA-256 cryptographic digest file (\texttt{CHECKSUMS.sha256}). Every state-level table harmonizes on zero-padded 2-digit U.S. Census FIPS codes (\texttt{state\_fips}), 2-letter postal abbreviations (\texttt{state\_code}), ISO 3166-2 codes (\texttt{iso\_3166\_2}), and U.S. Census Regions and Divisions for immediate linkage to Census County Business Patterns (CBP), American Community Survey (ACS), NAIC Statutory Filings, and FRED series. Table 1 presents the complete core relational inventory.
+
+All 11 core tables are delivered as byte-synchronized UTF-8 CSV and JSON pairs (22 data files, 1,075 total rows, 239 total typed fields), accompanied by 11 strict Draft 2020-12 JSON Schemas (\texttt{additionalProperties: false}, uniform \texttt{schema\_version = "2.3.0"}), a Frictionless Data Package Version 2 manifest (\texttt{datapackage.json}; \cite{frictionless2024}), and a SHA-256 cryptographic digest file (\texttt{CHECKSUMS.sha256}). Every state-level table harmonizes on zero-padded 2-digit U.S. Census FIPS codes (\texttt{state\_fips}), 2-letter postal abbreviations (\texttt{state\_code}), ISO 3166-2 codes (\texttt{iso\_3166\_2}), and U.S. Census Regions and Divisions for immediate linkage to Census County Business Patterns (CBP), American Community Survey (ACS), NAIC Statutory Filings, and FRED series. Table~\ref{tab:p1tbl1} presents the complete core relational inventory.
+
 \begin{table}[htbp]
   \centering
   \footnotesize
   \caption{Complete relational inventory of CompBond Open Data v2026.12.7 (CompBond Schema 2.3.0), reproduced via \texttt{replicate\_paper1.py}.}
   \label{tab:p1tbl1}
-  \begin{tabularx}{\textwidth}{llrrXrX}
+  \begin{tabularx}{\textwidth}{llrr>{\hsize=0.68\hsize\raggedright\arraybackslash}Xr>{\hsize=1.32\hsize\raggedright\arraybackslash}X}
     \toprule
     \textbf{Table Name} & \textbf{Epistemic Tier} & \textbf{Rows} & \textbf{Cols} & \textbf{Primary Key} & \textbf{FKs} & \textbf{Primary Provenance \& Scope} \\
     \midrule
@@ -128,7 +141,9 @@ All 11 core tables are delivered as byte-synchronized UTF-8 CSV and JSON pairs (
 \end{table}
 
 \subsection{Declared Relational Foreign Keys and Extended Analytical Verticals}
+
 \texttt{datapackage.json} declares and \texttt{scripts/validate\_datasets.py} enforces \textbf{9 formal foreign-key constraints} across the core schema:
+
 \begin{enumerate}
   \item \texttt{state-wc-2026.state\_code} $\to$ \texttt{oregon-dcbs-wc-rate-ranking-2024.state\_code}
   \item \texttt{panel-bls-qcew-2019-2026.state\_code} $\to$ \texttt{oregon-dcbs-wc-rate-ranking-2024.state\_code}
@@ -137,20 +152,24 @@ All 11 core tables are delivered as byte-synchronized UTF-8 CSV and JSON pairs (
   \item \texttt{bls-saww-2026.\{state\_code, state\_fips\}} $\to$ \texttt{state-wc-2026.\{state\_code, state\_fips\}} (2 FKs)
   \item \texttt{naics-class-code-bridge-2026.class\_code} $\to$ \texttt{class-codes-2026.code} (supplemented by programmatic \texttt{naics\_code} membership verification against \texttt{bls-soii-injury-rates-2021-2025.naics\_code} inside \texttt{validate\_datasets.py}).
 \end{enumerate}
+
 In addition to the 11 core tables, the \texttt{kaggle-verticals/} directory packages two domain-specialized derivative verticals compiled deterministically from the same audited v2026.12.7 foundation for community econometrics and Kaggle reproducibility:
+
 \begin{itemize}
   \item \textbf{Extended Vertical \#2 (\texttt{us-workplace-safety-wages-osha-panel/}, 791 rows across 4 tables, 91 documented columns):} Pairs the 459-row BLS QCEW longitudinal panel (459$\times$25), the 230-row 46-NAICS BLS SOII panel (230$\times$20), the 51-row Oregon DCBS ranking (51$\times$16), and a 51-row pre-joined wage-inflation and statutory-adequacy cross-section (51$\times$30), bundled with an executable 4-plate CAVS 2.0 econometric notebook.
   \item \textbf{Extended Vertical \#3 (\texttt{us-commercial-surety-bond-dmv-rules-2026/}, 168 rows across 4 tables, 106 documented columns):} Expands Tier 2 commercial surety statutes into dedicated 50-state contractor license bond (\texttt{state-contractor-license-bonds-2026.csv}, 50$\times$31), motor-vehicle dealer bond (\texttt{state-auto-dealer-bonds-dmv-2026.csv}, 50$\times$28), DMV bonded-title rule (\texttt{state-dmv-bonded-title-rules-2026.csv}, 50$\times$27), and 18-program federal commercial surety (\texttt{federal-commercial-surety-statutes-2026.csv}, 18$\times$20) tables with filing-method (electronic/hybrid/paper), local-bond layering, and statutory multiplier indicators.
 \end{itemize}
 
 \section{Technical Validation and Cross-Table Empirical Diagnostics}
-Every release passes six automated gate classes inside \texttt{scripts/validate\_datasets.py} (zero external dependencies): (1) Draft 2020-12 JSON Schema verification with universal \texttt{schema\_version = "2.3.0"} and \texttt{release\_version} parity; (2) 100\% CSV$\leftrightarrow$JSON column, ordering, null, and cell equivalence; (3) Frictionless composite primary-key uniqueness (\texttt{["state\_code", "period\_label"]} resolving an earlier 51-row collision when 2026 Q1 and 2026 Q2 shared \texttt{year = 2026}) and 9-FK referential integrity; (4) actuarial, statutory, and OSHA mathematical invariants (exact 52/12 monthly conversion on AZ/NV/WA/WY, RI \texttt{gross\_aww} at 62\% and exact 5-state spendable set, \texttt{rate\_low <= benchmark\_mid <= rate\_high}, \texttt{PPD <= TTD}, exact-cent scheduled extremity formulas, \texttt{min <= baseline <= max}, \texttt{DAFW <= DART <= TRC}, and exact 35/11/4 bureau counts); (5) scholarly prose hygiene; and (6) byte-level SHA-256 checksum parity across all 22 data files. Table 2 summarizes the live cross-table empirical benchmarks verified directly from v2026.12.7 using standard half-away-from-zero rounding.
+
+Every release passes six automated gate classes inside \texttt{scripts/validate\_datasets.py} (zero external dependencies): (1) Draft 2020-12 JSON Schema verification with universal \texttt{schema\_version = "2.3.0"} and \texttt{release\_version} parity; (2) 100\% CSV$\leftrightarrow$JSON column, ordering, null, and cell equivalence; (3) Frictionless composite primary-key uniqueness (\texttt{["state\_code", "period\_label"]} resolving an earlier 51-row collision when 2026 Q1 and 2026 Q2 shared \texttt{year = 2026}) and 9-FK referential integrity; (4) actuarial, statutory, and OSHA mathematical invariants (exact 52/12 monthly conversion on AZ/NV/WA/WY, RI \texttt{gross\_aww} at 62\% and exact 5-state spendable set, \texttt{rate\_low <= benchmark\_mid <= rate\_high}, \texttt{PPD <= TTD}, exact-cent scheduled extremity formulas, \texttt{min <= baseline <= max}, \texttt{DAFW <= DART <= TRC}, and exact 35/11/4 bureau counts); (5) scholarly prose hygiene; and (6) byte-level SHA-256 checksum parity across all 22 data files. Table~\ref{tab:p1tbl2} summarizes the live cross-table empirical benchmarks verified directly from v2026.12.7 using standard half-away-from-zero rounding.
+
 \begin{table}[htbp]
   \centering
   \footnotesize
   \caption{Technical validation and cross-table empirical benchmarks verified directly from v2026.12.7.}
   \label{tab:p1tbl2}
-  \begin{tabularx}{\textwidth}{lXXl}
+  \begin{tabularx}{\textwidth}{l>{\hsize=0.68\hsize\raggedright\arraybackslash}X>{\hsize=1.32\hsize\raggedright\arraybackslash}Xl}
     \toprule
     \textbf{Validation Dimension} & \textbf{Sample / Scope} & \textbf{Verified Live Result (\texttt{replicate\_paper1.py})} & \textbf{Epistemic Tier} \\
     \midrule
@@ -169,7 +188,9 @@ Every release passes six automated gate classes inside \texttt{scripts/validate\
 \end{table}
 
 \subsection{Concordance Audit (Tier 4 vs. Tier 3) and Epistemic Discipline}
-Panel A of Figure 2 evaluates parametric and rank concordance between the Tier 4 heuristic \texttt{rate\_multiplier} and Tier 3 official Oregon DCBS CY 2024 constant-mix index rates across all 50 U.S. states. Ordinary least squares with full 2$\times$2 \textcite{mackinnon1985hc3} HC3 heteroskedasticity-consistent covariance estimation yields a slope of $\hat{\beta} = 1.80$ ($SE_{\text{HC3}} = 0.25$, $t_{\text{HC3}} = 7.15$, $p = 4.36\times 10^{-9}$), Pearson $r = 0.8269$ ($R^2 = 0.6838$), and midrank Spearman $\rho = 0.8472$, with a matching 95\% HC3 pointwise Student-$t$ confidence band. Residual dispersion reflects post-2024 bureau rate filings, Oregon's fixed 50-class industrial weighting versus national sector mixes, and carrier dividend structures. Crucially, because heuristic multipliers may reflect publicly observable rate environments, \textbf{this correlation is reported strictly as an internal consistency and concordance diagnostic rather than independent causal validation.} Researchers estimating causal pricing regressions should specify Tier 3 \texttt{oregon\_dcbs\_2024\_index\_usd} directly as the dependent or control variable.
+
+Panel a of Figure~\ref{fig:p1fig2} evaluates parametric and rank concordance between the Tier 4 heuristic \texttt{rate\_multiplier} and Tier 3 official Oregon DCBS CY 2024 constant-mix index rates across all 50 U.S. states. Ordinary least squares with full 2$\times$2 \textcite{mackinnon1985hc3} HC3 heteroskedasticity-consistent covariance estimation yields a slope of $\hat{\beta} = 1.80$ ($SE_{\text{HC3}} = 0.25$, $t_{\text{HC3}} = 7.15$, $p = 4.36\times 10^{-9}$), Pearson $r = 0.8269$ ($R^2 = 0.6838$), and midrank Spearman $\rho = 0.8472$, with a matching 95\% HC3 pointwise Student-$t$ confidence band. Residual dispersion reflects post-2024 bureau rate filings, Oregon's fixed 50-class industrial weighting versus national sector mixes, and carrier dividend structures. Crucially, because heuristic multipliers may reflect publicly observable rate environments, \textbf{this correlation is reported strictly as an internal consistency and concordance diagnostic rather than independent causal validation.} Researchers estimating causal pricing regressions should specify Tier 3 \texttt{oregon\_dcbs\_2024\_index\_usd} directly as the dependent or control variable.
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_cross_table_validation_adequacy_dcbs.pdf}
@@ -178,13 +199,15 @@ Panel A of Figure 2 evaluates parametric and rank concordance between the Tier 4
 \end{figure}
 
 \subsection{Statutory Benefit Adequacy, Wage-Base Regimes, and Q1 Bonus Distortion}
-Joining Tier 2 exact-cent weekly TTD ceilings (\texttt{state-settlement-2026}) against Tier 1 bonus-free 2026 Q2 BLS SAWW (\texttt{bls-saww-2026}) reveals wide interstate variation (Figure 2, Panel B; Table 3). Across all 50 states, exact-cent TTD ceilings span 3.71$\times$---from \$654.63/wk in Mississippi to \$2,431.00/wk in Iowa (effective July 1, 2026), with a 50-state median of \$1,305.25/wk (exact \$1,305.245) and mean of \$1,392.13/wk. Expressed as a share of local 2026 Q2 SAWW, statutory adequacy ranges from 57.4\% in Georgia to 201.4\% in Iowa (median 98.2\%, mean 100.5\%).
+
+Joining Tier 2 exact-cent weekly TTD ceilings (\texttt{state-settlement-2026}) against Tier 1 bonus-free 2026 Q2 BLS SAWW (\texttt{bls-saww-2026}) reveals wide interstate variation (Figure~\ref{fig:p1fig2}, Panel b; Table~\ref{tab:p1tbl3}). Across all 50 states, exact-cent TTD ceilings span 3.71$\times$---from \$654.63/wk in Mississippi to \$2,431.00/wk in Iowa (effective July 1, 2026), with a 50-state median of \$1,305.25/wk (exact \$1,305.245) and mean of \$1,392.13/wk. Expressed as a share of local 2026 Q2 SAWW, statutory adequacy ranges from 57.4\% in Georgia to 201.4\% in Iowa (median 98.2\%, mean 100.5\%).
+
 \begin{table}[htbp]
   \centering
   \footnotesize
   \caption{Cross-regime comparison of employer cost index (Tier 3 Oregon DCBS) and worker statutory adequacy (Tier 2 $\div$ Tier 1 2026 Q2 SAWW) using standard half-up rounding matching DuckDB SQL (unrounded medians: Monopolistic DCBS \$1.015, Monopolistic mean DCBS \$0.9850, All-50 DCBS \$1.095 vs. 51-jurisdiction incl. DC study median \$1.09). Omnibus Kruskal--Wallis across the three regimes yields $H = 3.391$ ($p = 0.1835$) for adequacy and $H = 1.513$ ($p = 0.4693$) for DCBS rates, reflecting limited non-parametric power with $n = 4$ monopolistic funds.}
   \label{tab:p1tbl3}
-  \begin{tabularx}{\textwidth}{lrrrrrX}
+  \begin{tabularx}{\textwidth}{lrrrrr>{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Actuarial Governance Regime} & \textbf{States} & \textbf{Mean Oregon DCBS 2024 (\$/\$100)} & \textbf{Median DCBS (\$/\$100)} & \textbf{Mean 2026 Exact TTD (\$/wk)} & \textbf{Mean 2026 Q2 Adequacy (\%)} & \textbf{Median Q2 Adequacy (\%)} \\
     \midrule
@@ -196,17 +219,22 @@ Joining Tier 2 exact-cent weekly TTD ceilings (\texttt{state-settlement-2026}) a
     \bottomrule
   \end{tabularx}
 \end{table}
+
 Two institutional measurement findings emerge immediately from the harmonized join:
+
 \begin{enumerate}
   \item \textbf{Spendable vs. Gross Wage-Base Stratification (Descriptive Pattern, Non-Significant at 5\%):} Following Rhode Island's statutory repeal of spendable-wage calculation for post-2021 injuries (R.I. Gen. Laws \S\, 28-33-17), the five active spendable after-tax states (AK, CT, IA, ME, MI) average 125.6\% statutory cap-to-SAWW adequacy (median 111.5\%) versus 97.7\% (median 98.0\%) across the 45 gross-AWW states---a descriptive mean difference of +27.9 percentage points. However, because of small group size ($n = 5$) and Iowa's 201.4\% statutory outlier, this difference does \textbf{not} reach conventional 5\% statistical significance (two-sided Mann--Whitney $U = 164.5$, $z = 1.682$, asymptotic $p = 0.0926$, exact combinatorial permutation $p = 0.0947$). Excluding Iowa reduces the remaining 4-state spendable mean to 106.7\% (median 104.3\%, $U = 119.5$, exact permutation $p = 0.2968$), illustrating why small-$n$ institutional indicators require exact permutation inference and outlier sensitivity checks.
-  \item \textbf{Quantifying the BLS Q1 Bonus Distortion:} Across all 51 jurisdictions in \texttt{panel-bls-qcew-2019-2026}, 2026 Q1 average weekly wages exceed 2025 full-year averages by a median of +6.23\% and exceed 2026 Q2 wages by a median of +6.26\%. The spike is acute in finance and corporate-headquarters states: \textbf{New York} (2026 Q1 \$2,361/wk vs. 2025 \$1,922/wk, +22.84\%; vs. 2026 Q2 \$1,834/wk, +28.74\%), \textbf{Connecticut} (+18.80\% vs. 2025), \textbf{Massachusetts} (+14.18\%), \textbf{New Jersey} (+13.32\%), \textbf{Illinois} (+12.41\%), and \textbf{Delaware} (+10.45\%). Evaluating statutory TTD caps against 2026 Q1 wages depresses apparent adequacy by 12.4 to 16.1 percentage points relative to 2025 annual SAWW (CT 16.1 pp, IL 14.7 pp, MA 13.0 pp, IA 12.4 pp, NY 12.4 pp) and by 14.7 to 19.4 percentage points relative to bonus-free 2026 Q2 SAWW (CT 19.4 pp, IL 17.5 pp, NY 15.6 pp, IA 14.7 pp, MA 14.7 pp). Anchoring \texttt{bls-saww-2026} to bonus-free 2026 Q2 removes this artificial denominator inflation.
+  \item \textbf{Quantifying the BLS Q1 Bonus Distortion:} Across all 51 jurisdictions in \texttt{panel-bls-qcew-2019-2026}, 2026 Q1 average weekly wages exceed 2025 full-year averages by a median of +6.23\% and exceed 2026 Q2 wages by a median of +6.26\%. The spike is acute in finance and corporate-headquarters states: \textbf{New York} (2026 Q1 \$2,361/wk vs. 2025 \$1,922/wk, +22.84\%; vs. 2026 Q2 \$1,834/wk, +28.74\%), \textbf{Connecticut} (+18.80\% vs. 2025), \textbf{Massachusetts} (+14.18\%), \textbf{New Jersey} (+13.32\%), \textbf{Illinois} (+12.41\%), and \textbf{Delaware} (+10.45\%). Evaluating statutory TTD caps against 2026 Q1 wages depresses apparent adequacy in major finance and headquarters hubs by 8.5 to 16.1 percentage points relative to 2025 annual SAWW (CT 16.1 pp, IL 14.7 pp, MA 13.0 pp, NY 12.4 pp, NJ 8.5 pp) and by 10.2 to 19.4 percentage points relative to bonus-free 2026 Q2 SAWW (CT 19.4 pp, IL 17.5 pp, NY 15.6 pp, MA 14.7 pp, NJ 10.2 pp). Iowa exhibits a comparably large percentage-point decline (12.4 pp vs. 2025; 14.7 pp vs. Q2), not from financial-sector bonus concentration---its Q1 wage uptick (+6.63\% vs. 2025; +7.87\% vs. Q2) tracks the national median---but through a mechanical base-ratio multiplier on its unusually high 201.4\% statutory cap. Anchoring \texttt{bls-saww-2026} to bonus-free 2026 Q2 removes this denominator inflation uniformly.
 \end{enumerate}
 
 \subsection{Cross-Sector Commercial Surety Asymmetry and Construct Robustness}
+
 Across the 49 fixed-USD jurisdictions in \texttt{state-bonds-2026} (excluding Delaware's 6\% percentage regime), \textbf{43 states (87.8\%)} impose higher baseline surety bonds on retail motor-vehicle dealers (median \$50,000) than on residential/commercial construction contractors (median \$15,000; median dealer-to-contractor ratio 2.50$\times$, mean 3.09$\times$), with near-zero linear correlation across sectors (Pearson $r = 0.1032$, Spearman $\rho = 0.3817$). Because \texttt{contractor\_bond\_baseline\_usd} spans four distinct statutory constructs---12 statewide-mandatory contractor bond regimes, optional net-worth or working-capital alternative bonds (such as NC \$175,000, VA \$50,000, and MD \$30,000), out-of-state-only mandates (IA \$25,000), and representative baselines in 28 locally regulated \texttt{Trade / Local} jurisdictions---we test subsample construct validity directly. Restricting strictly to the \textbf{12 statewide-mandatory contractor bond states} (\texttt{contractor\_scope = "Statewide"}), the cross-sector asymmetry persists in full force: contractor median \$15,000 versus dealer median \$50,000 (10/12 = 83.3\% higher, Pearson $r = -0.1178$). Excluding North Carolina's optional net-worth alternative ($n = 48$) lowers the contractor mean from \$18,571 to \$15,313 ($r = 0.1723$), confirming that subnational surety floors reflect departmental path dependence rather than unified consumer-loss actuarial calibration.
 
 \section{Missingness Transparency, Provenance Boundaries, and Limitations}
-Administrative datasets gain credibility from explicit documentation of suppressed observations and structural boundaries (Figure 3).
+
+Administrative datasets gain credibility from explicit documentation of suppressed observations and structural boundaries (Figure~\ref{fig:p1fig3}).
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_missingness_cipsea_soii_coverage.pdf}
@@ -215,13 +243,15 @@ Administrative datasets gain credibility from explicit documentation of suppress
 \end{figure}
 
 \subsection{Complete 40-Cell BLS QCEW CIPSEA Disclosure Ledger}
-Under CIPSEA, BLS suppresses Private Construction (NAICS 23, \texttt{own\_code = 5}) wage and employment figures whenever publication would allow residual subtraction of suppressed public-sector construction cells (\texttt{own\_code = 2} or \texttt{3}), outputting literal \texttt{0} in raw BLS CSV extracts while retaining exact establishment counts. Across all 459 rows of \texttt{panel-bls-qcew-2019-2026}, All-Industry Total Covered data are \textbf{100\% disclosed (459/459)} and 2019--2024 Private Construction cells are \textbf{100\% disclosed (306/306)}, with average construction payroll share equal to 6.22\% across all 51 jurisdictions in 2024. Across 2025, 2026 Q1, and 2026 Q2, \textbf{40 cells across 21 distinct jurisdictions} carry \texttt{disclosure\_code = "N"} and are coded as explicit \texttt{null} (\texttt{""} in CSV) alongside \texttt{construction\_disclosure\_suppressed = true} (Table 4).
+
+Under CIPSEA, BLS suppresses Private Construction (NAICS 23, \texttt{own\_code = 5}) wage and employment figures whenever publication would allow residual subtraction of suppressed public-sector construction cells (\texttt{own\_code = 2} or \texttt{3}), outputting literal \texttt{0} in raw BLS CSV extracts while retaining exact establishment counts. Across all 459 rows of \texttt{panel-bls-qcew-2019-2026}, All-Industry Total Covered data are \textbf{100\% disclosed (459/459)} and 2019--2024 Private Construction cells are \textbf{100\% disclosed (306/306)}, with average construction payroll share equal to 6.22\% across all 51 jurisdictions in 2024. Across 2025, 2026 Q1, and 2026 Q2, \textbf{40 cells across 21 distinct jurisdictions} carry \texttt{disclosure\_code = "N"} and are coded as explicit \texttt{null} (\texttt{""} in CSV) alongside \texttt{construction\_disclosure\_suppressed = true} (Table~\ref{tab:p1tbl4}).
+
 \begin{table}[htbp]
   \centering
   \footnotesize
   \caption{Complete spatiotemporal ledger of all 40 BLS QCEW CIPSEA privacy-suppressed cells encoded as explicit \texttt{null} in \texttt{panel-bls-qcew-2019-2026.csv}.}
   \label{tab:p1tbl4}
-  \begin{tabularx}{\textwidth}{llrrX}
+  \begin{tabularx}{\textwidth}{llrr>{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Period (\texttt{period\_label})} & \textbf{Period Type} & \textbf{Disclosed Jur.} & \textbf{Suppressed Jur.} & \textbf{Exact Suppressed Jurisdictions (\texttt{construction\_disclosure\_suppressed = true})} \\
     \midrule
@@ -236,11 +266,15 @@ Under CIPSEA, BLS suppresses Private Construction (NAICS 23, \texttt{own\_code =
 \end{table}
 
 \subsection{BLS SOII Hierarchical Nesting, Secular Trend Robustness, and Leverage Diagnostics}
+
 In \texttt{bls-soii-injury-rates-2021-2025} (230 rows), \textbf{1 cell} is suppressed by BLS for Relative Standard Error reliability: \textbf{Painting and Wall Covering Contractors (NAICS 238320, 2022, \texttt{dafw\_rate\_per\_100\_fte}, Series \texttt{ISUCON23832033100})}, coded strictly as \texttt{null}. Because 3 of the 46 NAICS series (000000, 238, 2381) are parent aggregates, regression models and cross-industry averages must restrict to \texttt{is\_leaf\_industry = true} ($n = 43$). For backward compatibility with human-readable exports, \texttt{bls-soii-injury-rates-2021-2025} retains the semicolon-delimited display column \texttt{mapped\_compbond\_class\_codes} (155 of 230 rows contain multiple codes); all relational joins must traverse the atomic 1NF bridge table \texttt{naics-class-code-bridge-2026}.
+
 Within the 43-leaf balanced panel (2021--2025, $N = 215$), entity fixed-effects estimation with industry-clustered standard errors documents a highly significant and \textbf{exceptionally robust} secular decline in total recordable injuries ($\hat{\beta}_{\text{TRC}} = -0.1826$/yr, $SE_{\text{cluster}} = 0.0442$, $t = -4.132$, $p = 1.68\times 10^{-4}$) and severe DART injuries ($\hat{\beta}_{\text{DART}} = -0.1428$/yr, $p = 1.27\times 10^{-3}$). Crucially, excluding both the 2021 COVID-19 reporting shock and all four Healthcare \& Social Assistance industries (NAICS 62xx) leaves a 39-industry, 2022--2025 balanced panel with an even more precise downward trend ($\hat{\beta}_{\text{TRC}} = -0.1644$/yr, $t = -5.905$, $p = 7.68\times 10^{-7}$).
+
 In contrast, 2025 cross-sectional frequency--severity coupling---anchored at the upper right by \textbf{Couriers and Messengers} (NAICS 492, TRC 8.5, 84.7\% DART), \textbf{Air Transportation} (481, TRC 6.6, 84.8\% DART), \textbf{Nursing Care Facilities} (6231, TRC 5.0), \textbf{Hospitals} (6221, TRC 4.9, 38.8\% DART), and \textbf{Warehousing and Storage} (493, TRC 4.5, 86.7\% DART), versus \textbf{Credit Intermediation} (522, TRC 0.4), \textbf{Professional/Technical Services} (541, TRC 0.7), and \textbf{Nonresidential Building Construction} (2362, TRC 1.1)---must be interpreted with statistical caution. Although full-sample OLS yields $r = 0.3976$ ($t_{\text{HC3}} = 2.894$, $p_{\text{HC3}} = 0.0061$, midrank Spearman $\rho = 0.3275$), this cross-sectional association is driven heavily by two high-leverage logistics industries: excluding NAICS 492 drops significance below 5\% ($n = 42$, $r = 0.3105$, $t_{\text{HC3}} = 1.727$, $p_{\text{HC3}} = 0.0918$), and excluding both NAICS 492 and NAICS 481 eliminates statistical significance ($n = 41$, $r = 0.2068$, $t_{\text{HC3}} = 1.091$, $p_{\text{HC3}} = 0.2818$). Moreover, regressing the ratio $\text{DART}/\text{TRC}$ on its denominator $\text{TRC}$ carries well-known shared-denominator coupling risks \parencite{kronmal1993spurious}; causal severity modeling should therefore specify counts or direct DART and non-DART rates separately.
 
 \subsection{Provenance Boundaries, Documentation URIs, and Methodological Caveats}
+
 \begin{enumerate}
   \item \textbf{Secondary Documentation URIs (\texttt{documentation\_uri}):} Seven of the 11 core tables (\texttt{class-codes-2026}: 50; \texttt{state-wc-2026}: 50; \texttt{state-bonds-2026}: 150; \texttt{state-settlement-2026}: 50; \texttt{federal-and-intl-statutes-2026}: 14; \texttt{bls-saww-2026}: 50; \texttt{compliance-enforcement-2026}: 25; 389 cells total) include links to CompBond reference pages (\texttt{canonical\_url}, \texttt{canonical\_guide\_url}, \texttt{contractor\_url}, \texttt{auto\_dealer\_url}, \texttt{bonded\_title\_url}). These fields function strictly as secondary human-readable documentation URIs; authoritative \texttt{.gov}/\texttt{.gov.uk} URLs and legal citations always constitute the primary provenance layer.
   \item \textbf{PPD Schedule Heterogeneity:} Statutory weekly PPD maximums cannot be interpreted in isolation from duration formulas---for instance, California pairs \$290.00/wk PD ceilings with permanent life pensions for ratings $\ge$70\%; Wisconsin pairs \$454.00/wk with a 500-week arm schedule (\$227,000.00); Pennsylvania pairs 410 arm weeks with full TTD-tier rates (\$1,394.00/wk = \$571,540.00); and Rhode Island's specific-loss compensation pays \emph{in addition to} ongoing weekly indemnity.
@@ -249,9 +283,11 @@ In contrast, 2025 cross-sectional frequency--severity coupling---anchored at the
 \end{enumerate}
 
 \section{Reuse Potential and Multi-Language Reproduction Recipes}
+
 Release v2026.12.7 anchors a multi-paper research program spanning (1) \textbf{labor economics and benefit adequacy} (quantifying spendable-base patterns, bureau cost--adequacy divergence, and Q1 bonus bias), (2) \textbf{occupational safety and actuarial experience rating} (modeling secular injury declines and trade risk tiers across 46 NAICS industries bridged to underwriting classes), (3) \textbf{law and economics of commercial surety regulation} (measuring contractor vs. dealer bond asymmetry, digital filing friction, and DMV bonded-title vs. court quiet-title federalism), and (4) \textbf{regulatory NLP / LegalTech ground-truth benchmarking}.
 
 \subsection{One-Command Zero-Dependency Verification and Replication}
+
 \begin{lstlisting}
 # 1. Verify all 22 SHA-256 cryptographic digests
 shasum -a 256 -c CHECKSUMS.sha256
@@ -268,7 +304,9 @@ node scripts/fetch_bls_soii_rates.mjs
 \end{lstlisting}
 
 \subsection{Python (\texttt{pandas}), R (\texttt{tidyverse}), and DuckDB SQL Quick-Start Recipes}
+
 \textbf{Python (\texttt{pandas}) --- Atomic 1NF NAICS-to-Class-Code Join:}
+
 \begin{lstlisting}
 import pandas as pd
 
@@ -283,7 +321,9 @@ joined = (
     .merge(codes[["code", "short_title", "benchmark_mid_per_100"]], left_on="class_code", right_on="code")
 )
 \end{lstlisting}
+
 \textbf{R (\texttt{tidyverse}) --- Spendable vs. Gross Benefit Adequacy Audit:}
+
 \begin{lstlisting}
 library(readr); library(dplyr)
 base <- "https://raw.githubusercontent.com/compbond/compbond-open-data/main/data"
@@ -295,21 +335,29 @@ settle |>
   group_by(wage_base_type) |>
   summarise(n = n(), mean_adeq = mean(ttd_cap_to_bls_saww_pct), med_adeq = median(ttd_cap_to_bls_saww_pct))
 \end{lstlisting}
+
 \textbf{DuckDB (Zero-Download SQL Across Hosted CSVs):}
+
 \begin{lstlisting}
 SELECT w.bureau_type,
        COUNT(*) AS states,
        ROUND(AVG(w.oregon_dcbs_2024_index_usd), 2) AS mean_dcbs_usd,
        ROUND(AVG(b.ttd_cap_to_bls_saww_pct), 1)    AS mean_q2_adequacy_pct
-FROM read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-wc-2026.csv') w
-JOIN read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/bls-saww-2026.csv') b
+FROM read_csv_auto(
+       'https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-wc-2026.csv'
+     ) AS w
+JOIN read_csv_auto(
+       'https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/bls-saww-2026.csv'
+     ) AS b
   USING (state_fips)
 GROUP BY w.bureau_type
 ORDER BY mean_dcbs_usd DESC;
 \end{lstlisting}
 
 \section*{Appendix A. Pre-Publication Audit Remediation Log (v2026.12.5 $\to$ v2026.12.7)}
+
 Prior to finalizing this data paper, two sequential pre-publication technical audits remediated all structural, statutory, numerical, and licensing defects across releases v2026.12.6 and v2026.12.7:
+
 \begin{enumerate}
   \item \textbf{Composite Primary Key Repair (v2026.12.6):} Updated \texttt{datapackage.json} primary key on \texttt{panel-bls-qcew-2019-2026} from \texttt{["state\_code", "year"]} (which triggered 51 duplicate collisions across 2026 Q1 and 2026 Q2) to \texttt{["state\_code", "period\_label"]}, adding automated PK uniqueness enforcement to \texttt{validate\_datasets.py}.
   \item \textbf{Cross-Table Surety Reconciliation (v2026.12.6):} Reconciled North Carolina's contractor bond baseline to \$175,000 (eliminating \texttt{baseline < min} inconsistency) and added explicit \texttt{is\_percentage\_based\_bond} for Delaware (6\%, numeric bounds \texttt{null}).
@@ -324,9 +372,13 @@ Prior to finalizing this data paper, two sequential pre-publication technical au
 \end{enumerate}
 
 \section*{Declarations}
+
 \textbf{Data Availability \& Dual Licensing:} All 11 core datasets (22 CSV/JSON files), Draft 2020-12 JSON Schemas, Frictionless \texttt{datapackage.json}, SHA-256 checksums, public BLS API collectors, extended Kaggle verticals, and Paper 1 replication code are permanently archived at Zenodo (Concept DOI: \url{https://doi.org/10.5281/zenodo.24745495}; prior release v2026.12.6 DOI: \url{https://doi.org/10.5281/zenodo.24890049}) and mirrored at \url{https://github.com/compbond/compbond-open-data}. Underlying U.S. federal statistics (17 U.S.C. \S\, 105), enacted state and federal statutes (\emph{Georgia v. Public.Resource.Org, Inc.}, 590 U.S. 255 [2020]), and official Oregon agency reports remain in the public domain; CompBond's original relational compilation, schemas, derived indicators, documentation, figures, and Tier 4 tables are licensed under CC BY 4.0, while all software collectors, validators, and replication scripts are licensed under the MIT License.
+
 \textbf{Funding:} This research received no external grant funding or commercial insurance industry sponsorship.
+
 \textbf{Competing Interests:} The author is the founder of Prepflora Ltd (UK Company No. 17274007), which operates the public statutory reference portal CompBond (\texttt{compbond.com}). All Tier 1--3 datasets analyzed in this paper are derived exclusively from public U.S. federal/state statutory sources, BLS open APIs, and official state agency reports, and are released openly via Zenodo with full SHA-256 verification and zero proprietary carrier or copyrighted NCCI manual data.
+
 \textbf{Ethics Statement:} All records consist exclusively of aggregated public government statistics and publicly enacted statutes; no human-subjects or personally identifiable data were collected.
 
 \printbibliography
