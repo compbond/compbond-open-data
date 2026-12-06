@@ -1,0 +1,878 @@
+{
+  "release": {
+    "version": "v2026.12.6",
+    "schema_version": "2026.12.6",
+    "verified_date": "2026-12-06",
+    "concept_doi": "10.5281/zenodo.24745495",
+    "version_doi": "10.5281/zenodo.24890049",
+    "orcid": "0009-0006-5709-4716",
+    "sha256_verified_files": 22,
+    "core_tables": 11,
+    "core_rows": 1075,
+    "core_columns": 239,
+    "declared_foreign_keys": 9,
+    "foreign_key_list": [
+      "state-wc-2026.state_code -> oregon-dcbs-wc-rate-ranking-2024.state_code",
+      "state-bonds-2026.state_code -> state-wc-2026.state_code",
+      "state-bonds-2026.state_fips -> state-wc-2026.state_fips",
+      "state-settlement-2026.state_code -> state-wc-2026.state_code",
+      "state-settlement-2026.state_fips -> state-wc-2026.state_fips",
+      "bls-saww-2026.state_code -> state-wc-2026.state_code",
+      "bls-saww-2026.state_fips -> state-wc-2026.state_fips",
+      "panel-bls-qcew-2019-2026.state_code -> oregon-dcbs-wc-rate-ranking-2024.state_code",
+      "naics-class-code-bridge-2026.class_code -> class-codes-2026.code"
+    ],
+    "doc_uri_cells_total": 389,
+    "doc_uri_tables_count": 7,
+    "doc_uri_by_table": {
+      "class-codes-2026": 50,
+      "state-wc-2026": 50,
+      "state-bonds-2026": 150,
+      "state-settlement-2026": 50,
+      "federal-and-intl-statutes-2026": 14,
+      "bls-saww-2026": 50,
+      "compliance-enforcement-2026": 25
+    }
+  },
+  "inventory": [
+    {
+      "name": "class-codes-2026",
+      "rows": 50,
+      "columns": 17,
+      "primary_key": [
+        "code"
+      ],
+      "foreign_keys": 0,
+      "tier": "Tier 4",
+      "tier_desc": "Heuristic Public Benchmark Ranges",
+      "csv_bytes": 23021,
+      "doc_uri_cells": 50
+    },
+    {
+      "name": "state-wc-2026",
+      "rows": 50,
+      "columns": 28,
+      "primary_key": [
+        "state_code"
+      ],
+      "foreign_keys": 1,
+      "tier": "Mixed Tier 2/3/4",
+      "tier_desc": "Statutes (T2) + Oregon DCBS (T3) + Multiplier (T4)",
+      "csv_bytes": 36561,
+      "doc_uri_cells": 50
+    },
+    {
+      "name": "state-bonds-2026",
+      "rows": 50,
+      "columns": 37,
+      "primary_key": [
+        "state_code"
+      ],
+      "foreign_keys": 2,
+      "tier": "Tier 2",
+      "tier_desc": "Primary Statutory Codification (Surety/DMV)",
+      "csv_bytes": 42732,
+      "doc_uri_cells": 150
+    },
+    {
+      "name": "state-settlement-2026",
+      "rows": 50,
+      "columns": 37,
+      "primary_key": [
+        "state_code"
+      ],
+      "foreign_keys": 2,
+      "tier": "Tier 2",
+      "tier_desc": "Primary Statutory Codification (Exact-Cent)",
+      "csv_bytes": 28548,
+      "doc_uri_cells": 50
+    },
+    {
+      "name": "federal-and-intl-statutes-2026",
+      "rows": 14,
+      "columns": 15,
+      "primary_key": [
+        "statute_id"
+      ],
+      "foreign_keys": 0,
+      "tier": "Tier 2",
+      "tier_desc": "Primary Federal & UK Statutes (91 FR 45661)",
+      "csv_bytes": 8578,
+      "doc_uri_cells": 14
+    },
+    {
+      "name": "bls-saww-2026",
+      "rows": 50,
+      "columns": 19,
+      "primary_key": [
+        "state_code"
+      ],
+      "foreign_keys": 2,
+      "tier": "Tier 1",
+      "tier_desc": "Official Federal API (BLS QCEW 2026 Q2)",
+      "csv_bytes": 11992,
+      "doc_uri_cells": 50
+    },
+    {
+      "name": "panel-bls-qcew-2019-2026",
+      "rows": 459,
+      "columns": 25,
+      "primary_key": [
+        "state_code",
+        "period_label"
+      ],
+      "foreign_keys": 1,
+      "tier": "Tier 1",
+      "tier_desc": "Official Federal API (BLS QCEW)",
+      "csv_bytes": 105338,
+      "doc_uri_cells": 0
+    },
+    {
+      "name": "oregon-dcbs-wc-rate-ranking-2024",
+      "rows": 51,
+      "columns": 16,
+      "primary_key": [
+        "state_code"
+      ],
+      "foreign_keys": 0,
+      "tier": "Tier 3",
+      "tier_desc": "Verbatim Official Agency Report (440-2083)",
+      "csv_bytes": 9229,
+      "doc_uri_cells": 0
+    },
+    {
+      "name": "bls-soii-injury-rates-2021-2025",
+      "rows": 230,
+      "columns": 17,
+      "primary_key": [
+        "naics_code",
+        "year"
+      ],
+      "foreign_keys": 0,
+      "tier": "Tier 1",
+      "tier_desc": "Official Federal API (BLS SOII 46-NAICS)",
+      "csv_bytes": 55216,
+      "doc_uri_cells": 0
+    },
+    {
+      "name": "compliance-enforcement-2026",
+      "rows": 25,
+      "columns": 19,
+      "primary_key": [
+        "rule_id"
+      ],
+      "foreign_keys": 0,
+      "tier": "Tier 2",
+      "tier_desc": "Primary Statutory & Regulatory Deadlines",
+      "csv_bytes": 14932,
+      "doc_uri_cells": 25
+    },
+    {
+      "name": "naics-class-code-bridge-2026",
+      "rows": 46,
+      "columns": 9,
+      "primary_key": [
+        "naics_code",
+        "class_code"
+      ],
+      "foreign_keys": 1,
+      "tier": "Tier 4",
+      "tier_desc": "Atomic 1NF Many-to-Many Crosswalk Bridge",
+      "csv_bytes": 6523,
+      "doc_uri_cells": 0
+    }
+  ],
+  "concordance_tier4_vs_tier3": {
+    "ols": {
+      "n": 50,
+      "df": 48,
+      "intercept": -0.6920659699783982,
+      "slope": 1.7962371448089958,
+      "r": 0.8269305075389388,
+      "r2": 0.6838140642986065,
+      "s2": 0.0538675570867414,
+      "rmse": 0.23209385404775673,
+      "se_ols_slope": 0.17629715907799778,
+      "t_ols_slope": 10.188690244374843,
+      "p_ols_slope": 1.3686065800249233e-13,
+      "se_hc3_slope": 0.2512813091120127,
+      "t_hc3_slope": 7.148311791102195,
+      "p_hc3_slope": 4.3577285878134495e-09,
+      "t_crit_95": 2.0106347576239143,
+      "ci95_hc3_low": 1.2910022107671444,
+      "ci95_hc3_high": 2.301472078850847,
+      "mean_x": 1.0136,
+      "sxx": 1.733152
+    },
+    "spearman_rho": 0.8471902027063203,
+    "spearman_p": 8.782744184794436e-15,
+    "dcbs_51_min": {
+      "state": "ND",
+      "rate": 0.5,
+      "rank": 51
+    },
+    "dcbs_51_max": {
+      "state": "HI",
+      "rate": 2.52,
+      "rank": 1
+    },
+    "dcbs_51_median": 1.09
+  },
+  "statutory_adequacy": {
+    "ttd_min": {
+      "state": "MS",
+      "usd": 654.63
+    },
+    "ttd_max": {
+      "state": "IA",
+      "usd": 2431.0
+    },
+    "ttd_median": 1305.25,
+    "ttd_spread_ratio": 3.71,
+    "ppd_min": 180.0,
+    "ppd_median": 1115.66,
+    "ppd_max": 2323.0,
+    "adequacy_q2_median_pct": 98.2,
+    "adequacy_q2_mean_pct": 100.5,
+    "adequacy_q2_min": {
+      "state": "GA",
+      "pct": 57.4
+    },
+    "adequacy_q2_max": {
+      "state": "IA",
+      "pct": 201.4
+    },
+    "monthly_converted_states": [
+      "AZ",
+      "NV",
+      "WA",
+      "WY"
+    ],
+    "spendable_states": [
+      "AK",
+      "CT",
+      "IA",
+      "ME",
+      "MI",
+      "RI"
+    ],
+    "spendable_mean_pct": 125.3,
+    "spendable_no_ia_mean_pct": 110.0,
+    "gross_mean_pct": 97.2,
+    "mann_whitney_spendable_vs_gross": {
+      "n1": 6,
+      "n2": 44,
+      "U1": 202.5,
+      "U2": 61.5,
+      "z": 2.1048636712327533,
+      "p_two_sided": 0.035303176813413814,
+      "p_continuity_corrected": 0.03662358870097452
+    },
+    "bureau_stats": {
+      "NCCI": {
+        "n": 35,
+        "states": [
+          "AK",
+          "AL",
+          "AR",
+          "AZ",
+          "CO",
+          "CT",
+          "FL",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "KS",
+          "KY",
+          "LA",
+          "MD",
+          "ME",
+          "MO",
+          "MS",
+          "MT",
+          "NE",
+          "NH",
+          "NM",
+          "NV",
+          "OK",
+          "OR",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VA",
+          "VT",
+          "WV"
+        ],
+        "dcbs_mean": 1.0909,
+        "dcbs_median": 1.09,
+        "adeq_mean": 102.4,
+        "adeq_median": 98.3,
+        "ttd_mean": 1371.67,
+        "ttd_median": 1294.71
+      },
+      "Independent Bureau": {
+        "n": 11,
+        "states": [
+          "CA",
+          "DE",
+          "IN",
+          "MA",
+          "MI",
+          "MN",
+          "NC",
+          "NJ",
+          "NY",
+          "PA",
+          "WI"
+        ],
+        "dcbs_mean": 1.3009,
+        "dcbs_median": 1.14,
+        "adeq_mean": 90.53,
+        "adeq_median": 94.1,
+        "ttd_mean": 1372.96,
+        "ttd_median": 1375.0
+      },
+      "Monopolistic State Fund": {
+        "n": 4,
+        "states": [
+          "ND",
+          "OH",
+          "WA",
+          "WY"
+        ],
+        "dcbs_mean": 0.985,
+        "dcbs_median": 1.015,
+        "adeq_mean": 111.62,
+        "adeq_median": 112.1,
+        "ttd_mean": 1623.83,
+        "ttd_median": 1455.51
+      }
+    },
+    "kruskal_wallis_adequacy_by_bureau": {
+      "H": 3.3907566079583664,
+      "df": 2,
+      "p_value": 0.1835297858449461
+    },
+    "kruskal_wallis_dcbs_by_bureau": {
+      "H": 1.5130570195931194,
+      "df": 2,
+      "p_value": 0.4692927476746143
+    },
+    "ny_arm_exact_usd": 399828.0
+  },
+  "qcew_panel": {
+    "rows": 459,
+    "jurisdictions": 51,
+    "periods": 9,
+    "saww_2019_mean": 1059.92,
+    "saww_2025_mean": 1408.12,
+    "cum_growth_2019_2025_pct": 32.9,
+    "cagr_2019_2025_pct": 4.85,
+    "total_cipsea_suppressed_cells": 40,
+    "cipsea_by_period": {
+      "2019": [],
+      "2020": [],
+      "2021": [],
+      "2022": [],
+      "2023": [],
+      "2024": [],
+      "2025": [
+        "AK",
+        "AR",
+        "CT",
+        "DC",
+        "DE",
+        "IN",
+        "LA",
+        "MA",
+        "ME",
+        "MO",
+        "NC",
+        "RI",
+        "SC",
+        "SD",
+        "UT",
+        "VT",
+        "WI"
+      ],
+      "2026 Q1": [
+        "AK",
+        "AL",
+        "CT",
+        "DC",
+        "DE",
+        "IN",
+        "KS",
+        "MA",
+        "NC",
+        "PA",
+        "RI",
+        "SD",
+        "UT",
+        "VT"
+      ],
+      "2026 Q2": [
+        "AK",
+        "AR",
+        "DC",
+        "DE",
+        "MA",
+        "RI",
+        "SD",
+        "VT",
+        "WA"
+      ]
+    },
+    "period_summary": {
+      "2019": {
+        "saww_mean_51": 1059.92,
+        "saww_median_51": 1002.0,
+        "suppressed_n": 0,
+        "disclosed_n": 51,
+        "construction_share_mean_disclosed": 5.88
+      },
+      "2020": {
+        "saww_mean_51": 1143.2,
+        "saww_median_51": 1074.0,
+        "suppressed_n": 0,
+        "disclosed_n": 51,
+        "construction_share_mean_disclosed": 5.86
+      },
+      "2021": {
+        "saww_mean_51": 1199.73,
+        "saww_median_51": 1144.0,
+        "suppressed_n": 0,
+        "disclosed_n": 51,
+        "construction_share_mean_disclosed": 5.77
+      },
+      "2022": {
+        "saww_mean_51": 1251.35,
+        "saww_median_51": 1192.0,
+        "suppressed_n": 0,
+        "disclosed_n": 51,
+        "construction_share_mean_disclosed": 5.82
+      },
+      "2023": {
+        "saww_mean_51": 1296.96,
+        "saww_median_51": 1235.0,
+        "suppressed_n": 0,
+        "disclosed_n": 51,
+        "construction_share_mean_disclosed": 6.04
+      },
+      "2024": {
+        "saww_mean_51": 1353.45,
+        "saww_median_51": 1295.0,
+        "suppressed_n": 0,
+        "disclosed_n": 51,
+        "construction_share_mean_disclosed": 6.22
+      },
+      "2025": {
+        "saww_mean_51": 1408.12,
+        "saww_median_51": 1354.0,
+        "suppressed_n": 17,
+        "disclosed_n": 34,
+        "construction_share_mean_disclosed": 6.44
+      },
+      "2026 Q1": {
+        "saww_mean_51": 1512.9,
+        "saww_median_51": 1416.0,
+        "suppressed_n": 14,
+        "disclosed_n": 37,
+        "construction_share_mean_disclosed": 6.06
+      },
+      "2026 Q2": {
+        "saww_mean_51": 1402.04,
+        "saww_median_51": 1348.0,
+        "suppressed_n": 9,
+        "disclosed_n": 42,
+        "construction_share_mean_disclosed": 6.82
+      }
+    },
+    "q1_bonus_median_vs_2025_pct": 6.23,
+    "q1_bonus_median_vs_q2_pct": 6.26,
+    "q1_bonus_top6": [
+      {
+        "state_code": "NY",
+        "pct_above_2025": 22.84,
+        "pct_above_q2": 28.74,
+        "w2025": 1922.0,
+        "wq1": 2361.0,
+        "wq2": 1834.0
+      },
+      {
+        "state_code": "CT",
+        "pct_above_2025": 18.8,
+        "pct_above_q2": 22.65,
+        "w2025": 1750.0,
+        "wq1": 2079.0,
+        "wq2": 1695.0
+      },
+      {
+        "state_code": "MA",
+        "pct_above_2025": 14.18,
+        "pct_above_q2": 16.05,
+        "w2025": 1925.0,
+        "wq1": 2198.0,
+        "wq2": 1894.0
+      },
+      {
+        "state_code": "NJ",
+        "pct_above_2025": 13.32,
+        "pct_above_q2": 16.05,
+        "w2025": 1659.0,
+        "wq1": 1880.0,
+        "wq2": 1620.0
+      },
+      {
+        "state_code": "IL",
+        "pct_above_2025": 12.41,
+        "pct_above_q2": 14.8,
+        "w2025": 1539.0,
+        "wq1": 1730.0,
+        "wq2": 1507.0
+      },
+      {
+        "state_code": "DE",
+        "pct_above_2025": 10.45,
+        "pct_above_q2": 12.93,
+        "w2025": 1455.0,
+        "wq1": 1607.0,
+        "wq2": 1423.0
+      }
+    ]
+  },
+  "soii_and_bridge": {
+    "rows": 230,
+    "naics_total": 46,
+    "leaf_naics": 43,
+    "parent_naics": 3,
+    "suppressed_cells": [
+      {
+        "naics_code": "238320",
+        "industry_name": "Painting and Wall Covering Contractors",
+        "year": 2022,
+        "missing_field": "dafw_rate_per_100_fte",
+        "series_id": "ISUCON23832033100"
+      }
+    ],
+    "panel_fe_trc": {
+      "n_entities": 43,
+      "n_obs": 215,
+      "beta_per_year": -0.18255813953488378,
+      "se_cluster": 0.04417723808506692,
+      "t_cluster": -4.132402736073111,
+      "df_cluster": 42,
+      "p_cluster": 0.00016751583052529136
+    },
+    "panel_fe_dart": {
+      "n_entities": 43,
+      "n_obs": 215,
+      "beta_per_year": -0.14279069767441863,
+      "se_cluster": 0.041314788780149284,
+      "t_cluster": -3.4561642910546833,
+      "df_cluster": 42,
+      "p_cluster": 0.0012665332303868392
+    },
+    "freq_severity_2025_ols": {
+      "n": 43,
+      "df": 41,
+      "intercept": 53.18843016492504,
+      "slope": 3.3517250396429974,
+      "r": 0.39764159123884096,
+      "r2": 0.15811883508295754,
+      "s2": 141.59906486345452,
+      "rmse": 11.899540531611065,
+      "se_ols_slope": 1.2078417829970522,
+      "t_ols_slope": 2.7749702707967816,
+      "p_ols_slope": 0.0082772748263634,
+      "se_hc3_slope": 1.158125423240515,
+      "t_hc3_slope": 2.894095037016491,
+      "p_hc3_slope": 0.0060663768233108935,
+      "t_crit_95": 2.0195409704410103,
+      "ci95_hc3_low": 1.0128432984994422,
+      "ci95_hc3_high": 5.690606780786553,
+      "mean_x": 2.900000000000001,
+      "sxx": 97.05999999999999
+    },
+    "freq_severity_2025_spearman_rho": 0.3275086330584943,
+    "top_5_leaf_2025": [
+      {
+        "naics": "492",
+        "title": "Couriers and Messengers",
+        "trc": 8.5,
+        "dart": 7.2,
+        "dart_share_pct": 84.7
+      },
+      {
+        "naics": "481",
+        "title": "Air Transportation",
+        "trc": 6.6,
+        "dart": 5.6,
+        "dart_share_pct": 84.8
+      },
+      {
+        "naics": "6231",
+        "title": "Nursing Care Facilities (Skilled Nursing)",
+        "trc": 5.0,
+        "dart": 3.2,
+        "dart_share_pct": 64.0
+      },
+      {
+        "naics": "6221",
+        "title": "General Medical and Surgical Hospitals",
+        "trc": 4.9,
+        "dart": 1.9,
+        "dart_share_pct": 38.8
+      },
+      {
+        "naics": "6233",
+        "title": "Continuing Care Retirement Communities and Assisted Living",
+        "trc": 4.9,
+        "dart": 3.0,
+        "dart_share_pct": 61.2
+      }
+    ],
+    "bottom_3_leaf_2025": [
+      {
+        "naics": "2362",
+        "title": "Nonresidential Building Construction",
+        "trc": 1.1,
+        "dart": 0.6
+      },
+      {
+        "naics": "541",
+        "title": "Professional, Scientific, and Technical Services",
+        "trc": 0.7,
+        "dart": 0.3
+      },
+      {
+        "naics": "522",
+        "title": "Credit Intermediation and Related Activities",
+        "trc": 0.4,
+        "dart": 0.2
+      }
+    ],
+    "bridge_pairs": 46,
+    "bridge_direct_trade_match": 22,
+    "bridge_sector_alignment": 24,
+    "bridge_unique_naics": 32,
+    "bridge_unique_class_codes": 31
+  },
+  "surety_and_class_codes": {
+    "fixed_usd_contractor_states": 49,
+    "percentage_contractor_states": [
+      "DE"
+    ],
+    "contractor_baseline_median_usd": 15000.0,
+    "contractor_baseline_mean_usd": 18571.43,
+    "dealer_baseline_median_usd": 50000.0,
+    "dealer_gt_contractor_count": 43,
+    "dealer_gt_contractor_pct": 87.8,
+    "dealer_to_contractor_median_ratio": 2.5,
+    "dealer_to_contractor_mean_ratio": 3.09,
+    "dealer_contractor_pearson_r": 0.1032,
+    "dealer_contractor_spearman_rho": 0.3817,
+    "municipal_null_board_states": [
+      "CO",
+      "IN",
+      "KY",
+      "MO",
+      "NY",
+      "OH",
+      "WY"
+    ],
+    "tiered_contractor_states": 40,
+    "notary_required_states": 30,
+    "notary_median_usd": 10000.0,
+    "notary_max_usd": 50000.0,
+    "class_code_median_mid": 5.12,
+    "class_code_mean_mid": 5.81,
+    "class_code_min": {
+      "code": "8803",
+      "title": "CPA & Accounting Firms",
+      "mid": 0.22
+    },
+    "class_code_max": {
+      "code": "5551",
+      "title": "Roofing Contractors",
+      "mid": 22.15
+    },
+    "federal_intl_statutes": 14,
+    "compliance_rules_total": 25,
+    "compliance_us_state_rules": 13,
+    "compliance_non_state_rules": 12
+  },
+  "extended_kaggle_verticals": {
+    "vertical_2_workplace_safety": {
+      "tables": 4,
+      "rows": 791,
+      "columns": 91,
+      "files": [
+        {
+          "file": "bls-qcew-51-jurisdiction-panel-2019-2026.csv",
+          "rows": 459,
+          "columns": 25
+        },
+        {
+          "file": "bls-soii-46-naics-injury-panel-2021-2025.csv",
+          "rows": 230,
+          "columns": 20
+        },
+        {
+          "file": "oregon-dcbs-wc-rate-ranking-2024.csv",
+          "rows": 51,
+          "columns": 16
+        },
+        {
+          "file": "state-wage-inflation-and-wc-adequacy-2019-2026.csv",
+          "rows": 51,
+          "columns": 30
+        }
+      ]
+    },
+    "vertical_3_surety_regulatory": {
+      "tables": 4,
+      "rows": 168,
+      "columns": 106,
+      "files": [
+        {
+          "file": "federal-commercial-surety-statutes-2026.csv",
+          "rows": 18,
+          "columns": 20
+        },
+        {
+          "file": "state-auto-dealer-bonds-dmv-2026.csv",
+          "rows": 50,
+          "columns": 28
+        },
+        {
+          "file": "state-contractor-license-bonds-2026.csv",
+          "rows": 50,
+          "columns": 31
+        },
+        {
+          "file": "state-dmv-bonded-title-rules-2026.csv",
+          "rows": 50,
+          "columns": 27
+        }
+      ]
+    }
+  },
+  "sha256_manifest": [
+    {
+      "file": "data/bls-saww-2026.csv",
+      "sha256": "d525cf7780feb84c08fecdeaf120d7f5de861142dc735917530e8aa9f34f894f",
+      "bytes": "11992"
+    },
+    {
+      "file": "data/bls-saww-2026.json",
+      "sha256": "a46a78fc263ff5a8de0d41715822105885fe1f74540493ead5f1afeffde2ff62",
+      "bytes": "39596"
+    },
+    {
+      "file": "data/bls-soii-injury-rates-2021-2025.csv",
+      "sha256": "a08ec7588df115c808d6c727b02f6300b18236cb2674bb24052f50923275094e",
+      "bytes": "55216"
+    },
+    {
+      "file": "data/bls-soii-injury-rates-2021-2025.json",
+      "sha256": "bab5f0ff484d3b2b0d40342c31dd7c7fbe41b14f1c898c1ba569f8ac60a5f271",
+      "bytes": "172061"
+    },
+    {
+      "file": "data/class-codes-2026.csv",
+      "sha256": "614f9d66c48691ed4fb3f6fedfcda142bc952c0a64db0e069f230006cc89b1d4",
+      "bytes": "23021"
+    },
+    {
+      "file": "data/class-codes-2026.json",
+      "sha256": "e422e31414e1777bbb8e1a5319d37da5bdfa1a31139d3545864ecba576e2834f",
+      "bytes": "46102"
+    },
+    {
+      "file": "data/compliance-enforcement-2026.csv",
+      "sha256": "112b3c052ccbbf5db491b1b25bfce0784118e67a4e047e8d9ecac00d67b677f0",
+      "bytes": "14932"
+    },
+    {
+      "file": "data/compliance-enforcement-2026.json",
+      "sha256": "b698fa2c70491e00c98fc43fde17f731cfcb462f1ce4f93445f75e688b9a4c15",
+      "bytes": "30188"
+    },
+    {
+      "file": "data/federal-and-intl-statutes-2026.csv",
+      "sha256": "d445482224e120bc2f11b7b98125c30588a122fb9538b343aee4e73b3a036f5f",
+      "bytes": "8578"
+    },
+    {
+      "file": "data/federal-and-intl-statutes-2026.json",
+      "sha256": "fc7afc0e8e95f2d407ad872fb4f5e06044e4c664ac4443126690bea7ccc8f547",
+      "bytes": "15921"
+    },
+    {
+      "file": "data/naics-class-code-bridge-2026.csv",
+      "sha256": "1a83a9f1d082e24a52739824b28ac29fc4e12a09be079551d2260000a43c6585",
+      "bytes": "6523"
+    },
+    {
+      "file": "data/naics-class-code-bridge-2026.json",
+      "sha256": "9fef4e3cbf32a785f55c32cf53cb0811375a685a29c9839d82bba61886440692",
+      "bytes": "19630"
+    },
+    {
+      "file": "data/oregon-dcbs-wc-rate-ranking-2024.csv",
+      "sha256": "d2e5873f69d7ab938e7e680c0acb2090739513bc0b4f48b49611238c6a55dda1",
+      "bytes": "9229"
+    },
+    {
+      "file": "data/oregon-dcbs-wc-rate-ranking-2024.json",
+      "sha256": "a6795c0fe2499b2c0b0eec11c345c101b50a18ca89a7ccfd9b0e58b620168404",
+      "bytes": "33483"
+    },
+    {
+      "file": "data/panel-bls-qcew-2019-2026.csv",
+      "sha256": "c92350057065136de1f66e86fb6c299b5a42e38e61ac3ae8bf95db4b092d8e4a",
+      "bytes": "105338"
+    },
+    {
+      "file": "data/panel-bls-qcew-2019-2026.json",
+      "sha256": "40d9cc1932f35e6268d4de3a957e7ee3795608a4106ad3ffd5162c608804ec78",
+      "bytes": "481130"
+    },
+    {
+      "file": "data/state-bonds-2026.csv",
+      "sha256": "28804597254ebf4aa397b2b57fb3c544b71c006e8270480df9990d3a1ce62ca3",
+      "bytes": "42732"
+    },
+    {
+      "file": "data/state-bonds-2026.json",
+      "sha256": "a578a6b81812794f52cd12dc090e1bb63b98fc00b34664c17b27978ab0c9d4c5",
+      "bytes": "99080"
+    },
+    {
+      "file": "data/state-settlement-2026.csv",
+      "sha256": "f1f81a97072539626396b4594a23a635ba49963208587ea484f4de2f070cb029",
+      "bytes": "28548"
+    },
+    {
+      "file": "data/state-settlement-2026.json",
+      "sha256": "17873e749155ce059d26933f1503a552da38f1446a4ff27bfc067b102990a00c",
+      "bytes": "80239"
+    },
+    {
+      "file": "data/state-wc-2026.csv",
+      "sha256": "c3512fb5999770e6a482bd7d3f51cfef66283abe5b7d100dc42de83ab7471c1b",
+      "bytes": "36561"
+    },
+    {
+      "file": "data/state-wc-2026.json",
+      "sha256": "ed1f337e3ed323052e3ef035c075fc597459922c6617a552456b410564b2e4b6",
+      "bytes": "78013"
+    }
+  ]
+}

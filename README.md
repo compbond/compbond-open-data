@@ -15,7 +15,7 @@ Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`sta
 > **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.6` Version DOI: [`10.5281/zenodo.24890049`](https://doi.org/10.5281/zenodo.24890049))  
 > **Canonical Reference & Interactive Calculators:** [https://compbond.com](https://compbond.com)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
-> **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
+> **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Companion Data Paper (Paper 1):** [`papers/paper1-data-descriptor/`](papers/paper1-data-descriptor/) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
@@ -132,6 +132,8 @@ compbond-open-data/
 ├── kaggle-verticals/                        # Standalone vertical Kaggle datasets + 4-plate CAVS 2.0 notebooks
 │   ├── us-workplace-safety-wages-osha-panel/       # Vertical #2: BLS QCEW/SOII, Oregon DCBS & WC adequacy (791 rows, 91 cols)
 │   └── us-commercial-surety-bond-dmv-rules-2026/   # Vertical #3: 50-state contractor, auto dealer, DMV bonded title & federal surety (168 rows, 106 cols)
+├── papers/                                  # Reproducible academic manuscripts & CAVS 2.0 figures
+│   └── paper1-data-descriptor/                     # Paper 1 (RDJ Version A & Working Paper Version B: MD/LaTeX/PDF, replicate_paper1.py)
 ├── scripts/validate_datasets.py             # Zero-dependency QA, Frictionless PK/FK, CIPSEA & OSHA validator
 ├── scripts/fetch_bls_qcew_panel.mjs         # Pure public-API BLS QCEW longitudinal panel & SAWW collector
 ├── scripts/fetch_bls_soii_rates.mjs         # Pure public-API 46-NAICS BLS SOII & atomic bridge collector
