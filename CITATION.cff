@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these datasets in academic research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
 title: "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets"
-version: "2026.12.6"
+version: "2026.12.7"
 date-released: "2026-12-06"
 doi: "10.5281/zenodo.24745495"
 identifiers:
@@ -10,7 +10,7 @@ identifiers:
     description: "Zenodo Concept DOI (always resolves to the latest version)"
   - type: doi
     value: "10.5281/zenodo.24890049"
-    description: "Zenodo Version DOI for release v2026.12.6"
+    description: "Zenodo Version DOI for prior release v2026.12.6"
   - type: doi
     value: "10.5281/zenodo.24885412"
     description: "Zenodo Version DOI for prior release v2026.12.5"
@@ -47,8 +47,10 @@ abstract: >-
   compensation class code benchmark ranges and an atomic 1NF many-to-many
   NAICS-to-class-code bridge table (46 rows). Standardized with US Census
   2-digit FIPS codes, ISO 3166-1/2 identifiers, 11 Draft 2020-12 JSON Schemas,
-  Frictionless Data Package v2.3.0 metadata with verified primary and foreign
-  keys, standalone open-source BLS collection scripts, and SHA-256 verification.
+  Frictionless Data Package v2 metadata (CompBond Schema 2.3.0) with verified
+  primary and foreign keys, standalone open-source BLS collection scripts, and
+  SHA-256 verification. Data licensed CC BY 4.0 (underlying U.S. government
+  works public domain); code and replication scripts licensed MIT.
 authors:
   - family-names: "Yang"
     given-names: "Shuo"

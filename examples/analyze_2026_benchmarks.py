@@ -18,6 +18,7 @@ import json
 import math
 import statistics
 from collections import Counter, defaultdict
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -75,7 +76,8 @@ def main() -> None:
 
     # 1. Class codes (Tier 4 heuristic benchmarks)
     mids = [float(r["benchmark_mid_per_100"]) for r in cc]
-    print(f"[1] Core Class Codes (n={len(cc)}) | Median=${statistics.median(mids):.2f} | Mean=${statistics.mean(mids):.2f}")
+    mid_med_hu = float(Decimal(f"{statistics.median(mids):.6f}").quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    print(f"[1] Core Class Codes (n={len(cc)}) | Median=${mid_med_hu:.2f} | Mean=${statistics.mean(mids):.2f}")
 
     # 2. State WC + External Validity vs Oregon DCBS CY 2024
     xs = [float(r["rate_multiplier"]) for r in wc]
@@ -115,9 +117,10 @@ def main() -> None:
     min_r = min(saww, key=lambda r: float(r["ttd_cap_to_bls_saww_pct"]))
     max_r = max(saww, key=lambda r: float(r["ttd_cap_to_bls_saww_pct"]))
     print(f"[4] 50-State Statutory TTD/PPD Caps & BLS SAWW Adequacy (n={len(settle)})")
+    ttd_med_hu = float(Decimal(f"{statistics.median(ttds):.6f}").quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
     print(
         f"    Exact TTD min / median / max        : "
-        f"${min(ttds):,.2f} / ${statistics.median(ttds):,.2f} / ${max(ttds):,.2f} ({max(ttds)/min(ttds):.2f}x spread)"
+        f"${min(ttds):,.2f} / ${ttd_med_hu:,.2f} / ${max(ttds):,.2f} ({max(ttds)/min(ttds):.2f}x spread)"
     )
     print(f"    NY exact-cent arm scheduled max     : ${float(ny_row['arm_scheduled_max_usd']):,.2f} ({ny_row['arm_weeks']} wks x ${ny_row['max_weekly_ppd_exact_usd']})")
     print(f"    Monthly-converted statutory states  : {[r['state_code'] for r in settle if r['is_monthly_converted'] == 'true']}")

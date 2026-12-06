@@ -1,11 +1,33 @@
-Creative Commons Attribution 4.0 International (CC BY 4.0)
+Dual License: CC BY 4.0 (Data, Schemas & Documentation) / MIT License (Code & Scripts)
 
-Copyright (c) 2026 Prepflora Ltd (CompBond — https://compbond.com)
+==============================================================================
+1. DATA, SCHEMAS & DOCUMENTATION — CREATIVE COMMONS ATTRIBUTION 4.0 (CC BY 4.0)
+==============================================================================
 
-This work is licensed under the Creative Commons Attribution 4.0 International
-License. To view a copy of this license, visit:
+Copyright (c) 2026 Shuo Yang & Prepflora Ltd (CompBond Research Desk)
+
+Except for underlying public-domain government works identified below, the
+relational compilation, schema architecture, derived variables, documentation,
+figures, and Tier 4 heuristic benchmark tables and crosswalks in this
+repository (`data/`, `schemas/`, `datapackage.json`, `kaggle-verticals/`,
+`papers/`, `*.md`) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). To view a copy of this license, visit:
 
     https://creativecommons.org/licenses/by/4.0/
+
+Public-Domain Provenance Boundary:
+  * Tier 1 U.S. federal statistical series (U.S. Bureau of Labor Statistics
+    QCEW and SOII outputs) are works of the United States federal government
+    not subject to domestic copyright under 17 U.S.C. § 105.
+  * Tier 2 enacted state and federal statutory/regulatory texts and official
+    government schedules are in the public domain under U.S. law (see Georgia
+    v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)) or UK Open Government
+    Licence v3.0 for Crown legislative citations.
+  * Tier 3 verbatim figures from Oregon DCBS Report 440-2083 originate from an
+    official state agency publication.
+  * CC BY 4.0 applies strictly to CompBond's original compilation, relational
+    normalization, schema metadata, derived indicators, audit documentation,
+    and Tier 4 public benchmark / crosswalk tables.
 
 You are free to:
   * Share — copy and redistribute the material in any medium or format for any
@@ -14,13 +36,47 @@ You are free to:
     commercially.
 
 Under the following terms:
-  * Attribution — You must give appropriate credit to CompBond (Prepflora Ltd),
-    provide a link to the license, and indicate if changes were made. Recommended
-    attribution link: https://compbond.com/reports/2026-us-workers-comp-surety-index
+  * Attribution — You must give appropriate credit to Shuo Yang & CompBond
+    Research Desk (Prepflora Ltd), provide a link to the license, and indicate
+    if changes were made. Recommended persistent attribution link:
+    https://doi.org/10.5281/zenodo.24745495
   * No additional restrictions — You may not apply legal terms or technological
     measures that legally restrict others from doing anything the license permits.
 
-Disclaimer:
-  These datasets are provided "AS IS" for educational, analytical, and journalistic
-  reference without warranty of any kind. Prepflora Ltd is not a licensed insurance
-  producer, surety underwriter, or law firm.
+==============================================================================
+2. SOFTWARE, COLLECTORS & REPLICATION SCRIPTS — MIT LICENSE
+==============================================================================
+
+Copyright (c) 2026 Shuo Yang & Prepflora Ltd (CompBond Research Desk)
+
+All source code, data collectors, validators, visualization stylesheets, and
+replication/typesetting scripts in this repository (`scripts/`, `examples/`,
+`style/`, `papers/*/replicate_*.py`, `papers/*/render_*.py`, `papers/*/build_*.py`)
+are licensed under the MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+NON-ADVISORY DISCLAIMER
+==============================================================================
+
+These datasets and scripts are provided "AS IS" strictly for academic research,
+economic journalism, and educational benchmarking without warranty of any kind.
+Prepflora Ltd is not a licensed insurance producer, surety underwriter,
+actuarial firm, or law firm.

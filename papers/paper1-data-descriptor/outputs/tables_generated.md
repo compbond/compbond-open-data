@@ -1,6 +1,6 @@
-# Reproducible Tables for Paper 1 (`v2026.12.6`)
+# Reproducible Tables for Paper 1 (v2026.12.7)
 
-## Table 1. Core Relational Dataset Inventory (`v2026.12.6`, Schema `2.3.0`)
+## Table 1. Core Relational Dataset Inventory (v2026.12.7, CompBond Schema 2.3.0)
 
 | Table Name | Epistemic Tier | Rows | Cols | Primary Key | FKs | Primary Provenance |
 | :--- | :--- | ---: | ---: | :--- | ---: | :--- |
@@ -15,30 +15,32 @@
 | `bls-soii-injury-rates-2021-2025` | Tier 1 | 230 | 17 | `naics_code, year` | 0 | Official Federal API (BLS SOII 46-NAICS) |
 | `compliance-enforcement-2026` | Tier 2 | 25 | 19 | `rule_id` | 0 | Primary Statutory & Regulatory Deadlines |
 | `naics-class-code-bridge-2026` | Tier 4 | 46 | 9 | `naics_code, class_code` | 1 | Atomic 1NF Many-to-Many Crosswalk Bridge |
-| **Total (11 Core Tables)** | **Tiers 1–4** | **1075** | **239** | **100% Unique** | **9** | **22 SHA-256 Verified CSV + JSON Files** |
+| **Total (11 Core Tables)** | **Tiers 1–4** | **1,075** | **239** | **100% Unique** | **9** | **22 SHA-256 Verified CSV + JSON Files** |
 
-## Table 2. Technical Validation & Cross-Table Empirical Benchmarks (`v2026.12.6`)
+## Table 2. Technical Validation & Cross-Table Empirical Benchmarks (v2026.12.7)
 
 | Validation Dimension | Sample / Scope | Live Verified Result | Epistemic Tier |
 | :--- | :--- | :--- | :--- |
 | SHA-256 & Schema Audit | 22 files / 11 JSON Schemas | 22/22 digests OK; 0 PK/FK/type errors | All Tiers |
 | Tier 4 vs. Tier 3 Concordance | $n = 50$ states (vs. Oregon DCBS 2024) | $r = 0.8269$, $\rho = 0.8472$ ($t_{\text{HC3}} = 7.15$) | Tier 4 vs. Tier 3 |
-| Exact-Cent Weekly TTD Cap | $n = 50$ states (active 2026) | \$654.63 (MS) to \$2,431.00 (IA); median \$1,305.25 (3.71×) | Tier 2 |
-| 2026 Q2 SAWW Benefit Adequacy | $n = 50$ states (bonus-free Q2) | Median 98.2% (range 57.4% GA – 201.4% IA) | Tier 2 ÷ Tier 1 |
-| Spendable vs. Gross Wage Base | 6 Spendable vs. 44 Gross states | 125.3% vs. 97.2% (Mann-Whitney $U = 202, p = 0.0353$) | Tier 2 ÷ Tier 1 |
-| Bureau Cost vs. Adequacy Split | 35 NCCI / 11 Indep. / 4 Monop. | DCBS \$1.09/\$1.30/\$0.98; Adeq. 102.4%/90.5%/111.6% | Tier 2 + Tier 3 + Tier 1 |
+| Exact-Cent Weekly TTD Cap | $n = 50$ states (active 2026) | $654.63 (MS) to $2,431.00 (IA); median $1,305.25 (3.71×) | Tier 2 |
+| 2026 Q2 SAWW Benefit Adequacy | $n = 50$ states (bonus-free Q2) | Median 98.2% (mean 100.5%; range 57.4% GA – 201.4% IA) | Tier 2 ÷ Tier 1 |
+| Spendable vs. Gross Wage Base | 5 Spendable vs. 45 Gross states | 125.6% vs. 97.7% (Mann–Whitney $U = 164.5$, $p_{\text{exact}} = 0.0947$) | Tier 2 ÷ Tier 1 |
+| Bureau Cost vs. Adequacy Split | 35 NCCI / 11 Indep. / 4 Monop. | DCBS $1.09/$1.30/$0.99; Adeq. 102.4%/90.5%/111.6% | Tier 2 + Tier 3 + Tier 1 |
 | BLS QCEW Panel & CIPSEA Nulls | 51 jur. × 9 periods (459 rows) | 2019–2025 CAGR 4.85%/yr (+32.9%); 40 CIPSEA cells coded `null` | Tier 1 |
-| BLS Q1 Bonus Distortion | 51 jur. (2026 Q1 vs. 2025 annual) | Median +6.23% (peak NY +22.84%, CT +18.80%) | Tier 1 |
+| BLS Q1 Bonus Distortion | 51 jur. (2026 Q1 vs. 2025 / Q2) | Median +6.23% vs. 2025 (+6.26% vs. Q2); peak NY +22.84% | Tier 1 |
 | BLS SOII 43-Leaf Injury Trend | 43 leaf NAICS × 5 yrs (215 rows) | Panel FE $\beta = -0.1826$ TRC/yr ($p = 1.68e-04$); 1 RSE cell `null` | Tier 1 |
-| Commercial Surety Asymmetry | 49 fixed-USD states (DE = 6% pct) | Dealer median \$50,000 vs. Contractor \$15,000 (87.8% higher; $r = 0.1032$) | Tier 2 |
+| BLS SOII 2025 Freq–Severity | 43 leaf industries (2025) | $r = 0.3976$ ($p_{\text{HC3}} = 0.0061$, $\rho = 0.3275$; leverage-sensitive) | Tier 1 |
+| Commercial Surety Asymmetry | 49 fixed-USD states (DE = 6% pct) | Dealer med $50,000 vs. Contractor $15,000 (87.8% higher; $r = 0.1032$) | Tier 2 |
 
-## Table 3. Statutory Actuarial Governance Comparison (`n = 50` U.S. States)
+## Table 3. Statutory Actuarial Governance Comparison ($n = 50$ U.S. States)
 
-| Actuarial Governance Regime | States | Mean Oregon DCBS 2024 ($/$100) | Mean 2026 Exact TTD ($/wk) | Mean 2026 Q2 Adequacy (%) | Median Adequacy (%) |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| NCCI | 35 | \$1.09 | \$1,371.67 | 102.4% | 98.3% |
-| Independent Bureau | 11 | \$1.30 | \$1,372.96 | 90.5% | 94.1% |
-| Monopolistic State Fund | 4 | \$0.98 | \$1,623.83 | 111.6% | 112.1% |
+| Actuarial Governance Regime | States | Mean Oregon DCBS 2024 ($/$100) | Median DCBS ($/$100) | Mean 2026 Exact TTD ($/wk) | Mean 2026 Q2 Adequacy (%) | Median Q2 Adequacy (%) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Monopolistic State Fund | 4 | $0.99 | $1.02 | $1,623.83 | 111.6% | 112.1% |
+| NCCI | 35 | $1.09 | $1.09 | $1,371.67 | 102.4% | 98.3% |
+| Independent Bureau | 11 | $1.30 | $1.14 | $1,372.96 | 90.5% | 94.1% |
+| **All 50 U.S. States** | **50** | **$1.13** | **$1.10** | **$1,392.13** | **100.5%** | **98.2%** |
 
 ## Table 4. Complete BLS QCEW CIPSEA Complementary Disclosure Suppression Ledger (40 Cells)
 

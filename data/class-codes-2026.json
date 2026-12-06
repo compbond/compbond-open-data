@@ -1,7 +1,7 @@
 {
   "dataset": "2026 US Workers' Compensation Core Class Codes (50 Codes)",
   "dataset_id": "class-codes-2026",
-  "release_version": "2026.12.6",
+  "release_version": "2026.12.7",
   "data_year": "2026",
   "last_verified_iso": "2026-12-02",
   "schema_version": "2.3.0",

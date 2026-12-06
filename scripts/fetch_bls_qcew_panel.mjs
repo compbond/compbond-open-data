@@ -32,7 +32,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
 
-const RELEASE_VERSION = "2026.12.6";
+const RELEASE_VERSION = "2026.12.7";
 const SCHEMA_VERSION = "2.3.0";
 const SITE_URL = "https://compbond.com";
 const REPO_URL = "https://github.com/compbond/compbond-open-data";
@@ -345,6 +345,7 @@ async function main() {
       dataset: "2026 50-State Official BLS QCEW Average Weekly Wage (SAWW) & Statutory TTD Cap Adequacy Ratio",
       dataset_id: "bls-saww-2026",
       release_version: RELEASE_VERSION,
+      schema_version: SCHEMA_VERSION,
       bls_period: latestPeriodMeta.period_label,
       source_agency: "U.S. Bureau of Labor Statistics (QCEW Open Data API)",
       source_api_url: latestUrl10,

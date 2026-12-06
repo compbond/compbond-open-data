@@ -24,137 +24,140 @@
     <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F6A57" />
     </marker>
+    <marker id="arr-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9C6214" />
+    </marker>
     
   </defs>
 
   <rect x="0" y="0" width="1200" height="718" fill="#FFFFFF" />
   <line x1="28" y1="20" x2="1172" y2="20" stroke="#14263C" stroke-width="2.4" />
   <text x="28" y="40" class="kicker">FIGURE 1 · FOUR-TIER EPISTEMIC TAXONOMY &amp; HARMONIZED RELATIONAL SCHEMA</text>
-  <text x="1172" y="40" text-anchor="end" class="mono" font-size="10.4" fill="#5A6577">COMPBOND OPEN DATA v2026.12.6 · DOI 10.5281/zenodo.24745495</text>
-  <text x="28" y="67" class="title">Architecture of CompBond Open Data v2026.12.6 Across Four Provenance Tiers</text>
+  <text x="1172" y="40" text-anchor="end" class="mono" font-size="10.4" fill="#5A6577">COMPBOND OPEN DATA v2026.12.7 · DOI 10.5281/zenodo.24745495</text>
+  <text x="28" y="67" class="title">Architecture of CompBond Open Data v2026.12.7 Across Four Provenance Tiers</text>
   <text x="28" y="87" class="sub">Eleven harmonized CSV/JSON tables (1,075 observations) separating federal APIs, primary statutes, Oregon DCBS benchmarks, and heuristic crosswalks.</text>
   <line x1="28" y1="98" x2="1172" y2="98" stroke="#E2DED5" stroke-width="1" />
   <rect x="28" y="108" width="1144" height="102" fill="#FAF9F6" stroke="#E2DED5" stroke-width="1" />
-<rect x="28" y="108" width="166" height="102" fill="#E9F5F1" />
-<line x1="194" y1="108" x2="194" y2="210" stroke="#0F6A57" stroke-width="2" />
-<text x="40" y="127" class="mono" font-size="11.2" font-weight="700" fill="#0F6A57">TIER 1</text>
-<text x="40" y="143.0" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Official Federal</text>
-<text x="40" y="156.5" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Statistical APIs</text>
-<text x="40" y="184.0" class="sans" font-size="9.5" fill="#5A6577">Zero-key Node scripts</text>
-<text x="40" y="196.2" class="sans" font-size="9.5" fill="#5A6577">(BLS QCEW &amp; SOII)</text>
+<rect x="28" y="108" width="162" height="102" fill="#E9F5F1" />
+<line x1="190" y1="108" x2="190" y2="210" stroke="#0F6A57" stroke-width="2" />
+<text x="39" y="127" class="mono" font-size="11.2" font-weight="700" fill="#0F6A57">TIER 1</text>
+<text x="39" y="143.0" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Official Federal</text>
+<text x="39" y="156.5" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Statistical APIs</text>
+<text x="39" y="184.0" class="sans" font-size="9.4" fill="#5A6577">Zero-key Node scripts</text>
+<text x="39" y="196.2" class="sans" font-size="9.4" fill="#5A6577">(BLS QCEW &amp; SOII)</text>
 <rect x="28" y="222" width="1144" height="184" fill="#FAF9F6" stroke="#E2DED5" stroke-width="1" />
-<rect x="28" y="222" width="166" height="184" fill="#EDF2F7" />
-<line x1="194" y1="222" x2="194" y2="406" stroke="#14263C" stroke-width="2" />
-<text x="40" y="241" class="mono" font-size="11.2" font-weight="700" fill="#14263C">TIER 2</text>
-<text x="40" y="257.0" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Primary Statutory</text>
-<text x="40" y="270.5" class="sans" font-size="11.0" font-weight="700" fill="#14263C">&amp; Regulatory</text>
-<text x="40" y="284.0" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Codifications</text>
-<text x="40" y="380.0" class="sans" font-size="9.5" fill="#5A6577">Exact-cent caps, surety</text>
-<text x="40" y="392.2" class="sans" font-size="9.5" fill="#5A6577">bounds &amp; .gov sources</text>
+<rect x="28" y="222" width="162" height="184" fill="#EDF2F7" />
+<line x1="190" y1="222" x2="190" y2="406" stroke="#14263C" stroke-width="2" />
+<text x="39" y="241" class="mono" font-size="11.2" font-weight="700" fill="#14263C">TIER 2</text>
+<text x="39" y="257.0" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Primary Statutory</text>
+<text x="39" y="270.5" class="sans" font-size="10.9" font-weight="700" fill="#14263C">&amp; Regulatory</text>
+<text x="39" y="284.0" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Codifications</text>
+<text x="39" y="380.0" class="sans" font-size="9.4" fill="#5A6577">Exact-cent caps, surety</text>
+<text x="39" y="392.2" class="sans" font-size="9.4" fill="#5A6577">bounds &amp; .gov sources</text>
 <rect x="28" y="418" width="1144" height="90" fill="#FAF9F6" stroke="#E2DED5" stroke-width="1" />
-<rect x="28" y="418" width="166" height="90" fill="#FCF5E8" />
-<line x1="194" y1="418" x2="194" y2="508" stroke="#9C6214" stroke-width="2" />
-<text x="40" y="437" class="mono" font-size="11.2" font-weight="700" fill="#9C6214">TIER 3</text>
-<text x="40" y="453.0" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Official Agency</text>
-<text x="40" y="466.5" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Benchmark</text>
-<text x="40" y="482.0" class="sans" font-size="9.5" fill="#5A6577">Oregon DCBS Report</text>
-<text x="40" y="494.2" class="sans" font-size="9.5" fill="#5A6577">440-2083 (51 jur.)</text>
+<rect x="28" y="418" width="162" height="90" fill="#FCF5E8" />
+<line x1="190" y1="418" x2="190" y2="508" stroke="#9C6214" stroke-width="2" />
+<text x="39" y="437" class="mono" font-size="11.2" font-weight="700" fill="#9C6214">TIER 3</text>
+<text x="39" y="453.0" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Official Agency</text>
+<text x="39" y="466.5" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Benchmark</text>
+<text x="39" y="482.0" class="sans" font-size="9.4" fill="#5A6577">Oregon DCBS Report</text>
+<text x="39" y="494.2" class="sans" font-size="9.4" fill="#5A6577">440-2083 (51 jur.)</text>
 <rect x="28" y="518" width="1144" height="98" fill="#FAF9F6" stroke="#E2DED5" stroke-width="1" />
-<rect x="28" y="518" width="166" height="98" fill="#FDF0EE" />
-<line x1="194" y1="518" x2="194" y2="616" stroke="#B83A2D" stroke-width="2" />
-<text x="40" y="537" class="mono" font-size="11.2" font-weight="700" fill="#B83A2D">TIER 4</text>
-<text x="40" y="553.0" class="sans" font-size="11.0" font-weight="700" fill="#14263C">Heuristic Ranges</text>
-<text x="40" y="566.5" class="sans" font-size="11.0" font-weight="700" fill="#14263C">&amp; 1NF Bridge</text>
-<text x="40" y="590.0" class="sans" font-size="9.5" fill="#5A6577">Public ranges &amp; atomic</text>
-<text x="40" y="602.2" class="sans" font-size="9.5" fill="#5A6577">NAICS↔Code crosswalk</text>
+<rect x="28" y="518" width="162" height="98" fill="#FDF0EE" />
+<line x1="190" y1="518" x2="190" y2="616" stroke="#B83A2D" stroke-width="2" />
+<text x="39" y="537" class="mono" font-size="11.2" font-weight="700" fill="#B83A2D">TIER 4</text>
+<text x="39" y="553.0" class="sans" font-size="10.9" font-weight="700" fill="#14263C">Heuristic Ranges</text>
+<text x="39" y="566.5" class="sans" font-size="10.9" font-weight="700" fill="#14263C">&amp; 1NF Bridge</text>
+<text x="39" y="590.0" class="sans" font-size="9.4" fill="#5A6577">Public ranges &amp; atomic</text>
+<text x="39" y="602.2" class="sans" font-size="9.4" fill="#5A6577">NAICS↔Code crosswalk</text>
 
-        <rect x="208" y="118" width="314" height="82" rx="3" fill="#FFFFFF" stroke="#0F6A57" stroke-width="1.25" />
-        <rect x="208" y="118" width="314" height="23" rx="2" fill="#E9F5F1" />
-        <line x1="208" y1="141" x2="522" y2="141" stroke="#0F6A57" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="218" y="133.5" class="mono" font-size="10.5" font-weight="700" fill="#0F6A57">panel-bls-qcew-2019-2026</text>
-        <text x="513" y="133.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">459×25</text>
-        <text x="218" y="157" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code, period_label</text>
-        <text x="218" y="172" class="sans" font-size="10.3" fill="#2D3748">51 jur. × 9 periods; 40 CIPSEA nulls</text>
-        <text x="218" y="187" class="mono" font-size="9.0" fill="#5A6577">FK: state_code → oregon-dcbs-2024</text>
+        <rect x="216" y="118" width="306" height="82" rx="3" fill="#FFFFFF" stroke="#0F6A57" stroke-width="1.25" />
+        <rect x="216" y="118" width="306" height="23" rx="2" fill="#E9F5F1" />
+        <line x1="216" y1="141" x2="522" y2="141" stroke="#0F6A57" stroke-width="0.9" stroke-opacity="0.45" />
+        <text x="226" y="133.5" class="mono" font-size="10.4" font-weight="700" fill="#0F6A57">panel-bls-qcew-2019-2026</text>
+        <text x="513" y="133.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">459×25</text>
+        <text x="226" y="157" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code, period_label</text>
+        <text x="226" y="172" class="sans" font-size="10.2" fill="#2D3748">51 jur. × 9 periods; 40 CIPSEA nulls</text>
+        <text x="226" y="187" class="mono" font-size="8.9" fill="#5A6577">FK: state_code → oregon-dcbs-2024</text>
         
 
         <rect x="536" y="118" width="296" height="82" rx="3" fill="#FFFFFF" stroke="#0F6A57" stroke-width="1.25" />
         <rect x="536" y="118" width="296" height="23" rx="2" fill="#E9F5F1" />
         <line x1="536" y1="141" x2="832" y2="141" stroke="#0F6A57" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="546" y="133.5" class="mono" font-size="10.5" font-weight="700" fill="#0F6A57">bls-saww-2026</text>
-        <text x="823" y="133.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">50×19</text>
-        <text x="546" y="157" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
-        <text x="546" y="172" class="sans" font-size="10.3" fill="#2D3748">2026 Q2 bonus-free SAWW &amp; adequacy</text>
-        <text x="546" y="187" class="mono" font-size="9.0" fill="#5A6577">FK: state_code, state_fips → state-wc</text>
+        <text x="546" y="133.5" class="mono" font-size="10.4" font-weight="700" fill="#0F6A57">bls-saww-2026</text>
+        <text x="823" y="133.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">50×19</text>
+        <text x="546" y="157" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
+        <text x="546" y="172" class="sans" font-size="10.2" fill="#2D3748">2026 Q2 bonus-free SAWW &amp; adequacy</text>
+        <text x="546" y="187" class="mono" font-size="8.9" fill="#5A6577">FK: state_code, state_fips → state-wc</text>
         
 
         <rect x="846" y="118" width="310" height="82" rx="3" fill="#FFFFFF" stroke="#0F6A57" stroke-width="1.25" />
         <rect x="846" y="118" width="310" height="23" rx="2" fill="#E9F5F1" />
         <line x1="846" y1="141" x2="1156" y2="141" stroke="#0F6A57" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="856" y="133.5" class="mono" font-size="10.5" font-weight="700" fill="#0F6A57">bls-soii-injury-rates-2021-2025</text>
-        <text x="1147" y="133.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">230×17</text>
-        <text x="856" y="157" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> naics_code, year</text>
-        <text x="856" y="172" class="sans" font-size="10.3" fill="#2D3748">46 NAICS × 5 yrs (43 leaf + 3 parent)</text>
-        <text x="856" y="187" class="mono" font-size="9.0" fill="#5A6577">1 RSE null (238320, 2022 DAFW)</text>
+        <text x="856" y="133.5" class="mono" font-size="10.4" font-weight="700" fill="#0F6A57">bls-soii-injury-rates-2021-2025</text>
+        <text x="1147" y="133.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">230×17</text>
+        <text x="856" y="157" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> naics_code, year</text>
+        <text x="856" y="172" class="sans" font-size="10.2" fill="#2D3748">46 NAICS × 5 yrs (43 leaf + 3 parent)</text>
+        <text x="856" y="187" class="mono" font-size="8.9" fill="#5A6577">1 RSE null (238320, 2022 DAFW)</text>
         
 
-        <rect x="208" y="232" width="314" height="80" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
-        <rect x="208" y="232" width="314" height="23" rx="2" fill="#EDF2F7" />
-        <line x1="208" y1="255" x2="522" y2="255" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="218" y="247.5" class="mono" font-size="10.5" font-weight="700" fill="#14263C">state-wc-2026</text>
-        <text x="513" y="247.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">50×28</text>
-        <text x="218" y="271" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
-        <text x="218" y="286" class="sans" font-size="10.3" fill="#2D3748">Hub table: bureaus (T2) + DCBS (T3) + mult (T4)</text>
-        <text x="218" y="301" class="mono" font-size="9.0" fill="#5A6577">FK: state_code → oregon-dcbs-2024</text>
+        <rect x="216" y="232" width="306" height="80" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
+        <rect x="216" y="232" width="306" height="23" rx="2" fill="#EDF2F7" />
+        <line x1="216" y1="255" x2="522" y2="255" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
+        <text x="226" y="247.5" class="mono" font-size="10.4" font-weight="700" fill="#14263C">state-wc-2026</text>
+        <text x="513" y="247.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">50×28</text>
+        <text x="226" y="271" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
+        <text x="226" y="286" class="sans" font-size="10.2" fill="#2D3748">Hub table: bureaus (T2) + DCBS (T3) + mult (T4)</text>
+        <text x="226" y="301" class="mono" font-size="8.9" fill="#5A6577">FK: state_code → oregon-dcbs-2024</text>
         
 
         <rect x="536" y="232" width="296" height="80" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
         <rect x="536" y="232" width="296" height="23" rx="2" fill="#EDF2F7" />
         <line x1="536" y1="255" x2="832" y2="255" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="546" y="247.5" class="mono" font-size="10.5" font-weight="700" fill="#14263C">state-settlement-2026</text>
-        <text x="823" y="247.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">50×37</text>
-        <text x="546" y="271" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
-        <text x="546" y="286" class="sans" font-size="10.3" fill="#2D3748">Exact-cent TTD/PPD, 8 body-part schedules</text>
-        <text x="546" y="301" class="mono" font-size="9.0" fill="#5A6577">FK: state_code, state_fips → state-wc</text>
+        <text x="546" y="247.5" class="mono" font-size="10.4" font-weight="700" fill="#14263C">state-settlement-2026</text>
+        <text x="823" y="247.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">50×37</text>
+        <text x="546" y="271" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
+        <text x="546" y="286" class="sans" font-size="10.2" fill="#2D3748">Exact 52/12 caps; 5 spendable / 45 gross</text>
+        <text x="546" y="301" class="mono" font-size="8.9" fill="#5A6577">FK: state_code, state_fips → state-wc</text>
         
 
         <rect x="846" y="232" width="310" height="80" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
         <rect x="846" y="232" width="310" height="23" rx="2" fill="#EDF2F7" />
         <line x1="846" y1="255" x2="1156" y2="255" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="856" y="247.5" class="mono" font-size="10.5" font-weight="700" fill="#14263C">state-bonds-2026</text>
-        <text x="1147" y="247.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">50×37</text>
-        <text x="856" y="271" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
-        <text x="856" y="286" class="sans" font-size="10.3" fill="#2D3748">49 fixed-USD + DE 6%; 7 municipal null URLs</text>
-        <text x="856" y="301" class="mono" font-size="9.0" fill="#5A6577">FK: state_code, state_fips → state-wc</text>
+        <text x="856" y="247.5" class="mono" font-size="10.4" font-weight="700" fill="#14263C">state-bonds-2026</text>
+        <text x="1147" y="247.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">50×37</text>
+        <text x="856" y="271" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
+        <text x="856" y="286" class="sans" font-size="10.2" fill="#2D3748">49 fixed-USD + DE 6%; 7 municipal null URLs</text>
+        <text x="856" y="301" class="mono" font-size="8.9" fill="#5A6577">FK: state_code, state_fips → state-wc</text>
         
 
-        <rect x="208" y="320" width="464" height="76" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
-        <rect x="208" y="320" width="464" height="23" rx="2" fill="#EDF2F7" />
-        <line x1="208" y1="343" x2="672" y2="343" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="218" y="335.5" class="mono" font-size="10.5" font-weight="700" fill="#14263C">federal-and-intl-statutes-2026</text>
-        <text x="663" y="335.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">14×15</text>
-        <text x="218" y="359" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> statute_id</text>
-        <text x="218" y="374" class="sans" font-size="10.3" fill="#2D3748">14 US federal &amp; UK programs (ERISA, FMCSA 91 FR 45661, SBA, CBP, HSE)</text>
-        <text x="218" y="389" class="mono" font-size="9.0" fill="#5A6577">ISO 3166-1: US / GB · zero state FK</text>
+        <rect x="216" y="320" width="456" height="76" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
+        <rect x="216" y="320" width="456" height="23" rx="2" fill="#EDF2F7" />
+        <line x1="216" y1="343" x2="672" y2="343" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
+        <text x="226" y="335.5" class="mono" font-size="10.4" font-weight="700" fill="#14263C">federal-and-intl-statutes-2026</text>
+        <text x="663" y="335.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">14×15</text>
+        <text x="226" y="359" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> statute_id</text>
+        <text x="226" y="374" class="sans" font-size="10.2" fill="#2D3748">14 US federal &amp; UK programs (ERISA, FMCSA 91 FR 45661, SBA, CBP, HSE)</text>
+        <text x="226" y="389" class="mono" font-size="8.9" fill="#5A6577">ISO 3166-1: US / GB · zero state FK</text>
         
 
         <rect x="686" y="320" width="470" height="76" rx="3" fill="#FFFFFF" stroke="#14263C" stroke-width="1.25" />
         <rect x="686" y="320" width="470" height="23" rx="2" fill="#EDF2F7" />
         <line x1="686" y1="343" x2="1156" y2="343" stroke="#14263C" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="696" y="335.5" class="mono" font-size="10.5" font-weight="700" fill="#14263C">compliance-enforcement-2026</text>
-        <text x="1147" y="335.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">25×19</text>
-        <text x="696" y="359" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> rule_id</text>
-        <text x="696" y="374" class="sans" font-size="10.3" fill="#2D3748">25 statutory clocks &amp; fines (13 US state + 12 federal/UK null iso_3166_2)</text>
-        <text x="696" y="389" class="mono" font-size="9.0" fill="#5A6577">Strictly separated iso_3166_1 + iso_3166_2</text>
+        <text x="696" y="335.5" class="mono" font-size="10.4" font-weight="700" fill="#14263C">compliance-enforcement-2026</text>
+        <text x="1147" y="335.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">25×19</text>
+        <text x="696" y="359" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> rule_id</text>
+        <text x="696" y="374" class="sans" font-size="10.2" fill="#2D3748">25 statutory clocks &amp; fines (13 US state + 12 federal/UK null iso_3166_2)</text>
+        <text x="696" y="389" class="mono" font-size="8.9" fill="#5A6577">Strictly separated iso_3166_1 + iso_3166_2</text>
         
 
-        <rect x="208" y="428" width="464" height="70" rx="3" fill="#FFFFFF" stroke="#9C6214" stroke-width="1.25" />
-        <rect x="208" y="428" width="464" height="23" rx="2" fill="#FCF5E8" />
-        <line x1="208" y1="451" x2="672" y2="451" stroke="#9C6214" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="218" y="443.5" class="mono" font-size="10.5" font-weight="700" fill="#9C6214">oregon-dcbs-wc-rate-ranking-2024</text>
-        <text x="663" y="443.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">51×16</text>
-        <text x="218" y="467" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
-        <text x="218" y="482" class="sans" font-size="10.3" fill="#2D3748">51 jurisdictions (ND $0.50 to HI $2.52; median $1.09 / $100) · Report 440-2083</text>
+        <rect x="216" y="428" width="456" height="70" rx="3" fill="#FFFFFF" stroke="#9C6214" stroke-width="1.25" />
+        <rect x="216" y="428" width="456" height="23" rx="2" fill="#FCF5E8" />
+        <line x1="216" y1="451" x2="672" y2="451" stroke="#9C6214" stroke-width="0.9" stroke-opacity="0.45" />
+        <text x="226" y="443.5" class="mono" font-size="10.4" font-weight="700" fill="#9C6214">oregon-dcbs-wc-rate-ranking-2024</text>
+        <text x="663" y="443.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">51×16</text>
+        <text x="226" y="467" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> state_code</text>
+        <text x="226" y="482" class="sans" font-size="10.2" fill="#2D3748">51 jurisdictions (ND $0.50 to HI $2.52; median $1.09 / $100) · Report 440-2083</text>
         
         
 
@@ -164,28 +167,30 @@
         <text x="698" y="482" class="sans" font-size="10.2" fill="#2D3748">• Use Tier 3 <tspan class="mono" font-size="9.5" font-weight="700">oregon_dcbs_2024_index_usd</tspan> for causal models (not Tier 4).</text>
     
 
-        <rect x="208" y="528" width="464" height="78" rx="3" fill="#FFFFFF" stroke="#B83A2D" stroke-width="1.25" />
-        <rect x="208" y="528" width="464" height="23" rx="2" fill="#FDF0EE" />
-        <line x1="208" y1="551" x2="672" y2="551" stroke="#B83A2D" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="218" y="543.5" class="mono" font-size="10.5" font-weight="700" fill="#B83A2D">class-codes-2026</text>
-        <text x="663" y="543.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">50×17</text>
-        <text x="218" y="567" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> code</text>
-        <text x="218" y="582" class="sans" font-size="10.3" fill="#2D3748">50 core class codes (median $5.12; 8803 $0.22 to 5551 $22.15) · Public ranges</text>
-        <text x="218" y="597" class="mono" font-size="9.0" fill="#5A6577">Non-copyright compliant · zero proprietary NCCI manuals</text>
+        <rect x="216" y="528" width="456" height="78" rx="3" fill="#FFFFFF" stroke="#B83A2D" stroke-width="1.25" />
+        <rect x="216" y="528" width="456" height="23" rx="2" fill="#FDF0EE" />
+        <line x1="216" y1="551" x2="672" y2="551" stroke="#B83A2D" stroke-width="0.9" stroke-opacity="0.45" />
+        <text x="226" y="543.5" class="mono" font-size="10.4" font-weight="700" fill="#B83A2D">class-codes-2026</text>
+        <text x="663" y="543.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">50×17</text>
+        <text x="226" y="567" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> code</text>
+        <text x="226" y="582" class="sans" font-size="10.2" fill="#2D3748">50 core class codes (median $5.13; 8803 $0.22 to 5551 $22.15) · Public ranges</text>
+        <text x="226" y="597" class="mono" font-size="8.9" fill="#5A6577">Non-copyright compliant · zero proprietary NCCI manuals</text>
         
 
         <rect x="686" y="528" width="470" height="78" rx="3" fill="#FFFFFF" stroke="#B83A2D" stroke-width="1.25" />
         <rect x="686" y="528" width="470" height="23" rx="2" fill="#FDF0EE" />
         <line x1="686" y1="551" x2="1156" y2="551" stroke="#B83A2D" stroke-width="0.9" stroke-opacity="0.45" />
-        <text x="696" y="543.5" class="mono" font-size="10.5" font-weight="700" fill="#B83A2D">naics-class-code-bridge-2026</text>
-        <text x="1147" y="543.5" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#2D3748">46×9</text>
-        <text x="696" y="567" class="mono" font-size="9.7" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> naics_code, class_code</text>
-        <text x="696" y="582" class="sans" font-size="10.3" fill="#2D3748">46 atomic 1NF pairs (32 NAICS ↔ 31 codes: 22 direct_trade + 24 sector)</text>
-        <text x="696" y="597" class="mono" font-size="9.0" fill="#5A6577">FK: class_code → class-codes-2026; joins BLS SOII naics_code</text>
+        <text x="696" y="543.5" class="mono" font-size="10.4" font-weight="700" fill="#B83A2D">naics-class-code-bridge-2026</text>
+        <text x="1147" y="543.5" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#2D3748">46×9</text>
+        <text x="696" y="567" class="mono" font-size="9.6" fill="#14263C"><tspan font-weight="700" fill="#14263C">PK:</tspan> naics_code, class_code</text>
+        <text x="696" y="582" class="sans" font-size="10.2" fill="#2D3748">46 atomic 1NF pairs (32 NAICS ↔ 31 codes: 22 direct_trade + 24 sector)</text>
+        <text x="696" y="597" class="mono" font-size="8.9" fill="#5A6577">FK: class_code → class-codes-2026; joins BLS SOII naics_code</text>
         
 <path d="M 620 200 L 620 212 L 390 212 L 390 230" fill="none" stroke="#0F6A57" stroke-width="1.3" marker-end="url(#arr-teal)" />
 <line x1="536" y1="272" x2="524" y2="272" stroke="#526A83" stroke-width="1.4" marker-end="url(#arr-navy)" />
 <path d="M 990 232 L 990 217 L 475 217 L 475 230" fill="none" stroke="#526A83" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-navy)" />
+<path d="M 216 159 L 198 159 L 198 452 L 214 452" fill="none" stroke="#0F6A57" stroke-width="1.35" stroke-dasharray="4,2" marker-end="url(#arr-teal)" />
+<path d="M 216 272 L 206 272 L 206 474 L 214 474" fill="none" stroke="#9C6214" stroke-width="1.45" marker-end="url(#arr-ochre)" />
 <line x1="686" y1="567" x2="674" y2="567" stroke="#B83A2D" stroke-width="1.5" marker-end="url(#arr-navy)" />
 <path d="M 1156 567 L 1165 567 L 1165 159 L 1158 159" fill="none" stroke="#0F6A57" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arr-teal)" />
 <line x1="28" y1="626" x2="1172" y2="626" stroke="#14263C" stroke-width="1.6" />
@@ -203,9 +208,9 @@
 <line x1="886.0" y1="630" x2="886.0" y2="674" stroke="#E2DED5" stroke-width="1" />
 <text x="898.0" y="642" class="mono" font-size="9.3" font-weight="700" fill="#5A6577">EXTENDED VERTICALS</text>
 <text x="898.0" y="659" class="mono" font-size="13.0" font-weight="700" fill="#B83A2D">Kaggle #2 (791×91) · #3 (168×106)</text>
-<text x="898.0" y="673" class="sans" font-size="9.7" fill="#2D3748">46-NAICS SOII unified in core v2026.12.6</text>
+<text x="898.0" y="673" class="sans" font-size="9.7" fill="#2D3748">46-NAICS SOII unified in core v2026.12.7</text>
   <line x1="28" y1="682" x2="1172" y2="682" stroke="#E2DED5" stroke-width="1" />
-  <text x="28" y="701" class="src"><tspan font-weight="700" fill="#2D3748">Source &amp; Reproducibility:</tspan> datapackage.json (Frictionless v2.3.0), schemas/*.schema.json (Draft 2020-12), and CHECKSUMS.sha256 (v2026.12.6).</text>
+  <text x="28" y="701" class="src"><tspan font-weight="700" fill="#2D3748">Source &amp; Reproducibility:</tspan> datapackage.json (Frictionless Data Package v2 · CompBond Schema 2.3.0), schemas/*.schema.json (Draft 2020-12), and CHECKSUMS.sha256 (v2026.12.7).</text>
   <text x="1172" y="701" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#14263C">CC BY 4.0 · replicate_paper1.py</text>
   <line x1="28" y1="712" x2="1172" y2="712" stroke="#14263C" stroke-width="1.6" />
 </svg>

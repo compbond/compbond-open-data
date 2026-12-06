@@ -4,6 +4,22 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
+## [v2026.12.7] — 2026-12-06 (Peer-Review Statutory Hardening: RI Wage Base Correction, Exact 52/12 Monthly Normalization, Schema Parity & Dual License — Schema `2.3.0`)
+
+### Fixed — Primary Statutory Codification & Exact-Cent Precision
+1. **Rhode Island (`RI`) Statutory Wage-Base Correction (`state-settlement-2026`)**:
+   - Corrected `RI.wage_base_type` from `"spendable_after_tax"` to **`"gross_aww"`** to match `R.I. Gen. Laws § 28-33-17` (effective January 1, 2022, Rhode Island repealed its legacy 75% spendable wage base for new injuries and enacted **62% of gross average weekly wages**, matching the existing `wage_replacement_rate = 0.6200`). Active U.S. wage-base split is now **5 spendable after-tax states (`AK, CT, IA, ME, MI`) vs. 45 gross-AWW states**.
+2. **Exact Rational `52/12` Monthly-to-Weekly Normalization (`state-settlement-2026` & `bls-saww-2026`)**:
+   - Eliminated `$0.01` truncation drift from earlier `÷ 4.3333` approximations across three monthly-statute jurisdictions by enforcing exact rational division `round_2(Monthly ÷ (52/12))`: **Arizona** `$4,087.33/mo → $943.23/wk` (arm max `$245,239.80`, leg/hand `$204,680.91`), **Nevada** `$5,691.79/mo → $1,313.49/wk` (unchanged), **Washington** `$9,981.00/mo → $2,303.31/wk` (arm `$575,827.50`, leg `$506,728.20`, hand `$460,662.00`), and **Wyoming** `$5,620.33/mo → $1,297.00/wk` (PPD `2/3` = `$864.67/wk`, unchanged). Synchronized `bls-saww-2026` and Kaggle Vertical #2 (`state-wage-inflation-and-wc-adequacy-2019-2026.csv`).
+3. **JSON Envelope `schema_version` Parity (`bls-saww-2026.json`) & Automated Assertions**:
+   - Added `"schema_version": "2.3.0"` to `data/bls-saww-2026.json`, `schemas/bls-saww-2026.schema.json`, and `scripts/fetch_bls_qcew_panel.mjs`, and added permanent assertions in `scripts/validate_datasets.py` verifying `RI` (`gross_aww` at `0.62`), exact 5-state spendable set, exact `52/12` conversions on `AZ/NV/WA/WY`, and universal `schema_version` + `release_version` parity across all 11 datasets.
+
+### Changed — Dual Licensing & Paper 1 Peer-Review Revision
+- Upgraded [`LICENSE`](LICENSE) to explicit **Dual License** (**CC BY 4.0** for relational compilation, schemas, derived fields, documentation & Tier 4 tables, with explicit public-domain boundary under `17 U.S.C. § 105` and *Georgia v. Public.Resource.Org*, 2020; **MIT License** for all code/scripts) with persistent Zenodo Concept DOI attribution (`10.5281/zenodo.24745495`).
+- Completed full peer-review revision of **Paper 1** (`papers/paper1-data-descriptor/`): exact permutation tests, HC3 confidence bands, `statistics.quantiles` IQR, zero hardcoded figure labels, full-parity APA 7 `.tex`, native RDJ `.docx`, and clean journal-grade PDFs.
+
+---
+
 ## [v2026.12.6] — 2026-12-06 (Peer-Review Hardening, 46-NAICS SOII Unification, Atomic Bridge Table & Frictionless PK/FK Audit — Schema `2.3.0` · Zenodo Version DOI `10.5281/zenodo.24890049`)
 
 ### Fixed — Critical Schema, Numerical Precision & ISO Standardization Audits

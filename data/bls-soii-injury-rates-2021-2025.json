@@ -1,7 +1,7 @@
 {
   "dataset": "2021–2025 Official BLS SOII Nonfatal Occupational Injury & Illness Incidence Rates by Industry (46 NAICS)",
   "dataset_id": "bls-soii-injury-rates-2021-2025",
-  "release_version": "2026.12.6",
+  "release_version": "2026.12.7",
   "schema_version": "2.3.0",
   "years_covered": [
     2021,

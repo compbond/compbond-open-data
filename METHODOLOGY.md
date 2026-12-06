@@ -1,14 +1,14 @@
-# Data Descriptor & Compilation Methodology (`v2026.12.6`)
+# Data Descriptor & Compilation Methodology (`v2026.12.7`)
 
 ## 1. Background & Summary
 
 Cross-state empirical research on US commercial workers' compensation, occupational injury benefit adequacy, workplace injury incidence, and commercial surety bonding is routinely impeded by extreme regulatory fragmentation. Unlike centralized federal insurance programs, US workers' compensation spans **50 state statutory regimes (plus the District of Columbia)** divided across three distinct actuarial governance models — **35 NCCI jurisdictions**, **11 Independent Rating Bureaus**, and **4 Monopolistic State Funds** — while surety bond requirements are dispersed across more than 150 state contractor licensing boards, motor vehicle divisions, and secretary of state offices.
 
-The **CompBond Open Data `v2026.12.6`** release (Schema `2.3.0`) provides a clean, **Harmonized Relational** academic data suite spanning **11 tables and 1075 observations** (22 SHA-256 verified CSV + JSON files). All primary keys, foreign keys, numeric bounds, dates, and boolean indicators are atomic scalar columns suitable for direct relational joins; semicolon-delimited narrative text fields (such as `included_roles` and `mapped_compbond_class_codes`) are preserved for human readability, while the many-to-many NAICS-to-class-code crosswalk is explicitly decomposed into an atomic First Normal Form (`1NF`) bridge table (`naics-class-code-bridge-2026`).
+The **CompBond Open Data `v2026.12.7`** release (Schema `2.3.0`) provides a clean, **Harmonized Relational** academic data suite spanning **11 tables and 1075 observations** (22 SHA-256 verified CSV + JSON files). All primary keys, foreign keys, numeric bounds, dates, and boolean indicators are atomic scalar columns suitable for direct relational joins; semicolon-delimited narrative text fields (such as `included_roles` and `mapped_compbond_class_codes`) are preserved for backward-compatible human readability, while the many-to-many NAICS-to-class-code crosswalk is explicitly decomposed into an atomic First Normal Form (`1NF`) bridge table (`naics-class-code-bridge-2026`).
 
 ### Four-Tier Epistemic Provenance Architecture
 
-To prevent empirical conflation of official federal statistical outputs, statutory legal rules, official state agency rankings, and heuristic benchmark indices, every table and analytic field in `v2026.12.6` is classified under an explicit **four-tier epistemic taxonomy**:
+To prevent empirical conflation of official federal statistical outputs, statutory legal rules, official state agency rankings, and heuristic benchmark indices, every table and analytic field in `v2026.12.7` is classified under an explicit **four-tier epistemic taxonomy**:
 
 | Epistemic Tier | Data Class | Tables / Key Columns | Recommended Research Use |
 | --- | --- | --- | --- |
@@ -59,34 +59,32 @@ CompBond **does not scrape, reproduce, or redistribute copyrighted proprietary m
 
 ---
 
-## 3. External Validity Audit & Normalization Formulas
+## 3. Concordance Audit & Normalization Formulas
 
-### 3.1 External Convergent Validity of Heuristic `rate_multiplier` vs. Oregon DCBS CY 2024
-Because CompBond's `rate_multiplier` (`state-wc-2026`) is a **Tier 4 heuristic relative benchmark (`composite_public_benchmark`)**, `state-wc-2026` pairs it side-by-side with the **Tier 3 official government benchmark** — **Oregon DCBS Report `440-2083` CY 2024** — and reproduces exact parametric and non-parametric rank agreement across all 50 US states (`python3 examples/analyze_2026_benchmarks.py`):
+### 3.1 Tier 4 vs. Tier 3 Concordance Audit (`rate_multiplier` vs. Oregon DCBS CY 2024)
+Because CompBond's `rate_multiplier` (`state-wc-2026`) is a **Tier 4 heuristic relative benchmark (`composite_public_benchmark`)**, `state-wc-2026` pairs it side-by-side with the **Tier 3 official government benchmark** — **Oregon DCBS Report `440-2083` CY 2024** — and reproduces exact parametric and non-parametric rank concordance across all 50 US states (`python3 examples/analyze_2026_benchmarks.py`):
 
 | Benchmark Pair (`n = 50` US States) | Pearson $r$ | Spearman $\rho$ (midrank) | Epistemic Guidance |
 | --- | ---: | ---: | --- |
-| Tier 4 CompBond `rate_multiplier` vs. Tier 3 Oregon DCBS CY 2024 `index_rate_per_100_payroll_usd` | **`0.8269`** | **`0.8472`** | Strong convergent validity; residual dispersion reflects post-2024 rate filings, Oregon's 50-class fixed industrial weighting vs. national multi-sector mix, and dividend adjustments. **Use `oregon_dcbs_2024_index_usd` (Tier 3) for causal/econometric regressions.** |
+| Tier 4 CompBond `rate_multiplier` vs. Tier 3 Oregon DCBS CY 2024 `index_rate_per_100_payroll_usd` | **`0.8269`** | **`0.8472`** | Internal consistency / concordance diagnostic only (not independent causal validation); residual dispersion reflects post-2024 rate filings, Oregon's 50-class fixed industrial weighting vs. national multi-sector mix, and dividend adjustments. **Use `oregon_dcbs_2024_index_usd` (Tier 3) for causal/econometric regressions.** |
 
-### 3.2 Exact Published Cents & Monthly-to-Weekly Statutory Cap Conversion (`state-settlement-2026`)
+### 3.2 Exact Published Cents & Exact `52/12` Monthly-to-Weekly Conversion (`state-settlement-2026`)
 `state-settlement-2026` preserves **both** the rounded whole-dollar weekly ceiling (`max_weekly_ttd_usd`, `max_weekly_ppd_usd`) for human readability **and** exact published cent precision (`max_weekly_ttd_exact_usd`, `max_weekly_ppd_exact_usd`).
 
-Four US jurisdictions codify statutory disability maximums on a **monthly** rather than weekly basis (flagged via `is_monthly_converted = true`):
-- **Arizona (`A.R.S. § 23-1041(E)`)**: 2026 Max Average Monthly Wage `$6,131.00/mo` × `66.67%` = `$4,087.33/mo` → **`$943.24/wk`** (rounded `$943`).
-- **Nevada (`NRS 616C.475`)**: FY 2027 (eff. Jul 1, 2026) max monthly compensation `$5,691.79/mo` → **`$1,313.49/wk`** (rounded `$1,313`).
-- **Washington (`RCW 51.32.060`)**: Eff. Jul 1, 2026 (120% SAMW), max monthly TTD `$9,981.00/mo` → **`$2,303.32/wk`** (rounded `$2,303`).
-- **Wyoming (`Wyo. Stat. § 27-14-403`)**: Quarterly-indexed statewide average monthly wage `$5,620.33/mo` → **`$1,297.01/wk`** (rounded `$1,297`).
-
-Monthly statutory ceilings are normalized to weekly equivalents using the standard actuarial divisor of **4.3333 weeks per month** (`52 ÷ 12`):
+Four US jurisdictions codify statutory disability maximums on a **monthly** rather than weekly basis (flagged via `is_monthly_converted = true`). Starting in `v2026.12.7`, all four are converted strictly via exact rational division by **`52 / 12` weeks per month** (`ROUND_HALF_UP` to nearest cent, eliminating prior `÷ 4.3333` 1-cent truncation drift):
+- **Arizona (`A.R.S. § 23-1041(E)`)**: 2026 Max Average Monthly Wage `$6,131.00/mo` × `2/3` = `$4,087.33/mo` ÷ `(52/12)` = **`$943.23/wk`** (rounded `$943`).
+- **Nevada (`NRS 616C.475`)**: FY 2027 (eff. Jul 1, 2026) max monthly compensation `$5,691.79/mo` ÷ `(52/12)` = **`$1,313.49/wk`** (rounded `$1,313`).
+- **Washington (`RCW 51.32.060`)**: Eff. Jul 1, 2026 (120% SAMW), max monthly TTD `$9,981.00/mo` ÷ `(52/12)` = **`$2,303.31/wk`** (rounded `$2,303`).
+- **Wyoming (`Wyo. Stat. § 27-14-403`)**: Quarterly-indexed statewide average monthly wage `$5,620.33/mo` ÷ `(52/12)` = **`$1,297.00/wk`** (rounded `$1,297`; PPD `2/3` = `$864.67/wk`).
 
 $$\text{Exact Weekly Equivalent (USD)} = \operatorname{round}_{2}\!\left(\frac{\text{Monthly Statutory Max}}{52 / 12}\right)$$
 
 ### 3.3 Gross AWW vs. Spendable (After-Tax) Wage-Base Taxonomy (`state-settlement-2026`)
 Every state record explicitly codes `wage_base_type`:
-- **`spendable_after_tax` (6 states)**: **Alaska (`AK`), Connecticut (`CT`), Iowa (`IA`), Maine (`ME`), Michigan (`MI`), and Rhode Island (`RI`)**, which compute weekly TTD/PPD as `75%` or `80%` of spendable after-tax earnings using official tax/exemption tables.
-- **`gross_aww` (44 states)**: All remaining jurisdictions, typically applying `66.67%` of gross Average Weekly Wage (with statutory exceptions such as **New Hampshire** and **Massachusetts** at `60%` of gross AWW, and **New Jersey**, **Oklahoma**, and **Texas** at `70%`).
+- **`spendable_after_tax` (5 states)**: **Alaska (`AK`, 80%), Connecticut (`CT`, 75%), Iowa (`IA`, 80%), Maine (`ME`, 80%), and Michigan (`MI`, 80%)**, which compute weekly TTD/PPD as `75%` or `80%` of spendable after-tax earnings using official tax/exemption tables.
+- **`gross_aww` (45 states)**: All remaining jurisdictions, typically applying `66.67%` of gross Average Weekly Wage, with statutory exceptions at `60%` (**Massachusetts**, **New Hampshire**, and **Washington** base single rate), `62%` (**Rhode Island**, which repealed its legacy 75% spendable base for new injuries effective January 1, 2022 under `R.I. Gen. Laws § 28-33-17`), `67%` (**Idaho**), and `70%` (**New Jersey**, **Oklahoma**, and **Texas**).
 
-### 3.4 Exact-Cent Derived Scheduled Extremity Ceilings & SAWW Adequacy (`v2026.12.6`)
+### 3.4 Exact-Cent Derived Scheduled Extremity Ceilings & SAWW Adequacy (`v2026.12.7`)
 To eliminate rounding drift across all 21 states with fractional-cent PPD ceilings (e.g., New York `$1,281.50/wk × 312 wks = $399,828.00` vs. integer-rounded `$399,984`, a `$156` error) and all 23 states with fractional-cent TTD ceilings in `bls-saww-2026`:
 - `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, and `hand_scheduled_max_usd` are computed strictly as `round(body_part_weeks * max_weekly_ppd_exact_usd, 2)`.
 - `bls-saww-2026.statutory_max_ttd_usd` stores exact published cents (`max_weekly_ttd_exact_usd`), ensuring `ttd_cap_to_bls_saww_pct = round((statutory_max_ttd_usd / bls_avg_weekly_wage_usd) * 100, 1)` is 100% self-consistent across all 50 states.

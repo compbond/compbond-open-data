@@ -1,7 +1,7 @@
 {
   "dataset": "2026 Atomic NAICS-to-Workers' Compensation Class Code Crosswalk Bridge",
   "dataset_id": "naics-class-code-bridge-2026",
-  "release_version": "2026.12.6",
+  "release_version": "2026.12.7",
   "data_year": "2026",
   "last_verified_iso": "2026-12-06",
   "schema_version": "2.3.0",

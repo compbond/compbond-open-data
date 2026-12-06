@@ -36,6 +36,7 @@ import json
 import math
 import re
 import sys
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
@@ -81,6 +82,13 @@ EXPECTED_50_STATES = {
 
 EXPECTED_51_JURISDICTIONS = {**EXPECTED_50_STATES, "DC": "11"}
 MUNICIPAL_ONLY_BOND_STATES = {"CO", "IN", "KY", "MO", "NY", "OH", "WY"}
+EXPECTED_SPENDABLE_STATES = {"AK", "CT", "IA", "ME", "MI"}
+EXACT_MONTHLY_STATUTORY_CAPS = {
+    "AZ": Decimal("4087.33"),
+    "NV": Decimal("5691.79"),
+    "WA": Decimal("9981.00"),
+    "WY": Decimal("5620.33"),
+}
 
 
 class ValidationErrorCollector:
@@ -328,11 +336,29 @@ def validate_domain_invariants(
                 f"state-bonds[{sc}]: statewide jurisdiction missing HTTPS contractor_board_url",
             )
 
-    # 6. State settlement exact cents & exact-cent derived scheduled caps
+    # 6. State settlement exact cents, exact 52/12 monthly conversion, RI wage base & derived scheduled caps
     settle_ttd_exact: dict[str, float] = {}
+    spendable_found: set[str] = set()
     for r in loaded["state-settlement-2026"]["records"]:
         sc = r["state_code"]
         settle_ttd_exact[sc] = r["max_weekly_ttd_exact_usd"]
+        if r["wage_base_type"] == "spendable_after_tax":
+            spendable_found.add(sc)
+        if sc == "RI":
+            ec.check(
+                r["wage_base_type"] == "gross_aww" and math.isclose(r["wage_replacement_rate"], 0.62, abs_tol=1e-6),
+                f"state-settlement[RI]: R.I. Gen. Laws § 28-33-17 (eff. Jan 1, 2022) requires gross_aww at 0.6200",
+            )
+        if sc in EXACT_MONTHLY_STATUTORY_CAPS:
+            expected_wk = float(
+                (EXACT_MONTHLY_STATUTORY_CAPS[sc] * Decimal(12) / Decimal(52)).quantize(
+                    Decimal("0.01"), rounding=ROUND_HALF_UP
+                )
+            )
+            ec.check(
+                r["is_monthly_converted"] is True and math.isclose(r["max_weekly_ttd_exact_usd"], expected_wk, abs_tol=1e-6),
+                f"state-settlement[{sc}]: monthly cap / (52/12) expected ${expected_wk:.2f}, got ${r['max_weekly_ttd_exact_usd']:.2f}",
+            )
         ec.check(r["max_weekly_ppd_usd"] <= r["max_weekly_ttd_usd"], f"state-settlement[{sc}]: PPD > TTD")
         ec.check(r["max_weekly_ppd_exact_usd"] <= r["max_weekly_ttd_exact_usd"], f"state-settlement[{sc}]: exact PPD > TTD")
         ec.check(
@@ -355,6 +381,10 @@ def validate_domain_invariants(
             math.isclose(r["hand_scheduled_max_usd"], round(r["hand_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
             f"state-settlement[{sc}]: hand exact-cent max mismatch",
         )
+    ec.check(
+        spendable_found == EXPECTED_SPENDABLE_STATES,
+        f"state-settlement: expected 5 spendable states {sorted(EXPECTED_SPENDABLE_STATES)}, got {sorted(spendable_found)}",
+    )
 
     # 7. BLS SAWW exact-cent TTD parity with settlement & 2019-2026 Q2 panel
     bls_2026 = {r["state_code"]: r for r in loaded["bls-saww-2026"]["records"]}
@@ -666,8 +696,16 @@ def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErro
     for collector in ("scripts/fetch_bls_qcew_panel.mjs", "scripts/fetch_bls_soii_rates.mjs"):
         ec.check((ROOT / collector).exists(), f"Missing standalone public BLS collector: {collector}")
 
-    # Canonical repository_url & schema $id check
+    # Canonical repository_url, schema_version & schema $id check
     for ds_id in DATASETS:
+        ec.check(
+            loaded[ds_id].get("schema_version") == "2.3.0",
+            f"data/{ds_id}.json: missing or drifted schema_version (expected '2.3.0', got {loaded[ds_id].get('schema_version')!r})",
+        )
+        ec.check(
+            loaded[ds_id].get("release_version") == version,
+            f"data/{ds_id}.json: release_version {loaded[ds_id].get('release_version')!r} != datapackage version {version!r}",
+        )
         repo_url = loaded[ds_id].get("repository_url")
         if repo_url is not None:
             ec.check(

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24745495.svg)](https://doi.org/10.5281/zenodo.24745495)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Release](https://img.shields.io/badge/Release-v2026.12.6-0f2942.svg)](https://github.com/compbond/compbond-open-data/releases)
+[![Release](https://img.shields.io/badge/Release-v2026.12.7-0f2942.svg)](https://github.com/compbond/compbond-open-data/releases)
 [![Schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-blue.svg)](schemas/)
 [![Frictionless Data Package](https://img.shields.io/badge/Frictionless-Data%20Package-orange.svg)](datapackage.json)
 [![SHA-256](https://img.shields.io/badge/SHA--256-22%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
@@ -12,14 +12,14 @@ Publication-grade, **Harmonized Relational** open empirical datasets spanning **
 
 Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-1 / ISO 3166-2 identifiers** (`iso_3166_2` strictly `null` on federal/UK-wide rows), and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **11 tables (22 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
-> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.6` Version DOI: [`10.5281/zenodo.24890049`](https://doi.org/10.5281/zenodo.24890049))  
+> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; prior `v2026.12.6` Version DOI: [`10.5281/zenodo.24890049`](https://doi.org/10.5281/zenodo.24890049))  
 > **Canonical Reference & Interactive Calculators:** [https://compbond.com](https://compbond.com)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
 > **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Companion Data Paper (Paper 1):** [`papers/paper1-data-descriptor/`](papers/paper1-data-descriptor/) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
-## Dataset Inventory (`v2026.12.6` · Schema `2.3.0` · Verified `2026-12-06`)
+## Dataset Inventory (`v2026.12.7` · Schema `2.3.0` · Verified `2026-12-06`)
 
 | # | Dataset | Rows | Columns | Epistemic Tier & Provenance | CSV | JSON | JSON Schema |
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
@@ -52,8 +52,8 @@ Every statistic below is reproduced directly from `data/*.csv` via [`python3 exa
 - **Exact Cent-Precision Weekly TTD Spread**: **`3.71x`** — **`$654.63/wk`** (Mississippi) to **`$2,431.00/wk`** (Iowa, eff. Jul 1, 2026); 50-state exact median **`$1,305.25/wk`**.
 - **Exact-Cent Scheduled Extremity Ceilings**: All `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, and `hand_scheduled_max_usd` values are derived directly from `max_weekly_ppd_exact_usd` (e.g., NY arm `312 × $1,281.50 = $399,828.00`), with zero integer-rounding drift.
 - **Statutory Regime Flags**:
-  - **4 Monthly-Converted Jurisdictions (`is_monthly_converted = true`)**: `AZ` (`$943.24`), `NV` (`$1,313.49`), `WA` (`$2,303.32`), `WY` (`$1,297.01`).
-  - **6 Spendable / After-Tax Wage-Base States (`wage_base_type = spendable_after_tax`)**: `AK, CT, IA, ME, MI, RI`.
+  - **4 Monthly-Converted Jurisdictions (`is_monthly_converted = true`, exact `52/12` divisor)**: `AZ` (`$943.23`), `NV` (`$1,313.49`), `WA` (`$2,303.31`), `WY` (`$1,297.00`).
+  - **5 Spendable / After-Tax Wage-Base States (`wage_base_type = spendable_after_tax`)**: `AK, CT, IA, ME, MI` (`RI` uses `62%` of gross AWW under `R.I. Gen. Laws § 28-33-17`, effective Jan. 1, 2022).
 - **Statutory Benefit Adequacy (`statutory_max_ttd_usd ÷ BLS QCEW 2026 Q2 SAWW`)**: 50-state median **`98.2%`** — ranging from **`57.4%`** (Georgia) to **`201.4%`** (Iowa), removing Q1 bonus distortion.
 
 ### 3. Longitudinal Wage Growth & Construction Payroll Exposure (`panel-bls-qcew-2019-2026`, 459 Rows)
@@ -66,7 +66,7 @@ Every statistic below is reproduced directly from `data/*.csv` via [`python3 exa
 - **Atomic NAICS↔Class Code Bridge (`naics-class-code-bridge-2026`, 46 Rows)**: Decomposes **46** validated `(naics_code, class_code)` pairs linking **32** NAICS industries directly to **31** core class codes (`22` `direct_trade_match`, `24` `sector_alignment`).
 
 ### 5. Core Class Codes & 50-State Commercial Surety Bonds (`class-codes-2026`, `state-bonds-2026`)
-- **50 Core Class Codes (`per $100 payroll`, Tier 4)**: Median midpoint rate **`$5.12`** | Mean **`$5.81`** | Range **`$0.22`** (`8803` CPA & Accounting) to **`$22.15`** (`5551` Roofing Contractors).
+- **50 Core Class Codes (`per $100 payroll`, Tier 4)**: Median midpoint rate **`$5.13`** (exact `$5.125`) | Mean **`$5.81`** | Range **`$0.22`** (`8803` CPA & Accounting) to **`$22.15`** (`5551` Roofing Contractors).
 - **50-State Surety Bonds (Tier 2)**: **49** fixed-USD contractor regimes (median baseline **`$15,000`**, `NC = $175,000` within `$175k–$1M`) + **1** percentage-based regime (`DE` `6%` contract ratio, `baseline = null`); **7** purely municipal jurisdictions with `contractor_board_url = null` (`CO, IN, KY, MO, NY, OH, WY`); mandatory notary surety bond in **`30 / 50` states** (median **`$10,000`**, max **`$50,000`** AL); auto dealer retail baseline median **`$50,000`** (`$10,000` NJ to `$100,000` AZ/HI/NV).
 
 ---
@@ -149,9 +149,9 @@ compbond-open-data/
 ├── CODEBOOK.md                              # Complete variable dictionary across all 11 tables
 ├── METHODOLOGY.md                           # Formal Data Descriptor (4-tier epistemic taxonomy, CIPSEA, formulas, caveats)
 ├── CHANGELOG.md                             # Semantic version history & verified statutory updates
-├── datapackage.json                         # Frictionless Data Package v2.3.0 (11 resources + verified PK/FKs)
+├── datapackage.json                         # Frictionless Data Package v2 (CompBond Schema 2.3.0; 11 resources + PK/FKs)
 ├── CITATION.cff                             # Machine-readable academic citation metadata (CFF 1.2.0)
-└── LICENSE                                  # Creative Commons Attribution 4.0 International (CC BY 4.0)
+└── LICENSE                                  # Dual license: CC BY 4.0 (data/docs) & MIT (code/scripts)
 ```
 
 ---
@@ -164,7 +164,7 @@ CompBond **does not scrape, reproduce, or distribute copyrighted NCCI Holdings, 
 
 ## License & Citation
 
-Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](LICENSE).
+Published under a **dual license** ([`LICENSE`](LICENSE)): **Creative Commons Attribution 4.0 International (CC BY 4.0)** for data compilation, schemas, derived fields, documentation, and Tier 4 tables (underlying U.S. government statistics and enacted statutes remain in the public domain under `17 U.S.C. § 105` and *Georgia v. Public.Resource.Org*, 2020), and **MIT License** for all collectors, validators, and replication scripts.
 
 ### BibTeX
 ```bibtex
@@ -173,7 +173,7 @@ Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**]
   title        = {{CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS \& Oregon DCBS Open Datasets}},
   year         = {2026},
   month        = dec,
-  version      = {2026.12.6},
+  version      = {2026.12.7},
   publisher    = {Zenodo / Prepflora Ltd (CompBond)},
   doi          = {10.5281/zenodo.24745495},
   license      = {CC-BY-4.0},
@@ -182,7 +182,7 @@ Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**]
 ```
 
 ### APA
-> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.6) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24745495 (Canonical reference: https://compbond.com/methodology)
+> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.7) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24745495
 
 ---
 

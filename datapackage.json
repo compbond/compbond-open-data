@@ -3,7 +3,7 @@
   "name": "compbond-open-data",
   "title": "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Academic Open Datasets",
   "description": "Publication-grade, harmonized relational CC BY 4.0 empirical datasets spanning 11 tables (1075 observations) across a four-tier epistemic provenance taxonomy: Tier 1 official U.S. BLS APIs — a balanced 2019–2026 Q2 51-jurisdiction BLS QCEW longitudinal panel (459 rows across 9 periods with 40 CIPSEA null cells), a quarterly BLS QCEW 2026 Q2 SAWW snapshot joined on exact-cent TTD caps, and 2021–2025 official BLS SOII occupational injury incidence rates unified across 46 NAICS industries x 5 years (230 rows); Tier 2 primary statutory codifications — 50-state rating bureaus and ghost policy rules, 50-state surety bond limits with parsed numeric bounds, percentage-based flags, and nullable municipal URLs, active 2026 exact-cent weekly TTD/PPD ceilings and scheduled limb maximums, 14 US federal & UK statutory programs (through 91 FR 45661), and 25 verified 2026 compliance enforcement rules standardized with ISO 3166-1 and nullable ISO 3166-2 codes; Tier 3 verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions); and Tier 4 heuristic reference benchmarks — 50 core US workers' comp class code benchmark ranges and an atomic 1NF NAICS-to-class-code bridge table (46 rows) — standardized with US Census FIPS codes, 11 Draft 2020-12 JSON Schemas, verified primary and foreign keys, and SHA-256 verification.",
-  "version": "2026.12.6",
+  "version": "2026.12.7",
   "homepage": "https://compbond.com/methodology",
   "id": "https://doi.org/10.5281/zenodo.24745495",
   "created": "2026-12-01",

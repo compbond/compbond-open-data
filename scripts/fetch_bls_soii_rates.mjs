@@ -30,7 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
 
-const RELEASE_VERSION = "2026.12.6";
+const RELEASE_VERSION = "2026.12.7";
 const SCHEMA_VERSION = "2.3.0";
 const REPO_URL = "https://github.com/compbond/compbond-open-data";
 const PUBLISHER = "Prepflora Ltd (UK Company No. 17274007) — CompBond";

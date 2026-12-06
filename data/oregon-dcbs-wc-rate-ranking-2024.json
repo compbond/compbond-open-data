@@ -1,7 +1,7 @@
 {
   "dataset": "Oregon DCBS Biennial Workers' Compensation Premium Rate Ranking (CY 2024 — 51 U.S. Jurisdictions)",
   "dataset_id": "oregon-dcbs-wc-rate-ranking-2024",
-  "release_version": "2026.12.6",
+  "release_version": "2026.12.7",
   "schema_version": "2.3.0",
   "study_year": 2024,
   "study_median_rate_usd": 1.09,

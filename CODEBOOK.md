@@ -1,6 +1,6 @@
-# Variable Codebook — CompBond US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (`v2026.12.6`)
+# Variable Codebook — CompBond US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (`v2026.12.7`)
 
-- **Release Version**: `2026.12.6` (Schema `2.3.0`)
+- **Release Version**: `2026.12.7` (Schema `2.3.0`)
 - **Verification Cutoff**: `2026-12-06`
 - **Corpus Size**: **11 harmonized relational tables · 1075 observations · 22 SHA-256 verified files (CSV + JSON)**
 - **Tabular Form**: **Harmonized Relational** — atomic scalar primary keys, foreign keys, numeric bounds, dates, and boolean flags (`string`, `integer`, `number`, `boolean`, `null`) with 100% column-name, column-order, row-count, and cell-value parity between `.csv` and `.json` files. Semicolon-delimited narrative text columns (`included_roles`, `mapped_compbond_class_codes`) are preserved for convenience, while the many-to-many NAICS-to-class-code mapping is atomically normalized into Table 11 (`naics-class-code-bridge-2026`).
@@ -111,9 +111,9 @@ Active 2026 statutory workers' compensation weekly TTD and PPD benefit ceilings 
 | --- | --- | --- | --- | --- |
 | `state_code`, `state_fips`, `iso_3166_2`, `state_name`, `slug`, `census_region`, `census_division` | `string` | Standard geo keys | Geographic key | Exact 1:1 foreign-key alignment with `state-wc-2026`. |
 | `wc_statute`, `rate_effective_period` | `string` | Legal / window text | `statutory_exact` | Primary Workers' Compensation Act citation and active 2026 statutory rate window. |
-| `wage_replacement_rate` | `number` | Decimal ratio (`0.50`–`0.90`) | `statutory_exact` | Statutory base wage replacement ratio (`0.6667`, `0.70`, `0.75`, `0.80`, or `0.60`). |
-| `wage_base_type` | `string` | Enum (2 values) | `statutory_exact` | `"spendable_after_tax"` in **6 states** (`AK, CT, IA, ME, MI, RI`); `"gross_aww"` in **44 states**. |
-| `is_monthly_converted` | `boolean` | `true` / `false` | `statutory_exact` | `true` in **4 states** (`AZ, NV, WA, WY`) whose statutes codify monthly maximums (`monthly ÷ 4.3333`); `false` in **46 states**. |
+| `wage_replacement_rate` | `number` | Decimal ratio (`0.50`–`0.90`) | `statutory_exact` | Statutory base wage replacement ratio (`0.60`, `0.62`, `0.6667`, `0.67`, `0.70`, `0.75`, or `0.80`). |
+| `wage_base_type` | `string` | Enum (2 values) | `statutory_exact` | `"spendable_after_tax"` in **5 states** (`AK, CT, IA, ME, MI`); `"gross_aww"` in **45 states** (incl. `RI` at `62%` gross per `R.I. Gen. Laws § 28-33-17`, eff. Jan. 1, 2022). |
+| `is_monthly_converted` | `boolean` | `true` / `false` | `statutory_exact` | `true` in **4 states** (`AZ, NV, WA, WY`) whose statutes codify monthly maximums converted via exact `monthly ÷ (52/12)`; `false` in **46 states**. |
 | `max_weekly_ttd_usd`, `max_weekly_ttd_exact_usd` | `integer` / `number` | USD / week | `statutory_exact` | Rounded whole-dollar and exact published cent-precision weekly TTD ceilings (`$654.63` MS to `$2,431.00` IA; median `$1,305.25`; `|exact - int| <= $0.50`). |
 | `max_weekly_ppd_usd`, `max_weekly_ppd_exact_usd` | `integer` / `number` | USD / week | `statutory_exact` | Rounded whole-dollar and exact published cent-precision weekly PPD ceilings (`<= TTD`). |
 | `waiting_period_days` | `integer` | Calendar days (`1`–`14`) | `statutory_exact` | Statutory initial disability waiting period before indemnity accrues. |
