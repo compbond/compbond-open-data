@@ -406,7 +406,53 @@
       "df": 2,
       "p_value": 0.4692927476746143
     },
-    "ny_arm_exact_usd": 399828.0
+    "ny_arm_exact_usd": 399828.0,
+    "cap_binding_and_timing": {
+      "gross_binding_at_1x_saww_vs_2025": [
+        {
+          "state_code": "GA",
+          "binding_saww_mult": 0.855
+        },
+        {
+          "state_code": "MS",
+          "binding_saww_mult": 0.959
+        },
+        {
+          "state_code": "DE",
+          "binding_saww_mult": 0.992
+        },
+        {
+          "state_code": "NY",
+          "binding_saww_mult": 1.0
+        }
+      ],
+      "gross_binding_at_1x_saww_vs_q2": [
+        {
+          "state_code": "GA",
+          "binding_saww_mult": 0.861
+        },
+        {
+          "state_code": "MS",
+          "binding_saww_mult": 0.946
+        },
+        {
+          "state_code": "AZ",
+          "binding_saww_mult": 0.991
+        }
+      ],
+      "distinct_effective_periods": 8,
+      "post_q2_effective_states_n": 29,
+      "effective_period_counts": {
+        "2026-07-01 to 2027-06-30": 21,
+        "2026-01-01 to 2026-12-31": 19,
+        "2026-10-01 to 2027-09-30": 5,
+        "2023-07-01 (Statutory Fixed)": 1,
+        "2026-07-15 to 2027-01-14": 1,
+        "2026-09-01 to 2027-08-31": 1,
+        "2026-04-01 to 2026-12-31": 1,
+        "2026-10-01 to 2026-12-31 (Q4)": 1
+      }
+    }
   },
   "qcew_panel": {
     "rows": 459,
@@ -470,6 +516,23 @@
         "VT",
         "WA"
       ]
+    },
+    "cipsea_size_selection": {
+      "all3_suppressed_n": 7,
+      "all3_suppressed_states": [
+        "AK",
+        "DC",
+        "DE",
+        "MA",
+        "RI",
+        "SD",
+        "VT"
+      ],
+      "all3_median_emp_2024": 477336,
+      "ever_suppressed_n": 21,
+      "ever_median_emp_2024": 1714013,
+      "never_suppressed_n": 30,
+      "never_median_emp_2024": 2381354
     },
     "period_summary": {
       "2019": {
@@ -651,7 +714,162 @@
         "drop_vs_2025_pp": 9.8,
         "drop_vs_q2_pp": 12.4
       }
-    ]
+    ],
+    "two_sided_seasonal_bias": {
+      "q2_yoy_median_pct": 4.0,
+      "q2_yoy_mean_pct": 4.19,
+      "q2_vs_2025_median_pct": -0.3,
+      "q2_below_2025_count": 30,
+      "q2_vs_2025_lowest6": [
+        {
+          "state_code": "NY",
+          "q2_vs_2025_pct": -4.58
+        },
+        {
+          "state_code": "DC",
+          "q2_vs_2025_pct": -3.63
+        },
+        {
+          "state_code": "CT",
+          "q2_vs_2025_pct": -3.14
+        },
+        {
+          "state_code": "MN",
+          "q2_vs_2025_pct": -2.36
+        },
+        {
+          "state_code": "NJ",
+          "q2_vs_2025_pct": -2.35
+        },
+        {
+          "state_code": "DE",
+          "q2_vs_2025_pct": -2.2
+        }
+      ],
+      "q2_overstated_vs_ann26_count": 49,
+      "q2_overstatement_median_pp": 4.08,
+      "q2_overstatement_mean_pp": 4.21,
+      "medians_50_states": {
+        "q1_pct": 91.8,
+        "ann25_pct": 97.9,
+        "q2_pct": 98.2,
+        "ann26_pct": 95.0
+      },
+      "r38_100pct_saww_counts": {
+        "q1": 14,
+        "ann25": 20,
+        "q2": 21,
+        "ann26": 15
+      },
+      "top6_q2_overstatement": [
+        {
+          "state_code": "IA",
+          "q1_pct": 186.7,
+          "ann25_pct": 199.1,
+          "q2_pct": 201.4,
+          "ann26_pct": 190.5,
+          "q2_over_ann26_pp": 10.88
+        },
+        {
+          "state_code": "CT",
+          "q1_pct": 85.4,
+          "ann25_pct": 101.5,
+          "q2_pct": 104.8,
+          "ann26_pct": 96.9,
+          "q2_over_ann26_pp": 7.85
+        },
+        {
+          "state_code": "IL",
+          "q1_pct": 118.2,
+          "ann25_pct": 132.9,
+          "q2_pct": 135.7,
+          "ann26_pct": 128.1,
+          "q2_over_ann26_pp": 7.69
+        },
+        {
+          "state_code": "NH",
+          "q1_pct": 140.0,
+          "ann25_pct": 149.3,
+          "q2_pct": 149.0,
+          "ann26_pct": 142.0,
+          "q2_over_ann26_pp": 6.96
+        },
+        {
+          "state_code": "RI",
+          "q1_pct": 113.8,
+          "ann25_pct": 123.6,
+          "q2_pct": 123.5,
+          "ann26_pct": 116.8,
+          "q2_over_ann26_pp": 6.69
+        },
+        {
+          "state_code": "MA",
+          "q1_pct": 91.3,
+          "ann25_pct": 104.3,
+          "q2_pct": 106.0,
+          "ann26_pct": 99.3,
+          "q2_over_ann26_pp": 6.67
+        }
+      ],
+      "notable_states": {
+        "CT": {
+          "q1_pct": 85.4,
+          "ann25_pct": 101.5,
+          "q2_pct": 104.8,
+          "ann26_pct": 96.9,
+          "q2_over_ann26_pp": 7.85
+        },
+        "GA": {
+          "q1_pct": 52.0,
+          "ann25_pct": 57.0,
+          "q2_pct": 57.4,
+          "ann26_pct": 54.7,
+          "q2_over_ann26_pp": 2.65
+        },
+        "IA": {
+          "q1_pct": 186.7,
+          "ann25_pct": 199.1,
+          "q2_pct": 201.4,
+          "ann26_pct": 190.5,
+          "q2_over_ann26_pp": 10.88
+        },
+        "IL": {
+          "q1_pct": 118.2,
+          "ann25_pct": 132.9,
+          "q2_pct": 135.7,
+          "ann26_pct": 128.1,
+          "q2_over_ann26_pp": 7.69
+        },
+        "MA": {
+          "q1_pct": 91.3,
+          "ann25_pct": 104.3,
+          "q2_pct": 106.0,
+          "ann26_pct": 99.3,
+          "q2_over_ann26_pp": 6.67
+        },
+        "NH": {
+          "q1_pct": 140.0,
+          "ann25_pct": 149.3,
+          "q2_pct": 149.0,
+          "ann26_pct": 142.0,
+          "q2_over_ann26_pp": 6.96
+        },
+        "NY": {
+          "q1_pct": 54.3,
+          "ann25_pct": 66.7,
+          "q2_pct": 69.9,
+          "ann26_pct": 63.3,
+          "q2_over_ann26_pp": 6.62
+        },
+        "RI": {
+          "q1_pct": 113.8,
+          "ann25_pct": 123.6,
+          "q2_pct": 123.5,
+          "ann26_pct": 116.8,
+          "q2_over_ann26_pp": 6.69
+        }
+      }
+    }
   },
   "soii_and_bridge": {
     "rows": 230,
@@ -842,7 +1060,35 @@
     "bridge_direct_trade_match": 22,
     "bridge_sector_alignment": 24,
     "bridge_unique_naics": 32,
-    "bridge_unique_class_codes": 31
+    "bridge_unique_class_codes": 31,
+    "bridge_coverage_attrition": {
+      "unmapped_leaf_naics_n": 13,
+      "unmapped_leaf_naics_pct": 30.2,
+      "unmapped_leaf_naics_codes": [
+        "221",
+        "311",
+        "321",
+        "325",
+        "326",
+        "331",
+        "332",
+        "333",
+        "336",
+        "481",
+        "485",
+        "562",
+        "6221"
+      ],
+      "parent_naics_in_bridge": [
+        "238",
+        "2381"
+      ],
+      "unmapped_class_codes_n": 19,
+      "unmapped_class_codes_pct": 38.0,
+      "direct_trade_leaf_matched_n": 18,
+      "direct_trade_leaf_dropped_n": 25,
+      "direct_trade_leaf_dropped_pct": 58.1
+    }
   },
   "surety_and_class_codes": {
     "fixed_usd_contractor_states": 49,

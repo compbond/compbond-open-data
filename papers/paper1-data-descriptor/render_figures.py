@@ -245,7 +245,7 @@ def build_fig1_architecture(metrics: Dict[str, Any]) -> str:
     parts.append(card(118, 12, 198, 74, "panel-bls-qcew-2019-2026", T["teal"],
                       "51 jur. \u00d7 9 periods; 40 CIPSEA nulls", "1 FK: state_code \u2192 oregon-dcbs"))
     parts.append(card(322, 12, 138, 74, "bls-saww-2026", T["teal"],
-                      "Bonus-free 2026 Q2 SAWW", "2 FKs \u2192 state-wc-2026"))
+                      "2026 Q2 SAWW & cap ratio", "2 FKs \u2192 state-wc-2026"))
     parts.append(card(466, 12, 192, 74, "bls-soii-injury-rates-2021-2025", T["teal"],
                       "46 NAICS \u00d7 5 yrs (43 leaf + 3 par.)", "1 RSE null (238320, 2022)"))
 
@@ -446,7 +446,7 @@ def build_fig2_validation(metrics: Dict[str, Any], repo_root: Path) -> str:
     bx = lambda v: pb["x0"] + (v - pb["xmin"]) / (pb["xmax"] - pb["xmin"]) * (pb["x1"] - pb["x0"])
 
     parts.append('<text x="342" y="20" class="plabel">b</text>')
-    parts.append('<text x="357" y="20" class="psub">2026 Q2 benefit adequacy by regime &amp; wage base</text>')
+    parts.append('<text x="357" y="20" class="psub">2026 Q2 TTD cap-to-SAWW ratio by regime &amp; wage base</text>')
 
     # Symmetric top-panel omnibus test header (prevents visual over-interpretation of n=4 group!)
     parts.append(
@@ -471,7 +471,7 @@ def build_fig2_validation(metrics: Dict[str, Any], repo_root: Path) -> str:
         gx = bx(xt)
         parts.append(f'<line x1="{gx:.1f}" y1="{pb["y1"]}" x2="{gx:.1f}" y2="{pb["y1"]+2.8}" stroke="{T["axis"]}" stroke-width="0.9" />')
     # Place 100% SAWW cleanly to the LEFT of x100 so Mean 111.6% sits cleanly RIGHT of x100 (ZERO line crossing!)
-    parts.append(pill_label(x100 - 5.5, pb["y0"] + 11.5, "100% SAWW", anchor="end", fill=T["navy"], font_size=9.2, bold=True, pad_x=1.6, pad_y=0.6))
+    parts.append(pill_label(x100 - 5.5, pb["y0"] + 11.5, "100% (R3.8)", anchor="end", fill=T["navy"], font_size=9.2, bold=True, pad_x=1.6, pad_y=0.6))
 
     # Lower subheader symmetrically mirroring top Kruskal-Wallis header
     parts.append(f'<line x1="348" y1="214" x2="668" y2="214" stroke="{T["grid"]}" stroke-width="1.0" />')

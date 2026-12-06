@@ -8,12 +8,12 @@
 [![SHA-256](https://img.shields.io/badge/SHA--256-22%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
 [![FAIR Compliant](https://img.shields.io/badge/FAIR-Findable%20%7C%20Accessible%20%7C%20Interoperable%20%7C%20Reusable-teal.svg)](METHODOLOGY.md)
 
-Publication-grade, **Harmonized Relational** open empirical datasets spanning **11 tables and 1075 observations** across US workers' compensation, commercial surety bonding, longitudinal labor-market payroll exposure (through **BLS QCEW 2026 Q2**), external government premium rate rankings, **46-NAICS** federal occupational injury incidence, an atomic **1NF NAICS-to-class-code bridge table**, and 2026 statutory enforcement deadlines & penalty schedules — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
+Open, FAIR-compliant **Relational** empirical datasets spanning **11 tables and 1075 observations** across US workers' compensation, commercial surety bonding, longitudinal labor-market payroll exposure (through **BLS QCEW 2026 Q2**), external government premium rate rankings, **46-NAICS** national occupational injury incidence, an atomic **1NF NAICS-to-class-code bridge table**, and 2026 statutory enforcement deadlines & penalty schedules — maintained by [**CompBond**](https://compbond.com) (published by Prepflora Ltd, UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)).
 
-Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-1 / ISO 3166-2 identifiers** (`iso_3166_2` strictly `null` on federal/UK-wide rows), and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for zero-friction econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **11 tables (22 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
+Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-1 / ISO 3166-2 identifiers** (`iso_3166_2` strictly `null` on federal/UK-wide rows), and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for direct econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **11 tables (22 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
 > **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; prior `v2026.12.6` Version DOI: [`10.5281/zenodo.24890049`](https://doi.org/10.5281/zenodo.24890049))  
-> **Canonical Reference & Interactive Calculators:** [https://compbond.com](https://compbond.com)  
+> **Secondary Documentation Portal:** [https://compbond.com](https://compbond.com)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
 > **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Companion Data Paper (Paper 1):** [`papers/paper1-data-descriptor/`](papers/paper1-data-descriptor/) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -43,21 +43,21 @@ All **22 data files** (totaling **1075 observations**) are cryptographically fin
 
 Every statistic below is reproduced directly from `data/*.csv` via [`python3 examples/analyze_2026_benchmarks.py`](examples/analyze_2026_benchmarks.py):
 
-### 1. External Validity & Interstate Workers' Comp Pricing (`state-wc-2026` × `oregon-dcbs-wc-rate-ranking-2024`)
-- **External Validity Audit ($n = 50$ US states)**: CompBond's Tier 4 heuristic `rate_multiplier` correlates with official **Tier 3 Oregon DCBS Report `440-2083` CY 2024** constant-mix index rates at **Pearson $r = 0.8269$** and **midrank Spearman $\rho = 0.8472$**. For pure-government causal econometrics, use `oregon_dcbs_2024_index_usd` directly.
+### 1. Tier 4–Tier 3 Concordance & Interstate Workers' Comp Pricing (`state-wc-2026` × `oregon-dcbs-wc-rate-ranking-2024`)
+- **Internal Concordance Audit ($n = 50$ US states)**: CompBond's Tier 4 editorial market-range prior `rate_multiplier` correlates with official **Tier 3 Oregon DCBS Report `440-2083` CY 2024** constant-mix index rates at **Pearson $r = 0.8269$** and **midrank Spearman $\rho = 0.8472$** (internal consistency diagnostic only — use `oregon_dcbs_2024_index_usd` directly for causal econometrics).
 - **Oregon DCBS CY 2024 51-Jurisdiction Spread (incl. DC)**: **`$0.50`** (`ND`, Rank `#51`, `45%` of median) to **`$2.52`** (`HI`, Rank `#1`, `231%` of median); 51-jurisdiction median **`$1.09`** per `$100` payroll (`NJ #2 $2.16`, `NY #3 $1.98`, `CA #4 $1.86`, `DC #43 $0.73`).
 - **Actuarial Governance Split**: **35 NCCI** · **11 Independent Bureaus** (`CA, DE, IN, MA, MI, MN, NJ, NY, NC, PA, WI`) · **4 Monopolistic State Funds** (`ND, OH, WA, WY`).
 
-### 2. Active 2026 Exact-Cent TTD/PPD Ceilings & BLS SAWW Adequacy (`state-settlement-2026` × `bls-saww-2026`)
+### 2. Active 2026 Exact-Cent TTD/PPD Ceilings & Statutory Cap-to-SAWW Ratios (`state-settlement-2026` × `bls-saww-2026`)
 - **Exact Cent-Precision Weekly TTD Spread**: **`3.71x`** — **`$654.63/wk`** (Mississippi) to **`$2,431.00/wk`** (Iowa, eff. Jul 1, 2026); 50-state exact median **`$1,305.25/wk`**.
 - **Exact-Cent Scheduled Extremity Ceilings**: All `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, and `hand_scheduled_max_usd` values are derived directly from `max_weekly_ppd_exact_usd` (e.g., NY arm `312 × $1,281.50 = $399,828.00`), with zero integer-rounding drift.
 - **Statutory Regime Flags**:
   - **4 Monthly-Converted Jurisdictions (`is_monthly_converted = true`, exact `52/12` divisor)**: `AZ` (`$943.23`), `NV` (`$1,313.49`), `WA` (`$2,303.31`), `WY` (`$1,297.00`).
   - **5 Spendable / After-Tax Wage-Base States (`wage_base_type = spendable_after_tax`)**: `AK, CT, IA, ME, MI` (`RI` uses `62%` of gross AWW under `R.I. Gen. Laws § 28-33-17`, effective Jan. 1, 2022).
-- **Statutory Benefit Adequacy (`statutory_max_ttd_usd ÷ BLS QCEW 2026 Q2 SAWW`)**: 50-state median **`98.2%`** — ranging from **`57.4%`** (Georgia) to **`201.4%`** (Iowa), removing Q1 bonus distortion.
+- **Statutory TTD Cap-to-SAWW Ratio (`statutory_max_ttd_usd ÷ BLS QCEW SAWW`)**: 50-state median is **`98.2%`** against `2026 Q2` (`57.4%` GA to `201.4%` IA; `21/50` states ≥100%), **`97.9%`** against `2025 Annual` (`20/50`), **`95.0%`** against trend-annualized `2026` (`15/50`), and **`91.8%`** against bonus-inflated `2026 Q1` (`14/50`). See `METHODOLOGY.md` for two-sided quarterly seasonality diagnostics.
 
 ### 3. Longitudinal Wage Growth & Construction Payroll Exposure (`panel-bls-qcew-2019-2026`, 459 Rows)
-- **51-Jurisdiction Mean All-Industry SAWW (`2019 → 2025` Annual Averages)**: Grew from **`$1,059.9/wk`** to **`$1,408.1/wk`** (**`+32.9%`** cumulative; **`4.85%/yr`** 6-year CAGR). `2026 Q1` (Rev 1) mean SAWW: **`$1,512.9/wk`**; bonus-free `2026 Q2` mean SAWW: **`$1,402.0/wk`** (US national `$1,500/wk`, `+4.5% YoY`).
+- **51-Jurisdiction Mean All-Industry SAWW (`2019 → 2025` Annual Averages)**: Grew from **`$1,059.9/wk`** to **`$1,408.1/wk`** (**`+32.9%`** cumulative; **`4.85%/yr`** 6-year CAGR). `2026 Q1` (Rev 1) mean SAWW: **`$1,512.9/wk`**; `2026 Q2` mean SAWW: **`$1,402.0/wk`** (US national `$1,500/wk`, `+4.5% YoY`; `30/51` jurisdictions lower in Q2 than 2025 annual due to omitted bonuses & seasonal hiring).
 - **Private Construction (`NAICS 23`) Share of Total Covered Payroll**: **`6.22%`** across all `51/51` disclosed jurisdictions in `2024`, and **`6.44%`** across `34/51` disclosed jurisdictions in `2025` (all **40** BLS CIPSEA `disclosure_code = "N"` cells across `2025`, `2026 Q1 Rev 1`, and `2026 Q2` are cleanly coded `null` with `construction_disclosure_suppressed = true` — zero `$0` distortion).
 
 ### 4. Official 46-NAICS BLS SOII Injury Incidence & Atomic Bridge (`bls-soii-injury-rates-2021-2025`, 230 Rows)
@@ -95,7 +95,7 @@ soii = pd.read_csv(f"{BASE}/bls-soii-injury-rates-2021-2025.csv", dtype={"naics_
 bridge = pd.read_csv(f"{BASE}/naics-class-code-bridge-2026.csv", dtype={"naics_code": str, "class_code": str})
 codes = pd.read_csv(f"{BASE}/class-codes-2026.csv", dtype={"code": str})
 
-# Lossless atomic join: 2025 leaf-industry OSHA injury rates vs. core WC class code benchmarks
+# Direct trade subset (18/43 leaf industries; inner-join direct_trade_match drops 58.1% — use left join for economy-wide totals)
 joined = (
     soii[(soii["year"] == 2025) & (soii["is_leaf_industry"])]
     .merge(bridge[bridge["mapping_basis"] == "direct_trade_match"], on="naics_code")
@@ -132,8 +132,8 @@ compbond-open-data/
 ├── kaggle-verticals/                        # Standalone vertical Kaggle datasets + 4-plate CAVS 2.0 notebooks
 │   ├── us-workplace-safety-wages-osha-panel/       # Vertical #2: BLS QCEW/SOII, Oregon DCBS & WC adequacy (791 rows, 91 cols)
 │   └── us-commercial-surety-bond-dmv-rules-2026/   # Vertical #3: 50-state contractor, auto dealer, DMV bonded title & federal surety (168 rows, 106 cols)
-├── papers/                                  # Reproducible academic manuscripts & CAVS 2.0 figures
-│   └── paper1-data-descriptor/                     # Paper 1 (RDJ Version A & Working Paper Version B: MD/LaTeX/PDF, replicate_paper1.py)
+├── papers/                                  # Reproducible academic manuscripts & vector figures
+│   └── paper1-data-descriptor/                     # Paper 1 (RDJ & Working Paper: MD/LaTeX/DOCX/PDF, replicate_paper1.py)
 ├── scripts/validate_datasets.py             # Zero-dependency QA, Frictionless PK/FK, CIPSEA & OSHA validator
 ├── scripts/fetch_bls_qcew_panel.mjs         # Pure public-API BLS QCEW longitudinal panel & SAWW collector
 ├── scripts/fetch_bls_soii_rates.mjs         # Pure public-API 46-NAICS BLS SOII & atomic bridge collector

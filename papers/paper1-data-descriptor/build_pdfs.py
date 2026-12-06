@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-Academic Publication-Grade Compiler for CompBond Paper 1 (PDF, APA 7 LaTeX, RDJ DOCX)
-=====================================================================================
+Academic Typesetting Compiler for CompBond Paper 1 (PDF, APA 7 LaTeX, RDJ DOCX)
+===============================================================================
 Single-source-of-truth compiler that transforms `manuscript-rdj.md` and
 `manuscript-working-paper.md` into:
   1. Journal-ready typeset PDFs (`manuscript-rdj.pdf`, `manuscript-working-paper.pdf`)
      with Booktabs three-line tables, APA 7 hanging-indent bibliography, typographic
-     math, running headers, page numbers, and lossless embedded CAVS 2.0 vector SVGs.
+     math, running headers, page numbers, and lossless embedded vector SVGs.
   2. 100%-parity, pure 7-bit ASCII, true APA 7 (`biblatex` `style=apa`) LaTeX sources
      (`manuscript-rdj.tex`, `manuscript-working-paper.tex`) synchronized with
      `references.bib` and `figures/fig*.pdf`.
   3. Native OpenXML Word submission file (`manuscript-rdj.docx`) formatted per RDJ /
-     Openjournals.nl author guidelines with embedded 300-DPI PNG figures, Booktabs
+     Openjournals.nl author guidelines with embedded 366-DPI PNG figures, Booktabs
      tables, and APA 7 hanging-indent references.
 
 Requirements: Python 3.9+ standard library only (+ Google Chrome for PDF output).
@@ -68,7 +68,7 @@ def render_math_expr(expr: str) -> str:
         s = s.replace(r"\left(", '<span class="math-bigp">(</span>').replace(r"\right)", '<span class="math-bigp">)</span>')
     else:
         s = s.replace(r"\left(", "(").replace(r"\right)", ")")
-    s = s.replace(r"\!", "")
+    s = s.replace(r"\!", "").replace(r"\,", "&thinsp;")
     s = re.sub(r"\s*\\times\s*", " &times; ", s)
     replacements = [
         (r"\div", "&divide;"),
@@ -227,7 +227,12 @@ def md_to_academic_html(
                 i += 1
                 continue
             in_references = hl == "references"
-            cls = ' class="ref-heading"' if in_references else ""
+            if in_references:
+                cls = ' class="ref-heading"'
+            elif hl.startswith("appendix b"):
+                cls = ' class="page-break-before"'
+            else:
+                cls = ""
             emit(f"<h2{cls}>{inline_md(h)}</h2>")
             i += 1
             continue
@@ -316,7 +321,8 @@ def md_to_academic_html(
             for rln in tbl_lines[2:]:
                 cells = [c.strip() for c in rln.strip("|").split("|")]
                 is_total = any("Total" in c or "All 50" in c for c in cells[:1])
-                tr_cls = ' class="total-row"' if is_total else ""
+                is_summary = any("States ≥ 100%" in c for c in cells[:1])
+                tr_cls = ' class="total-row"' if is_total else (' class="summary-row"' if is_summary else "")
                 tbody_rows.append(
                     f"<tr{tr_cls}>"
                     + "".join(
@@ -375,7 +381,7 @@ def md_to_academic_html(
             is_lead_in = (
                 is_code_label
                 or (len(s) < 225 and s.endswith(":"))
-                or (len(s) < 175 and (next_s.startswith("![") or next_s.startswith("### ")))
+                or (len(s) < 175 and (next_s.startswith("![") or next_s.startswith("### ") or next_s.startswith("|")))
             )
             p_cls = ' class="code-label"' if is_code_label else (' class="lead-in"' if is_lead_in else "")
             emit(f"<p{p_cls}>{inline_md(s)}</p>")
@@ -391,16 +397,16 @@ def md_to_academic_html(
         r'<span class="nowrap">\1</span>',
         inline_md(title),
     )
-    # Slightly more compact page margins/figure sizing for RDJ to eliminate blank half-pages & orphan refs
-    margin_in = "0.70in" if compact_rdj else "0.70in"
-    body_pt = "9.4pt" if compact_rdj else "9.45pt"
-    body_lh = "1.40" if compact_rdj else "1.40"
-    fig_max_w = "96%" if compact_rdj else "98%"
-    ref_pt = "8.3pt" if compact_rdj else "7.85pt"
-    ref_lh = "1.31" if compact_rdj else "1.22"
-    ref_mb = "3pt" if compact_rdj else "1.9pt"
-    decl_pt = "9.4pt" if compact_rdj else "8.85pt"
-    decl_lh = "1.40" if compact_rdj else "1.33"
+    # Slightly tighter typography for RDJ so all 22 APA 7 references fit cleanly on 7 balanced pages (zero orphan page 8)
+    margin_in = "0.68in" if compact_rdj else "0.70in"
+    body_pt = "9.15pt" if compact_rdj else "9.45pt"
+    body_lh = "1.36" if compact_rdj else "1.40"
+    fig_max_w = "94%" if compact_rdj else "98%"
+    ref_pt = "7.9pt" if compact_rdj else "7.55pt"
+    ref_lh = "1.23" if compact_rdj else "1.19"
+    ref_mb = "2.0pt" if compact_rdj else "1.4pt"
+    decl_pt = "9.0pt" if compact_rdj else "8.65pt"
+    decl_lh = "1.34" if compact_rdj else "1.30"
 
     return f"""<!doctype html>
 <html lang="en">
@@ -521,6 +527,11 @@ def md_to_academic_html(
     break-after: avoid;
     page-break-after: avoid;
     text-align: left;
+  }}
+  h2.page-break-before {{
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
   }}
   h3 {{
     font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -653,6 +664,12 @@ def md_to_academic_html(
     background: #F4F1EA;
     font-weight: 700;
   }}
+  table.booktabs tbody tr.summary-row td {{
+    border-top: 0.4pt solid #D4CFC4;
+    border-bottom: none;
+    background: #F4F1EA;
+    font-weight: 700;
+  }}
   figure.academic-figure {{
     margin: 8pt 0 10pt 0;
     padding: 4.5pt 0 3.5pt 0;
@@ -738,6 +755,10 @@ def compile_pdf(
     md_path = PAPER_DIR / md_name
     pdf_path = PAPER_DIR / pdf_name
     html_text = md_to_academic_html(md_path, running_title, kicker, compact_rdj=compact_rdj)
+    # Automated leak guard: fail immediately if any raw LaTeX command leaks into rendered HTML prose
+    leaked = re.findall(r"\\(?:times|div|beta|rho|hat|text|operatorname|left|right|le\b|ge\b|,|!)", html_text)
+    if leaked:
+        raise ValueError(f"Raw LaTeX leaked into HTML for {md_name}: {leaked[:10]}")
     with tempfile.TemporaryDirectory() as td:
         hpath = Path(td) / "paper.html"
         hpath.write_text(html_text, encoding="utf-8")
@@ -764,13 +785,22 @@ def compile_pdf(
 # 2. Pure 7-bit ASCII APA 7 (biblatex) LaTeX Compiler (100% MD Parity)
 # ---------------------------------------------------------------------------
 
-# Author-year citation text -> verified references.bib key map
+# Author-year citation text -> verified references.bib key map (22 entries)
 CITE_MAP: List[Tuple[str, str]] = [
+    ("(Bronchetti & McInerney, 2012; Gruber & Krueger, 1991; Guo & Burton, 2010; Krueger, 1990; Meyer et al., 1995)", r"\parencite{bronchetti2012revisiting,gruber1991incidence,guo2010workers,krueger1990incentive,meyer1995duration}"),
     ("(Bronchetti & McInerney, 2012; Gruber & Krueger, 1991; Guo & Burton, 2010; Krueger, 1990)", r"\parencite{bronchetti2012revisiting,gruber1991incidence,guo2010workers,krueger1990incentive}"),
+    ("(Krueger, 1990; Gruber & Krueger, 1991; Meyer et al., 1995)", r"\parencite{krueger1990incentive,gruber1991incidence,meyer1995duration}"),
     ("(Krueger, 1990; Gruber & Krueger, 1991)", r"\parencite{krueger1990incentive,gruber1991incidence}"),
+    ("(Krueger, 1990; Meyer et al., 1995)", r"\parencite{krueger1990incentive,meyer1995duration}"),
     ("(Guo & Burton, 2010; Bronchetti & McInerney, 2012)", r"\parencite{guo2010workers,bronchetti2012revisiting}"),
     ("(Boden & Ozonoff, 2008; Ruser, 2008)", r"\parencite{boden2008capture,ruser2008examining}"),
+    ("(cf. Kleiner, 2000; Shavell, 1986)", r"\parencite[cf.][]{kleiner2000licensing,shavell1986judgment}"),
     ("(Codd, 1970; Wickham, 2014)", r"\parencite{codd1970relational,wickham2014tidy}"),
+    ("(National Commission on State Workmen's Compensation Laws, 1972)", r"\parencite{natcomm1972report}"),
+    ("National Commission on State Workmen's Compensation Laws (1972)", r"\textcite{natcomm1972report}"),
+    ("(Shavell, 1986)", r"\parencite{shavell1986judgment}"),
+    ("(Kleiner, 2000)", r"\parencite{kleiner2000licensing}"),
+    ("(Meyer et al., 1995)", r"\parencite{meyer1995duration}"),
     ("(Murphy & Welch, 2026)", r"\parencite{nasi2026wc}"),
     ("(Oregon Department of Consumer and Business Services, 2024)", r"\parencite{oregondcbs2024}"),
     ("(Yang & CompBond Research Desk, 2026)", r"\parencite{yang2026compbond}"),
@@ -812,6 +842,7 @@ def ascii_latex_escape(text: str, in_code: bool = False) -> str:
             ("↔", "<->"),
             ("→", "->"),
             ("–", "-"),
+            ("−", "-"),
             ("—", "--"),
             ("·", "."),
             ("≤", "<="),
@@ -846,6 +877,7 @@ def ascii_latex_escape(text: str, in_code: bool = False) -> str:
         ("£", r"\pounds{}"),
         ("—", "---"),
         ("–", "--"),
+        ("−", "$-$"),
         ("·", r"\textperiodcentered{}"),
         ("×", r"$\times$"),
         ("÷", r"$\div$"),
@@ -888,7 +920,7 @@ def inline_md_to_tex(text: str, use_biblatex_cites: bool = True, convert_xrefs: 
     def _math(m: re.Match[str]) -> str:
         inner = m.group(1)
         # Ensure math interior is pure 7-bit ASCII too
-        inner = inner.replace("×", r"\times ").replace("÷", r"\div ").replace("–", "-").replace("≤", r"\le ").replace("≥", r"\ge ")
+        inner = inner.replace("×", r"\times ").replace("÷", r"\div ").replace("–", "-").replace("−", "-").replace("≤", r"\le ").replace("≥", r"\ge ")
         return put("$" + inner + "$")
 
     t = re.sub(r"(?<!\\)\$(?![0-9\s])((?:[A-Za-z])|(?:\\\$|[^$\n])*?(?:[\\=_^<>]|\\times|\\beta|\\rho|\\div)(?:\\\$|[^$\n])*?)\$", _math, t)
@@ -922,7 +954,7 @@ def inline_md_to_tex(text: str, use_biblatex_cites: bool = True, convert_xrefs: 
     # 5b. Internal Figure/Table cross-references -> \ref{...} (excluding Oregon DCBS "Table 1 (pp. 11–12)")
     if convert_xrefs:
         t = re.sub(r"\bFigure\s+([1-3])\b", lambda m: put(f"Figure~\\ref{{fig:p1fig{m.group(1)}}}"), t)
-        t = re.sub(r"\bTable\s+([1-4])\b(?!\s*\(pp\.)", lambda m: put(f"Table~\\ref{{tab:p1tbl{m.group(1)}}}"), t)
+        t = re.sub(r"\bTable\s+([1-6])\b(?!\s*\(pp\.)", lambda m: put(f"Table~\\ref{{tab:p1tbl{m.group(1)}}}"), t)
 
     # 6. Bold & italic markers -> temporary sentinels before escaping
     t = re.sub(r"\*\*(.+?)\*\*", lambda m: "\x01BSTART\x01" + m.group(1) + "\x01BEND\x01", t)
@@ -1064,15 +1096,20 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
             headers = [c.strip() for c in tbl_lines[0].strip("|").split("|")]
             aligns_raw = [c.strip() for c in tbl_lines[1].strip("|").split("|")]
             ncols = len(headers)
-            # Weighted tabularx column ratios so dense "Verified Result" / "Scope" / 7-col Table 1 never hit Overfull \hbox
+            # Weighted tabularx column ratios so dense tables (7-col inventory, 5-col alignment, 6-col SAWW) never hit Overfull \hbox
             is_inventory_7col = ncols == 7 and "table" in headers[0].lower()
+            is_alignment_5col = ncols == 5 and "core table" in headers[0].lower()
             col_spec_parts: List[str] = []
             x_indices: List[int] = []
             for idx_c, (h, a) in enumerate(zip(headers, aligns_raw)):
                 hl = h.lower()
                 if is_inventory_7col and idx_c == 0:
-                    # Allow long hyphenated table slugs (oregon-dcbs-wc-rate-ranking-2024) to wrap cleanly
                     col_spec_parts.append(r">{\raggedright\arraybackslash}p{1.42in}")
+                elif is_alignment_5col and idx_c == 0:
+                    col_spec_parts.append(r">{\raggedright\arraybackslash}p{1.32in}")
+                elif is_alignment_5col and idx_c >= 1:
+                    col_spec_parts.append("X")
+                    x_indices.append(idx_c)
                 elif a.endswith(":") and not a.startswith(":"):
                     col_spec_parts.append("r")
                 elif ncols == 2 and idx_c == 1:
@@ -1084,9 +1121,16 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
                 else:
                     col_spec_parts.append("l")
             if not x_indices:
-                col_spec_parts[-1] = "X"
-                x_indices.append(ncols - 1)
-            if len(x_indices) == 2:
+                # If trailing columns are right-aligned numbers (e.g., Table 3, Table 5), flex col 0 instead of numeric col
+                target_x = 0 if col_spec_parts[-1] == "r" else (ncols - 1)
+                col_spec_parts[target_x] = "X"
+                x_indices.append(target_x)
+            if len(x_indices) == 4:
+                # 4 X columns in Table 6 (Reference Window, Scope, Missingness, Recommended Use)
+                weights = [0.85, 0.85, 1.15, 1.15]
+                for xi, w in zip(x_indices, weights):
+                    col_spec_parts[xi] = f">{{\\hsize={w:.2f}\\hsize\\raggedright\\arraybackslash}}X"
+            elif len(x_indices) == 2:
                 # 2 X columns: weight narrower first (Scope / Primary Key) = 0.72, wider second (Result / Provenance) = 1.28
                 col_spec_parts[x_indices[0]] = r">{\hsize=0.72\hsize\raggedright\arraybackslash}X"
                 col_spec_parts[x_indices[1]] = r">{\hsize=1.28\hsize\raggedright\arraybackslash}X"
@@ -1104,7 +1148,7 @@ def md_to_apa7_tex(md_path: Path, tex_path: Path, doc_subtitle: str) -> None:
                     tex_rows.append(r"\midrule")
                 tex_rows.append(" & ".join(inline_md_to_tex(c, convert_xrefs=False) for c in cells) + r" \\")
 
-            tbl_size_cmd = "  \\scriptsize\n  \\setlength{\\tabcolsep}{4pt}\n" if is_inventory_7col else "  \\footnotesize\n"
+            tbl_size_cmd = "  \\scriptsize\n  \\setlength{\\tabcolsep}{4pt}\n" if (is_inventory_7col or is_alignment_5col) else "  \\footnotesize\n"
             if cap_txt:
                 tbl_num += 1
                 body_tex.append(
@@ -1281,7 +1325,7 @@ def _docx_runs(text: str, base_size_half_pt: int = 21, italic_all: bool = False,
         s = re.sub(r"\\text\{([^}]+)\}", r"\1", s)
         s = s.replace(r"\hat{\beta}", "β̂").replace(r"\beta", "β").replace(r"\rho", "ρ").replace(r"\mu", "μ")
         s = s.replace(r"\times", "×").replace(r"\div", "÷").replace(r"\le", "≤").replace(r"\ge", "≥")
-        s = s.replace(r"\left(", "(").replace(r"\right)", ")").replace(r"\!", "").replace(r"\$", "$")
+        s = s.replace(r"\left(", "(").replace(r"\right)", ")").replace(r"\!", "").replace(r"\,", " ").replace(r"\$", "$")
         s = re.sub(r"\_\{([^}]+)\}", r"_\1", s)
         s = re.sub(r"\^\{([^}]+)\}", r"^\1", s)
         s = re.sub(r"(^|[\s=(^])-(?=[0-9])", r"\1−", s)

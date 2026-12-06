@@ -626,6 +626,123 @@ def run_replication() -> Dict[str, Any]:
     q1_adeq_top6_vs_2025 = sorted(q1_adeq_depression, key=lambda d: -d["drop_vs_2025_pp"])[:6]
     q1_adeq_top6_vs_q2 = sorted(q1_adeq_depression, key=lambda d: -d["drop_vs_q2_pp"])[:6]
 
+    # Two-sided quarterly seasonal bias audit (Q1 bonus surge vs Q2 negative seasonal trough)
+    q2_yoy_51 = [float(qcew_by_sp[(sc, "2026 Q2")]["total_covered_yoy_wage_chg_pct"]) for sc in all_51_codes]
+    q2_vs_25_51 = [
+        {
+            "state_code": sc,
+            "q2_vs_2025_pct": r_half_up(
+                (float(qcew_by_sp[(sc, "2026 Q2")]["total_covered_avg_weekly_wage_usd"])
+                 / float(qcew_by_sp[(sc, "2025")]["total_covered_avg_weekly_wage_usd"]) - 1.0) * 100.0,
+                2,
+            ),
+        }
+        for sc in all_51_codes
+    ]
+    q2_vs_25_sorted = sorted(q2_vs_25_51, key=lambda d: d["q2_vs_2025_pct"])
+    four_bench_rows = []
+    for sc in sorted(settle_by_st.keys()):
+        cap = float(settle_by_st[sc]["max_weekly_ttd_exact_usd"])
+        w25 = float(qcew_by_sp[(sc, "2025")]["total_covered_avg_weekly_wage_usd"])
+        wq1 = float(qcew_by_sp[(sc, "2026 Q1")]["total_covered_avg_weekly_wage_usd"])
+        wq2 = float(qcew_by_sp[(sc, "2026 Q2")]["total_covered_avg_weekly_wage_usd"])
+        yoy = float(qcew_by_sp[(sc, "2026 Q2")]["total_covered_yoy_wage_chg_pct"])
+        wann26 = w25 * (1.0 + yoy / 100.0)
+        rq1 = cap / wq1 * 100.0
+        r25 = cap / w25 * 100.0
+        rq2 = cap / wq2 * 100.0
+        r26 = cap / wann26 * 100.0
+        four_bench_rows.append({
+            "state_code": sc,
+            "q1_pct": r_half_up(rq1, 1),
+            "ann25_pct": r_half_up(r25, 1),
+            "q2_pct": r_half_up(rq2, 1),
+            "ann26_pct": r_half_up(r26, 1),
+            "q2_over_ann26_pp": r_half_up(rq2 - r26, 2),
+            "raw_q1": rq1,
+            "raw_ann25": r25,
+            "raw_q2": rq2,
+            "raw_ann26": r26,
+            "raw_bias": rq2 - r26,
+        })
+    four_bench_by_bias = sorted(four_bench_rows, key=lambda d: -d["raw_bias"])
+    two_sided_seasonal_bias = {
+        "q2_yoy_median_pct": r_half_up(median(q2_yoy_51), 2),
+        "q2_yoy_mean_pct": r_half_up(mean(q2_yoy_51), 2),
+        "q2_vs_2025_median_pct": r_half_up(median([d["q2_vs_2025_pct"] for d in q2_vs_25_51]), 2),
+        "q2_below_2025_count": sum(1 for d in q2_vs_25_51 if d["q2_vs_2025_pct"] < 0),
+        "q2_vs_2025_lowest6": q2_vs_25_sorted[:6],
+        "q2_overstated_vs_ann26_count": sum(1 for d in four_bench_rows if d["raw_bias"] > 0),
+        "q2_overstatement_median_pp": r_half_up(median([d["raw_bias"] for d in four_bench_rows]), 2),
+        "q2_overstatement_mean_pp": r_half_up(mean([d["raw_bias"] for d in four_bench_rows]), 2),
+        "medians_50_states": {
+            "q1_pct": r_half_up(median([d["raw_q1"] for d in four_bench_rows]), 1),
+            "ann25_pct": r_half_up(median([d["raw_ann25"] for d in four_bench_rows]), 1),
+            "q2_pct": r_half_up(median([d["raw_q2"] for d in four_bench_rows]), 1),
+            "ann26_pct": r_half_up(median([d["raw_ann26"] for d in four_bench_rows]), 1),
+        },
+        "r38_100pct_saww_counts": {
+            "q1": sum(1 for d in four_bench_rows if d["raw_q1"] >= 100.0),
+            "ann25": sum(1 for d in four_bench_rows if d["raw_ann25"] >= 100.0),
+            "q2": sum(1 for d in four_bench_rows if d["raw_q2"] >= 100.0),
+            "ann26": sum(1 for d in four_bench_rows if d["raw_ann26"] >= 100.0),
+        },
+        "top6_q2_overstatement": [
+            {k: d[k] for k in ("state_code", "q1_pct", "ann25_pct", "q2_pct", "ann26_pct", "q2_over_ann26_pp")}
+            for d in four_bench_by_bias[:6]
+        ],
+        "notable_states": {
+            d["state_code"]: {k: d[k] for k in ("q1_pct", "ann25_pct", "q2_pct", "ann26_pct", "q2_over_ann26_pp")}
+            for d in four_bench_rows
+            if d["state_code"] in ("IA", "CT", "IL", "MA", "NY", "GA", "NH", "RI")
+        },
+    }
+
+    # CIPSEA size-selection (non-random missingness / small-state bias)
+    sup_all3 = sorted(set(cipsea_by_period["2025"]) & set(cipsea_by_period["2026 Q1"]) & set(cipsea_by_period["2026 Q2"]))
+    sup_ever = sorted(set(cipsea_by_period["2025"]) | set(cipsea_by_period["2026 Q1"]) | set(cipsea_by_period["2026 Q2"]))
+    sup_never = sorted(set(all_51_codes) - set(sup_ever))
+    cipsea_size_selection = {
+        "all3_suppressed_n": len(sup_all3),
+        "all3_suppressed_states": sup_all3,
+        "all3_median_emp_2024": int(round(median([float(qcew_by_sp[(s, "2024")]["total_covered_employment"]) for s in sup_all3]))),
+        "ever_suppressed_n": len(sup_ever),
+        "ever_median_emp_2024": int(round(median([float(qcew_by_sp[(s, "2024")]["total_covered_employment"]) for s in sup_ever]))),
+        "never_suppressed_n": len(sup_never),
+        "never_median_emp_2024": int(round(median([float(qcew_by_sp[(s, "2024")]["total_covered_employment"]) for s in sup_never]))),
+    }
+
+    # Cap-binding threshold at 1.00x SAWW for gross-wage states + effective-period & institutional boundaries
+    bind_vs_2025 = []
+    bind_vs_q2 = []
+    for sc in sorted(settle_by_st.keys()):
+        sr = settle_by_st[sc]
+        if sr["wage_base_type"] != "gross_aww":
+            continue
+        cap = float(sr["max_weekly_ttd_exact_usd"])
+        rate = float(sr["wage_replacement_rate"])
+        m25 = (cap / rate) / float(qcew_by_sp[(sc, "2025")]["total_covered_avg_weekly_wage_usd"])
+        mq2 = (cap / rate) / float(qcew_by_sp[(sc, "2026 Q2")]["total_covered_avg_weekly_wage_usd"])
+        if m25 <= 1.005:
+            bind_vs_2025.append({"state_code": sc, "binding_saww_mult": r_half_up(m25, 3)})
+        if mq2 <= 1.005:
+            bind_vs_q2.append({"state_code": sc, "binding_saww_mult": r_half_up(mq2, 3)})
+    eff_period_counts: Dict[str, int] = {}
+    for sr in settle_by_st.values():
+        ep = sr["rate_effective_period"]
+        eff_period_counts[ep] = eff_period_counts.get(ep, 0) + 1
+    post_q2_effective_n = sum(
+        1 for sr in settle_by_st.values()
+        if sr["rate_effective_period"][:10] >= "2026-07-01"
+    )
+    cap_binding_and_timing = {
+        "gross_binding_at_1x_saww_vs_2025": sorted(bind_vs_2025, key=lambda d: d["binding_saww_mult"]),
+        "gross_binding_at_1x_saww_vs_q2": sorted(bind_vs_q2, key=lambda d: d["binding_saww_mult"]),
+        "distinct_effective_periods": len(eff_period_counts),
+        "post_q2_effective_states_n": post_q2_effective_n,
+        "effective_period_counts": dict(sorted(eff_period_counts.items(), key=lambda x: -x[1])),
+    }
+
     # 6. Unified 46-NAICS BLS SOII Injury Incidence Panel (2021–2025, 230 rows) & Bridge
     soii_rows = csv_cache["bls-soii-injury-rates-2021-2025"]
     bridge_rows = csv_cache["naics-class-code-bridge-2026"]
@@ -684,6 +801,23 @@ def run_replication() -> Dict[str, Any]:
     bridge_sector = sum(1 for r in bridge_rows if r["mapping_basis"] == "sector_alignment")
     bridge_unique_naics = len({r["naics_code"] for r in bridge_rows})
     bridge_unique_codes = len({r["class_code"] for r in bridge_rows})
+    leaf_naics_set = {r["naics_code"] for r in soii_2025_leaf}
+    parent_naics_set = {r["naics_code"] for r in soii_2025_parent}
+    br_naics_set = {r["naics_code"] for r in bridge_rows}
+    br_direct_naics = {r["naics_code"] for r in bridge_rows if r["mapping_basis"] == "direct_trade_match"}
+    all_class_codes_set = {r["code"] for r in codes_rows}
+    br_codes_set = {r["class_code"] for r in bridge_rows}
+    bridge_coverage_attrition = {
+        "unmapped_leaf_naics_n": len(leaf_naics_set - br_naics_set),
+        "unmapped_leaf_naics_pct": r_half_up(len(leaf_naics_set - br_naics_set) / len(leaf_naics_set) * 100.0, 1),
+        "unmapped_leaf_naics_codes": sorted(leaf_naics_set - br_naics_set),
+        "parent_naics_in_bridge": sorted(parent_naics_set & br_naics_set),
+        "unmapped_class_codes_n": len(all_class_codes_set - br_codes_set),
+        "unmapped_class_codes_pct": r_half_up(len(all_class_codes_set - br_codes_set) / len(all_class_codes_set) * 100.0, 1),
+        "direct_trade_leaf_matched_n": len(leaf_naics_set & br_direct_naics),
+        "direct_trade_leaf_dropped_n": len(leaf_naics_set - br_direct_naics),
+        "direct_trade_leaf_dropped_pct": r_half_up(len(leaf_naics_set - br_direct_naics) / len(leaf_naics_set) * 100.0, 1),
+    }
 
     # 7. 50-State Commercial Surety Bonds & Construct Robustness + Class Codes
     bonds_rows = csv_cache["state-bonds-2026"]
@@ -813,6 +947,7 @@ def run_replication() -> Dict[str, Any]:
             "kruskal_wallis_adequacy_by_bureau": kw_adeq,
             "kruskal_wallis_dcbs_by_bureau": kw_dcbs,
             "ny_arm_exact_usd": float(settle_by_st["NY"]["arm_scheduled_max_usd"]),
+            "cap_binding_and_timing": cap_binding_and_timing,
         },
         "qcew_panel": {
             "rows": len(qcew_rows),
@@ -824,12 +959,14 @@ def run_replication() -> Dict[str, Any]:
             "cagr_2019_2025_pct": r_half_up(cagr_6yr_pct, 2),
             "total_cipsea_suppressed_cells": total_cipsea,
             "cipsea_by_period": cipsea_by_period,
+            "cipsea_size_selection": cipsea_size_selection,
             "period_summary": period_means,
             "q1_bonus_median_vs_2025_pct": r_half_up(median([d["pct_above_2025"] for d in q1_vs_2025]), 2),
             "q1_bonus_median_vs_q2_pct": r_half_up(median(q1_vs_q2), 2),
             "q1_bonus_top6": q1_vs_2025[:6],
             "q1_adeq_depression_top6_vs_2025": q1_adeq_top6_vs_2025,
             "q1_adeq_depression_top6_vs_q2": q1_adeq_top6_vs_q2,
+            "two_sided_seasonal_bias": two_sided_seasonal_bias,
         },
         "soii_and_bridge": {
             "rows": len(soii_rows),
@@ -871,6 +1008,7 @@ def run_replication() -> Dict[str, Any]:
             "bridge_sector_alignment": bridge_sector,
             "bridge_unique_naics": bridge_unique_naics,
             "bridge_unique_class_codes": bridge_unique_codes,
+            "bridge_coverage_attrition": bridge_coverage_attrition,
         },
         "surety_and_class_codes": {
             "fixed_usd_contractor_states": len(fixed_contractor),

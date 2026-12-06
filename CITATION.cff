@@ -26,15 +26,15 @@ type: dataset
 repository-code: "https://github.com/compbond/compbond-open-data"
 url: "https://compbond.com/open-data"
 abstract: >-
-  Publication-grade, harmonized relational open empirical dataset suite
+  Open, FAIR-compliant relational empirical dataset suite
   comprising 11 tables and 1075 observations (22 SHA-256 verified CSV and JSON
   files) organized across a transparent four-tier epistemic provenance taxonomy:
   Tier 1 official U.S. BLS API series — a balanced 2019–2026 Q2 51-jurisdiction
   BLS QCEW longitudinal panel (459 rows across 9 periods with 40 CIPSEA
   disclosure-suppressed cells coded null), a quarterly BLS QCEW 2026 Q2 SAWW
-  adequacy snapshot joined on exact-cent TTD caps (median adequacy 98.2%), and
-  2021–2025 official BLS SOII occupational injury incidence rates unified across
-  46 NAICS industries x 5 years (230 rows); Tier 2 primary statutory and
+  snapshot joined on exact-cent TTD caps (median cap-to-SAWW ratio 98.2%), and
+  2021–2025 official national BLS SOII occupational injury incidence rates
+  across 46 NAICS industries x 5 years (230 rows); Tier 2 primary statutory and
   regulatory codifications — 50-state rating bureaus and ghost policy rules,
   50-state surety bond statutory limits with parsed numeric bounds, percentage-
   based flags, and nullable municipal URLs, active 2026 exact-cent weekly
@@ -43,14 +43,14 @@ abstract: >-
   2026 compliance enforcement rules standardized with ISO 3166-1 and nullable
   ISO 3166-2 codes; Tier 3 verbatim official agency benchmark digitization —
   Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions);
-  and Tier 4 heuristic reference benchmarks & crosswalk — 50 core US workers'
-  compensation class code benchmark ranges and an atomic 1NF many-to-many
-  NAICS-to-class-code bridge table (46 rows). Standardized with US Census
-  2-digit FIPS codes, ISO 3166-1/2 identifiers, 11 Draft 2020-12 JSON Schemas,
-  Frictionless Data Package v2 metadata (CompBond Schema 2.3.0) with verified
-  primary and foreign keys, standalone open-source BLS collection scripts, and
-  SHA-256 verification. Data licensed CC BY 4.0 (underlying U.S. government
-  works public domain); code and replication scripts licensed MIT.
+  and Tier 4 author-curated editorial class-code priors & crosswalk — 50 core
+  US workers' compensation class code market-range priors and an atomic 1NF
+  many-to-many NAICS-to-class-code bridge table (46 rows). Standardized with US
+  Census 2-digit FIPS codes, ISO 3166-1/2 identifiers, 11 Draft 2020-12 JSON
+  Schemas, Frictionless Data Package v2 metadata (CompBond Schema 2.3.0) with
+  verified primary and foreign keys, standalone open-source BLS collection
+  scripts, and SHA-256 verification. Data licensed CC BY 4.0 (underlying U.S.
+  government works public domain); code and replication scripts licensed MIT.
 authors:
   - family-names: "Yang"
     given-names: "Shuo"
