@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/bls-saww-2026.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/bls-saww-2026.schema.json",
   "title": "CompBond 2026 50-State Official BLS QCEW Average Weekly Wage (SAWW) & Statutory TTD Cap Adequacy Ratio",
   "description": "Schema validating official U.S. Bureau of Labor Statistics QCEW 50-state average weekly wages joined by US Census FIPS against CompBond 2026 statutory TTD caps (CC BY 4.0).",
   "type": "object",

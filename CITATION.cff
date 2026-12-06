@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these datasets in academic research, journalism, actuarial modeling, or software, please cite this release using the metadata below."
 title: "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets"
-version: "2026.12.4"
-date-released: "2026-12-04"
+version: "2026.12.5"
+date-released: "2026-12-05"
 doi: "10.5281/zenodo.24745495"
 identifiers:
   - type: doi
@@ -17,28 +17,31 @@ identifiers:
 license: "CC-BY-4.0"
 license-url: "https://creativecommons.org/licenses/by/4.0/"
 type: dataset
-repository-code: "https://github.com/Re-Min/compbond-open-data"
+repository-code: "https://github.com/compbond/compbond-open-data"
 url: "https://compbond.com/open-data"
 abstract: >-
   Publication-grade, strictly First Normal Form (1NF) open empirical dataset
-  suite comprising 10 tables and 828 observations (20 SHA-256 verified files):
+  suite comprising 10 tables and 879 observations (20 SHA-256 verified files):
   50 core US workers' compensation occupational class code benchmarks, all 50
   US states' rating bureaus, primary statutes, ghost policy rules, statutory
   surety bond limits with hand-audited numeric min/max bounds and notary
   mandate flags, active 2026 weekly TTD/PPD benefit ceilings with exact
   published cent precision and spendable/monthly regime flags, 14 core US
   federal and UK statutory programs (updated through 91 FR 45661), a quarterly
-  BLS QCEW SAWW adequacy snapshot, a balanced 2019–2026 51-jurisdiction BLS
-  QCEW longitudinal panel (408 rows with CIPSEA disclosure suppression coding),
-  the verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51
-  jurisdictions), 2021–2025 official BLS SOII occupational injury incidence
-  rates (16 NAICS industries x 5 years), and 25 primary-source 2026 statutory
-  compliance enforcement deadlines, stop-work penalties, and audit/exemption
-  rules across US federal, US state, and UK jurisdictions. Standardized with US
-  Census 2-digit FIPS codes, ISO 3166-2 identifiers, 10 Draft 2020-12 JSON
-  Schemas, Frictionless Data Package v2.2.0 metadata, and SHA-256 verification.
+  BLS QCEW 2026 Q2 SAWW adequacy snapshot (median adequacy 98.2%), a balanced
+  2019–2026 Q2 51-jurisdiction BLS QCEW longitudinal panel (459 rows across 9
+  periods with 40 CIPSEA disclosure-suppressed cells coded null), the verbatim
+  Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions),
+  2021–2025 official BLS SOII occupational injury incidence rates (16 NAICS
+  industries x 5 years), and 25 primary-source 2026 statutory compliance
+  enforcement deadlines, stop-work penalties, and audit/exemption rules across
+  US federal, US state, and UK jurisdictions. Standardized with US Census
+  2-digit FIPS codes, ISO 3166-2 identifiers, 10 Draft 2020-12 JSON Schemas,
+  Frictionless Data Package v2.2.0 metadata, and SHA-256 verification.
 authors:
-  - name: "Shuoyang"
+  - family-names: "Yang"
+    given-names: "Shuo"
+    orcid: "https://orcid.org/0009-0006-5709-4716"
     affiliation: "Prepflora Ltd (CompBond)"
     website: "https://compbond.com/authors/shuoyang"
   - name: "CompBond Research Desk"

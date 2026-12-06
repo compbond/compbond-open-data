@@ -11,7 +11,7 @@
   "publisher": "Prepflora Ltd (UK Company No. 17274007) — CompBond",
   "publisher_registry": "https://find-and-update.company-information.service.gov.uk/company/17274007",
   "canonical_page": "https://compbond.com/class-codes",
-  "repository_url": "https://github.com/Re-Min/compbond-open-data",
+  "repository_url": "https://github.com/compbond/compbond-open-data",
   "disclaimer": "Public statutory & benchmark reference dataset compiled from official state agencies, independent rating bureaus, and federal/UK statutes. Educational and research reference only; contains zero proprietary NCCI manual text.",
   "record_count": 50,
   "fields": [

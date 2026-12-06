@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24745495.svg)](https://doi.org/10.5281/zenodo.24745495)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Release](https://img.shields.io/badge/Release-v2026.12.4-0f2942.svg)](https://github.com/Re-Min/compbond-open-data/releases)
+[![Release](https://img.shields.io/badge/Release-v2026.12.5-0f2942.svg)](https://github.com/compbond/compbond-open-data/releases)
 [![Schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-blue.svg)](schemas/)
 [![Frictionless Data Package](https://img.shields.io/badge/Frictionless-Data%20Package-orange.svg)](datapackage.json)
 [![SHA-256](https://img.shields.io/badge/SHA--256-20%20Files%20Verified-16a34a.svg)](CHECKSUMS.sha256)
@@ -19,7 +19,7 @@ Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`sta
 
 ---
 
-## Dataset Inventory (`v2026.12.4` · Schema `2.2.0` · Verified `2026-12-04`)
+## Dataset Inventory (`v2026.12.5` · Schema `2.2.0` · Verified `2026-12-05`)
 
 | # | Dataset | Rows | Columns | Epistemic Provenance | CSV | JSON | JSON Schema |
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ python3 examples/analyze_2026_benchmarks.py
 ```python
 import pandas as pd
 
-BASE = "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data"
+BASE = "https://raw.githubusercontent.com/compbond/compbond-open-data/main/data"
 panel = pd.read_csv(f"{BASE}/panel-bls-qcew-2019-2026.csv", dtype={"state_fips": str})
 oregon = pd.read_csv(f"{BASE}/oregon-dcbs-wc-rate-ranking-2024.csv", dtype={"state_fips": str})
 settle = pd.read_csv(f"{BASE}/state-settlement-2026.csv", dtype={"state_fips": str})
@@ -101,7 +101,7 @@ library(readr)
 library(dplyr)
 
 panel <- read_csv(
-  "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data/panel-bls-qcew-2019-2026.csv",
+  "https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/panel-bls-qcew-2019-2026.csv",
   col_types = cols(state_fips = col_character())
 )
 panel |>
@@ -116,8 +116,8 @@ SELECT w.bureau_type,
        COUNT(*) AS states,
        ROUND(AVG(w.oregon_dcbs_2024_index_usd), 2) AS mean_oregon_index_usd,
        ROUND(AVG(s.max_weekly_ttd_exact_usd), 2) AS mean_exact_ttd_usd
-FROM read_csv_auto('https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data/state-wc-2026.csv') w
-JOIN read_csv_auto('https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/data/state-settlement-2026.csv') s
+FROM read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-wc-2026.csv') w
+JOIN read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-settlement-2026.csv') s
   USING (state_fips)
 GROUP BY w.bureau_type
 ORDER BY mean_oregon_index_usd DESC;
@@ -179,11 +179,11 @@ Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**]
 ### BibTeX
 ```bibtex
 @dataset{compbond_open_data_2026,
-  author       = {Shuoyang and {CompBond Research Desk}},
+  author       = {Yang, Shuo and {CompBond Research Desk}},
   title        = {{CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS \& Oregon DCBS Open Datasets}},
   year         = {2026},
   month        = dec,
-  version      = {2026.12.3},
+  version      = {2026.12.5},
   publisher    = {Zenodo / Prepflora Ltd (CompBond)},
   doi          = {10.5281/zenodo.24745495},
   license      = {CC-BY-4.0},
@@ -192,7 +192,7 @@ Published under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**]
 ```
 
 ### APA
-> Shuoyang, & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.3) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24745495 (Canonical reference: https://compbond.com/methodology)
+> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.5) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24745495 (Canonical reference: https://compbond.com/methodology)
 
 ---
 

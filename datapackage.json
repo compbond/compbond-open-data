@@ -3,7 +3,7 @@
   "name": "compbond-open-data",
   "title": "CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Academic Open Datasets",
   "description": "Publication-grade, strictly 1NF CC BY 4.0 empirical datasets spanning 10 tables (879 observations): 50 US workers' compensation class code benchmarks, all 50 states' rating bureaus, statutes, ghost policy rules, surety bond statutory limits with parsed numeric bounds, active 2026 TTD/PPD exact-cent benefit ceilings, 14 US federal & UK statutory programs, a quarterly BLS QCEW 2026 Q2 SAWW snapshot, a balanced 2019–2026 Q2 51-jurisdiction BLS QCEW longitudinal panel (459 rows across 9 periods), the verbatim Oregon DCBS CY 2024 Premium Rate Ranking (Report 440-2083, 51 jurisdictions), 2021–2025 official BLS SOII occupational injury incidence rates (16 NAICS × 5 years), and 25 verified 2026 US federal, state, and UK compliance enforcement & penalty rules — standardized with US Census FIPS codes, ISO 3166-2 identifiers, Draft 2020-12 JSON Schemas, and SHA-256 verification.",
-  "version": "2026.12.4",
+  "version": "2026.12.5",
   "homepage": "https://compbond.com/methodology",
   "id": "https://doi.org/10.5281/zenodo.24745495",
   "created": "2026-12-01",
@@ -33,10 +33,10 @@
   ],
   "contributors": [
     {
-      "title": "Shuoyang",
+      "title": "Shuo Yang",
       "role": "author",
       "organization": "Prepflora Ltd (CompBond)",
-      "path": "https://compbond.com/authors/shuoyang"
+      "path": "https://orcid.org/0009-0006-5709-4716"
     },
     {
       "title": "Prepflora Ltd (UK Company No. 17274007)",

@@ -242,7 +242,7 @@ def build_description() -> str:
 - **Interactive Surety Calculators & 50-State Guides**: [compbond.com/bonds](https://compbond.com/bonds) · [50-State Bonded Title Guide](https://compbond.com/bonds/bonded-title) · [50-State Contractor License Bonds](https://compbond.com/bonds/contractor-license) · [50-State Auto Dealer Bonds](https://compbond.com/bonds/auto-dealer) · [Open Data Hub](https://compbond.com/open-data)
 - **Executable Companion Kaggle Notebook (4 CAVS 2.0 Plates · 8 Empirical Panels & Full QA)**: [compbond/us-50-state-surety-bond-contractor-dmv-analysis](https://www.kaggle.com/code/compbond/us-50-state-surety-bond-contractor-dmv-analysis)
 - **Permanent Zenodo Concept DOI (Parent Archive)**: `10.5281/zenodo.24745495` ([https://doi.org/10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495)) · v2 Release DOI: `10.5281/zenodo.24822180` ([https://zenodo.org/records/24822180](https://zenodo.org/records/24822180))
-- **GitHub Source & Zero-Dependency CLI QA Script (`analyze_surety_regulatory_panel.py`)**: [https://github.com/Re-Min/compbond-open-data](https://github.com/Re-Min/compbond-open-data)
+- **GitHub Source & Zero-Dependency CLI QA Script (`analyze_surety_regulatory_panel.py`)**: [https://github.com/compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)
 - **Companion Kaggle Datasets**: [10-Table Flagship WC/Surety/BLS Suite](https://www.kaggle.com/datasets/compbond/us-workers-comp-surety-bls-open-data) · [Workplace Safety, Wages & OSHA Panel](https://www.kaggle.com/datasets/compbond/us-workplace-safety-wages-osha-panel)
 - **License**: Creative Commons Attribution-ShareAlike 4.0 (**CC BY-SA 4.0** on Kaggle; upstream tables archived under **CC BY 4.0** on Zenodo & GitHub)
 

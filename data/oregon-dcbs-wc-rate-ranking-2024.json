@@ -12,7 +12,7 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_spdx": "CC-BY-4.0",
   "publisher": "Prepflora Ltd (UK Company No. 17274007) — CompBond",
-  "repository_url": "https://github.com/Re-Min/compbond-open-data",
+  "repository_url": "https://github.com/compbond/compbond-open-data",
   "disclaimer": "Verbatim machine-readable digitization of Table 1 from Oregon DCBS Report 440-2083 (public Oregon state government publication), enriched with US Census FIPS and ISO 3166-2 keys for academic research.",
   "record_count": 51,
   "fields": [

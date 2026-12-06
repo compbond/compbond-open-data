@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/state-wc-2026.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/state-wc-2026.schema.json",
   "title": "CompBond 2026 50-State US Workers' Compensation Bureaus, Statutes & Ghost Policy Dataset",
   "description": "Schema validating the 50-state US workers' compensation regulatory bureaus, primary statutes, rate indices, exemptions, and penalties dataset (CC BY 4.0).",
   "type": "object",

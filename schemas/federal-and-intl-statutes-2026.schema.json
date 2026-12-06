@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/federal-and-intl-statutes-2026.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/federal-and-intl-statutes-2026.schema.json",
   "title": "CompBond 2026 US Federal & UK Statutory Surety Bond, Tax, Medicare Set-Aside & Compulsory EL Thresholds",
   "description": "Schema validating exact US Federal and United Kingdom statutory surety bond, tax exclusion, WCMSA, and compulsory employers' liability thresholds (CC BY 4.0).",
   "type": "object",

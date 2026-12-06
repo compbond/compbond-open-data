@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/bls-soii-injury-rates-2021-2025.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/bls-soii-injury-rates-2021-2025.schema.json",
   "title": "BLS SOII 2021–2025 Nonfatal Occupational Injury & Illness Incidence Rates by Industry",
   "description": "Schema validating 80 industry-year rows (16 NAICS industries x 5 years) of official BLS SOII TRC, DART, and DAFW incidence rates per 100 FTE.",
   "type": "object",

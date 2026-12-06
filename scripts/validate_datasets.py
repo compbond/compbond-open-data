@@ -4,7 +4,7 @@ CompBond Open Data — Publication-Grade Automated Academic Quality & Integrity 
 =======================================================================================
 
 Zero-dependency Python 3 verification suite enforcing:
-  1. JSON Schema Draft 2020-12 structural compliance for all 9 datasets (798 records).
+  1. JSON Schema Draft 2020-12 structural compliance for all 10 datasets (879 records).
   2. Exact 100% 1NF CSV <-> JSON parity (columns, order, row count, and cell values).
   3. 50-state & 51-jurisdiction (incl. DC FIPS 11) cross-table referential integrity.
   4. Strict actuarial, statutory, and econometric invariants:
@@ -12,11 +12,14 @@ Zero-dependency Python 3 verification suite enforcing:
      - Settlement exact cents rounding, PPD <= TTD, and scheduled max arithmetic.
      - Bond min <= max & notary boolean/integer nullability consistency.
      - Oregon DCBS 51-jurisdiction rank monotonicity & 1:1 parity with state-wc-2026.
-     - BLS QCEW balanced panel (51 x 8 = 408) & 2026 Q1 parity with bls-saww-2026.
+     - BLS QCEW balanced panel (51 x 9 = 459) & latest-quarter parity with bls-saww-2026.
      - BLS SOII OSHA recordkeeping subset identity (DAFW <= DART <= TRC).
   5. Scholarly prose hygiene (zero exclamation marks, no leading/trailing whitespace).
-  6. Cryptographic SHA-256 verification for all 18 data files against CHECKSUMS.sha256.
-  7. Frictionless Data Package (datapackage.json) 9-resource schema parity.
+  6. Cryptographic SHA-256 verification for all 20 data files against CHECKSUMS.sha256.
+  7. Frictionless Data Package (datapackage.json) 10-resource schema parity.
+  8. Cross-document metadata parity (README.md, CITATION.cff, .zenodo.json,
+     datapackage.json, METHODOLOGY.md, CODEBOOK.md) — version, row counts,
+     ORCID attribution, and canonical github.com/compbond/compbond-open-data URLs.
 """
 
 from __future__ import annotations
@@ -424,6 +427,85 @@ def validate_datapackage(loaded: dict[str, dict[str, Any]], ec: ValidationErrorC
         )
 
 
+def validate_metadata_sync(loaded: dict[str, dict[str, Any]], ec: ValidationErrorCollector) -> None:
+    """Enforce cross-document parity so README, CITATION.cff, .zenodo.json, datapackage.json,
+    METHODOLOGY.md, and CODEBOOK.md can never drift on version, row counts, ORCID, or repo URL."""
+    dp = json.loads(DATAPACKAGE_PATH.read_text(encoding="utf-8"))
+    version = dp.get("version", "")
+    total_rows = sum(loaded[d]["record_count"] for d in DATASETS)
+    panel_rows = loaded["panel-bls-qcew-2019-2026"]["record_count"]
+    suppressed_count = sum(
+        1 for r in loaded["panel-bls-qcew-2019-2026"]["records"]
+        if r["construction_disclosure_suppressed"]
+    )
+    latest_saww_period = loaded["bls-saww-2026"]["bls_period"]
+
+    ec.check(bool(re.fullmatch(r"20\d{2}\.\d{2}\.\d+", version)), f"datapackage.json: invalid version {version!r}")
+    ec.check(f"{total_rows} observations" in dp.get("description", ""), f"datapackage.json: description missing '{total_rows} observations'")
+    ec.check(f"{panel_rows} rows" in dp.get("description", ""), f"datapackage.json: description missing '{panel_rows} rows'")
+
+    # CITATION.cff parity
+    cff_path = ROOT / "CITATION.cff"
+    ec.check(cff_path.exists(), "Missing CITATION.cff")
+    if cff_path.exists():
+        cff = cff_path.read_text(encoding="utf-8")
+        ec.check(f'version: "{version}"' in cff, f"CITATION.cff: version != {version}")
+        ec.check(f"{total_rows} observations" in cff, f"CITATION.cff: abstract missing '{total_rows} observations'")
+        ec.check(f"{panel_rows} rows" in cff, f"CITATION.cff: abstract missing '{panel_rows} rows'")
+        ec.check("https://orcid.org/0009-0006-5709-4716" in cff, "CITATION.cff: missing author ORCID URL")
+        ec.check("https://github.com/compbond/compbond-open-data" in cff, "CITATION.cff: missing canonical org URL")
+        ec.check("Re-Min/compbond-open-data" not in cff, "CITATION.cff: legacy Re-Min URL found")
+
+    # .zenodo.json parity
+    zen_path = ROOT / ".zenodo.json"
+    ec.check(zen_path.exists(), "Missing .zenodo.json")
+    if zen_path.exists():
+        zen = json.loads(zen_path.read_text(encoding="utf-8"))
+        desc = zen.get("description", "")
+        notes = zen.get("notes", "")
+        ec.check(f"{total_rows} observations" in desc, f".zenodo.json: description missing '{total_rows} observations'")
+        ec.check(f"{total_rows} observations" in notes, f".zenodo.json: notes missing '{total_rows} observations'")
+        ec.check(f"{panel_rows} rows" in desc, f".zenodo.json: description missing '{panel_rows} rows'")
+        ec.check(f"{suppressed_count} suppressed cells" in desc, f".zenodo.json: description missing '{suppressed_count} suppressed cells'")
+        ec.check(latest_saww_period in desc, f".zenodo.json: description missing latest BLS period '{latest_saww_period}'")
+        creators = zen.get("creators", [])
+        ec.check(
+            bool(creators) and bool(re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", creators[0].get("orcid", ""))),
+            ".zenodo.json: primary creator missing valid bare 19-char ORCID",
+        )
+
+    # README.md parity
+    readme_path = ROOT / "README.md"
+    if readme_path.exists():
+        readme = readme_path.read_text(encoding="utf-8")
+        ec.check(f"Release-v{version}" in readme, f"README.md: release badge != v{version}")
+        ec.check(f"version      = {{{version}}}" in readme, f"README.md: BibTeX version != {version}")
+        ec.check(f"(Version {version})" in readme, f"README.md: APA version != {version}")
+        ec.check(f"{total_rows} observations" in readme, f"README.md: missing '{total_rows} observations'")
+        ec.check(f"({panel_rows} Rows)" in readme or f", {panel_rows} Rows)" in readme, f"README.md: missing panel row count {panel_rows}")
+        ec.check("Re-Min/compbond-open-data" not in readme, "README.md: legacy Re-Min URL found")
+
+    # METHODOLOGY.md & CODEBOOK.md parity
+    for doc_name in ("METHODOLOGY.md", "CODEBOOK.md"):
+        doc_path = ROOT / doc_name
+        if doc_path.exists():
+            txt = doc_path.read_text(encoding="utf-8")
+            ec.check(f"v{version}" in txt, f"{doc_name}: missing version v{version}")
+            ec.check(f"{total_rows} observations" in txt, f"{doc_name}: missing '{total_rows} observations'")
+            ec.check("Re-Min/compbond-open-data" not in txt, f"{doc_name}: legacy Re-Min URL found")
+
+    # Canonical repository_url & schema $id check
+    for ds_id in DATASETS:
+        repo_url = loaded[ds_id].get("repository_url")
+        if repo_url is not None:
+            ec.check(
+                repo_url == "https://github.com/compbond/compbond-open-data",
+                f"data/{ds_id}.json: repository_url != https://github.com/compbond/compbond-open-data",
+            )
+        schema_txt = (SCHEMA_DIR / f"{ds_id}.schema.json").read_text(encoding="utf-8")
+        ec.check("Re-Min/compbond-open-data" not in schema_txt, f"schemas/{ds_id}.schema.json: legacy Re-Min URL found")
+
+
 def main() -> int:
     ec = ValidationErrorCollector()
     loaded: dict[str, dict[str, Any]] = {}
@@ -447,6 +529,7 @@ def main() -> int:
     if len(loaded) == len(DATASETS):
         validate_domain_invariants(loaded, ec)
         validate_datapackage(loaded, ec)
+        validate_metadata_sync(loaded, ec)
 
     checksum_count = validate_checksums(ec)
 
@@ -461,7 +544,7 @@ def main() -> int:
         f"ALL CHECKS PASSED: {len(DATASETS)} datasets ({total_rows} records), "
         f"100% CSV<->JSON 1NF parity, 50-state & 51-jurisdiction FIPS referential integrity, "
         f"Oregon DCBS & BLS QCEW/SOII empirical invariants, Draft 2020-12 JSON Schema compliance, "
-        f"datapackage.json parity, and {checksum_count} SHA-256 digests verified."
+        f"datapackage.json + cross-doc metadata parity, and {checksum_count} SHA-256 digests verified."
     )
     return 0
 

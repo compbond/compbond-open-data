@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/panel-bls-qcew-2019-2026.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/panel-bls-qcew-2019-2026.schema.json",
   "title": "CompBond 2019–2026 51-Jurisdiction BLS QCEW Longitudinal Panel",
   "description": "Schema validating the balanced 9-period x 51-jurisdiction (459-row) longitudinal panel of official BLS QCEW All-Industry SAWW and Construction (NAICS 23) payroll exposure (2019-2025 annual + 2026 Q1 Rev 1 + 2026 Q2).",
   "type": "object",

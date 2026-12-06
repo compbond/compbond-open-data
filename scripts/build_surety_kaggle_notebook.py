@@ -797,7 +797,7 @@ plt.show()
 All **4 CSV tables (`168` rows, `106` columns)**, SHA-256 checksums, and 4 CAVS 2.0 plates above executed cleanly with zero external network calls (`enable_internet: false`).
 
 - **Explore Interactive State Calculators**: [Surety Bond Hub](https://compbond.com/bonds) · [50-State Bonded Title Calculator](https://compbond.com/bonds/bonded-title) · [50-State Contractor License Bond Guide](https://compbond.com/bonds/contractor-license) · [50-State Auto Dealer Bond Guide](https://compbond.com/bonds/auto-dealer)
-- **GitHub Source & Zero-Dependency CLI QA Script**: [Re-Min/compbond-open-data](https://github.com/Re-Min/compbond-open-data)
+- **GitHub Source & Zero-Dependency CLI QA Script**: [compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)
 - **Permanent Zenodo Archive**: [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495)
 """
     ),

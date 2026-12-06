@@ -108,7 +108,7 @@ def build_flagship_description(dp: dict, cite: dict, selected_resources: list[di
 - **Interactive Web Explorer & Live .gov APIs**: [https://compbond.com/open-data](https://compbond.com/open-data)
 - **Permanent Zenodo Concept DOI**: `{cite['concept_doi']}` ([https://doi.org/{cite['concept_doi']}](https://doi.org/{cite['concept_doi']}))
 - **Versioned Zenodo Archive (`{cite['release_tag']}`)**: `{cite['version_doi']}` ([{cite['zenodo_record_url']}]({cite['zenodo_record_url']}))
-- **GitHub Repository (JSON Schemas, Codebook & Validator)**: [https://github.com/Re-Min/compbond-open-data](https://github.com/Re-Min/compbond-open-data)
+- **GitHub Repository (JSON Schemas, Codebook & Validator)**: [https://github.com/compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)
 - **License**: Creative Commons Attribution 4.0 International (**CC BY 4.0**)
 
 ---

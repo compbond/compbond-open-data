@@ -1,7 +1,7 @@
-# Variable Codebook — CompBond US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (`v2026.12.4`)
+# Variable Codebook — CompBond US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (`v2026.12.5`)
 
-- **Release Version**: `2026.12.4` (Schema `2.2.0`)
-- **Verification Cutoff**: `2026-12-04`
+- **Release Version**: `2026.12.5` (Schema `2.2.0`)
+- **Verification Cutoff**: `2026-12-05`
 - **Corpus Size**: **10 normalized tables · 879 observations · 20 SHA-256 verified files (CSV + JSON)**
 - **Tabular Form**: Strict First Normal Form (`1NF`) — atomic scalar values (`string`, `integer`, `number`, `boolean`, `null`) with 100% column-name, column-order, row-count, and cell-value parity between `.csv` and `.json` files.
 - **Cross-Table Join Keys**: All 50-state tables (`state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `bls-saww-2026`) and 51-jurisdiction tables (`panel-bls-qcew-2019-2026`, `oregon-dcbs-wc-rate-ranking-2024`, including District of Columbia `DC`, FIPS `"11"`) share identical `state_code` (USPS 2-letter), `state_fips` (US Census 2-digit zero-padded string, `"01"`–`"56"`), `iso_3166_2` (`"US-AL"`–`"US-WY"`), `census_region`, and `census_division` columns for lossless relational joins with US Census, BLS, ACS, NAIC, and FRED data.

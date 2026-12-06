@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/state-settlement-2026.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/state-settlement-2026.schema.json",
   "title": "CompBond 2026 50-State US Workers' Compensation Statutory Weekly Caps & Body-Part PPD Schedules",
   "description": "Schema validating 50-state active 2026 statutory TTD/PPD benefit ceilings, scheduled body-part weeks, waiting periods, deadlines, and attorney fee caps (CC BY 4.0).",
   "type": "object",

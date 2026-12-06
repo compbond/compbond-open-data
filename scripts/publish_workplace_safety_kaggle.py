@@ -232,7 +232,7 @@ def build_description() -> str:
 - **Permanent Zenodo Concept DOI (Parent Archive)**: `10.5281/zenodo.24745495` ([https://doi.org/10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495))
 - **Zenodo v2 Release Archive (`v2026.12.4`)**: `10.5281/zenodo.24822180` ([https://zenodo.org/records/24822180](https://zenodo.org/records/24822180))
 - **Executable Companion Kaggle Notebook (4 CAVS 2.0 Plates · 8 Empirical Panels & Full QA/Econometrics)**: [compbond/us-workplace-safety-wages-osha-econometrics](https://www.kaggle.com/code/compbond/us-workplace-safety-wages-osha-econometrics)
-- **GitHub Source & Zero-Dependency CLI Script (`analyze_workplace_safety_panel.py`)**: [https://github.com/Re-Min/compbond-open-data](https://github.com/Re-Min/compbond-open-data)
+- **GitHub Source & Zero-Dependency CLI Script (`analyze_workplace_safety_panel.py`)**: [https://github.com/compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)
 - **Flagship Companion Dataset on Kaggle (10-Table Master Suite)**: [compbond/us-workers-comp-surety-bls-open-data](https://www.kaggle.com/datasets/compbond/us-workers-comp-surety-bls-open-data)
 - **License**: Creative Commons Attribution-ShareAlike 4.0 (**CC BY-SA 4.0** on Kaggle; canonical upstream tables archived under **CC BY 4.0** on Zenodo & GitHub)
 

@@ -21,7 +21,7 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_spdx": "CC-BY-4.0",
   "publisher": "Prepflora Ltd (UK Company No. 17274007) — CompBond",
-  "repository_url": "https://github.com/Re-Min/compbond-open-data",
+  "repository_url": "https://github.com/compbond/compbond-open-data",
   "disclaimer": "100% official U.S. Bureau of Labor Statistics QCEW data compiled reproducibly for academic panel econometrics, labor economics, and actuarial workers' compensation exposure modeling.",
   "record_count": 459,
   "fields": [

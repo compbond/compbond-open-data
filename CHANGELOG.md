@@ -4,6 +4,20 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
+## [v2026.12.5] — 2026-12-05 (Verified GitHub Organization Migration, ORCID Scholar Attribution & Automated Metadata Parity — Schema `2.2.0`)
+
+### Changed — Institutional Governance & Scholarly Metadata
+1. **Verified Official GitHub Organization (`github.com/compbond`)**:
+   - Transferred canonical open-data repository to the domain-verified organization [`https://github.com/compbond/compbond-open-data`](https://github.com/compbond/compbond-open-data) (`compbond.com` DNS-verified under Prepflora Ltd, UK Company No. `17274007`).
+   - Updated canonical `repository_url` across all JSON dataset packages, `$id` URIs across all 10 Draft 2020-12 JSON Schemas, `README.md`, `CITATION.cff`, `METHODOLOGY.md`, Kaggle publish scripts, and notebooks, and recomputed all 20 cryptographic digests in `CHECKSUMS.sha256`.
+2. **ORCID & Structured Academic Authorship**:
+   - Added persistent author identifier **ORCID `0009-0006-5709-4716`** (`https://orcid.org/0009-0006-5709-4716`) and structured `family-names: "Yang"` / `given-names: "Shuo"` (`Yang, Shuo`) across `CITATION.cff`, `.zenodo.json`, `datapackage.json`, and `README.md` BibTeX/APA citation blocks.
+3. **Full `879`-Observation Metadata Parity & Automated Anti-Drift Gate**:
+   - Synchronized `CITATION.cff`, `.zenodo.json`, `METHODOLOGY.md`, `CODEBOOK.md`, and `README.md` citation blocks to reflect the full **10-table, 879-observation** corpus (including the 9-period, **459-row** BLS QCEW `2026 Q2` panel with **40** CIPSEA null-coded cells and `98.2%` median TTD/SAWW adequacy).
+   - Extended `scripts/validate_datasets.py` with `validate_metadata_sync()` to enforce automated cross-file version, observation-count, panel-row, ORCID, and canonical repository URL parity on every release.
+
+---
+
 ## [v2026.12.4] — 2026-12-04 (2026 Statutory Enforcement Table, Live eCFR Audit & Broken-Link Remediation — Schema `2.2.0`)
 
 ### Added — 10th Normalized Dataset & Expanded Federal/UK Statutory Coverage (Corpus Expanded from 9 → 10 Tables, 798 → 828 Records, 18 → 20 SHA-256 Files)

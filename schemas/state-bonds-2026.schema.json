@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/state-bonds-2026.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/state-bonds-2026.schema.json",
   "title": "CompBond 2026 50-State US Surety Bond Statutory Requirements Dataset",
   "description": "Schema validating 50-state statutory contractor license, auto dealer, bonded vehicle title, and notary surety bond requirements with primary statutes and agency form codes (CC BY 4.0).",
   "type": "object",

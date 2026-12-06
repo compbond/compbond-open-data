@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Re-Min/compbond-open-data/main/schemas/oregon-dcbs-wc-rate-ranking-2024.schema.json",
+  "$id": "https://raw.githubusercontent.com/compbond/compbond-open-data/main/schemas/oregon-dcbs-wc-rate-ranking-2024.schema.json",
   "title": "Oregon DCBS Biennial Workers' Compensation Premium Rate Ranking (CY 2024 — 51 Jurisdictions)",
   "description": "Schema validating Table 1 of official Oregon DCBS Report 440-2083 across all 50 US states and District of Columbia.",
   "type": "object",

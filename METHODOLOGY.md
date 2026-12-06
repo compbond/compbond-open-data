@@ -1,13 +1,13 @@
-# Data Descriptor & Compilation Methodology (`v2026.12.4`)
+# Data Descriptor & Compilation Methodology (`v2026.12.5`)
 
 ## 1. Background & Summary
 
 Cross-state empirical research on US commercial workers' compensation, occupational injury benefit adequacy, workplace injury incidence, and commercial surety bonding is routinely impeded by extreme regulatory fragmentation. Unlike centralized federal insurance programs, US workers' compensation spans **50 state statutory regimes (plus the District of Columbia)** divided across three distinct actuarial governance models — **35 NCCI jurisdictions**, **11 Independent Rating Bureaus**, and **4 Monopolistic State Funds** — while surety bond requirements are dispersed across more than 150 state contractor licensing boards, motor vehicle divisions, and secretary of state offices.
 
-The **CompBond Open Data `v2026.12.4`** release (Schema `2.2.0`) provides a clean, relational, strictly **First Normal Form (`1NF`)** academic data suite spanning **10 normalized tables and 828 observations**:
+The **CompBond Open Data `v2026.12.5`** release (Schema `2.2.0`) provides a clean, relational, strictly **First Normal Form (`1NF`)** academic data suite spanning **10 normalized tables and 879 observations**:
 
-1. **Cross-Sectional 2026 Statutory & Regulatory Micro-Tables** (`class-codes-2026`, `state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `federal-and-intl-statutes-2026` [14 programs updated through `91 FR 45661`], `bls-saww-2026`), featuring exact published cent-precision TTD/PPD benefit caps, spendable vs. gross wage-base indicators, monthly-conversion flags, and hand-audited numeric surety bond min/max bounds.
-2. **Official 8-Period Longitudinal Economic Panel** (`panel-bls-qcew-2019-2026`, 408 balanced observations across all 50 US states + DC, `2019–2025` annual averages + `2026 Q1`) compiled reproducibly from the U.S. BLS QCEW Open Data API, pairing Total Covered SAWW with Private Construction (`NAICS 23`) payroll exposure and rigorous CIPSEA confidentiality-suppression handling.
+1. **Cross-Sectional 2026 Statutory & Regulatory Micro-Tables** (`class-codes-2026`, `state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `federal-and-intl-statutes-2026` [14 programs updated through `91 FR 45661`], `bls-saww-2026` [BLS QCEW `2026 Q2`]), featuring exact published cent-precision TTD/PPD benefit caps, spendable vs. gross wage-base indicators, monthly-conversion flags, and hand-audited numeric surety bond min/max bounds.
+2. **Official 9-Period Longitudinal Economic Panel** (`panel-bls-qcew-2019-2026`, 459 balanced observations across all 50 US states + DC, `2019–2025` annual averages + `2026 Q1` Rev 1 + `2026 Q2`) compiled reproducibly from the U.S. BLS QCEW Open Data API, pairing Total Covered SAWW with Private Construction (`NAICS 23`) payroll exposure and rigorous CIPSEA confidentiality-suppression handling.
 3. **Official External Cross-State Rate Benchmark** (`oregon-dcbs-wc-rate-ranking-2024`, 51 jurisdictions incl. DC), a verbatim machine-readable digitization of Table 1 from **Oregon DCBS Report `440-2083` (CY 2024)** joined into `state-wc-2026` to provide transparent external-validity auditing of CompBond's composite cost index.
 4. **Official Multi-Year Occupational Injury Incidence Panel** (`bls-soii-injury-rates-2021-2025`, 80 observations across 16 private-sector NAICS industries × 5 years), compiled directly from the U.S. BLS SOII Public API v1 with exact official Series IDs and mapped to CompBond's 4-digit workers' compensation class codes.
 5. **2026 Statutory Compliance Enforcement & Penalty Matrix** (`compliance-enforcement-2026`, 25 primary-source rules × 18 columns), distilling federal CFR deadlines (`49 CFR § 387.307` / `91 FR 45661`, `29 CFR § 2520.104-46`, `19 CFR § 113.13`, `13 CFR Part 115`), state stop-work and licensing mandates (`CA`, `FL`, `NY`, `TX`, `WA`, `OH`), NCCI policy endorsements, and UK HSE/HMRC enforcement schedules.
@@ -23,8 +23,8 @@ Statutory cross-sectional tables are audited on a **semi-annual verification cyc
 ### 2.1 Primary Statutory & Government Data Sources
 1. **State Workers' Compensation Weekly Benefit Bulletins (50 States)**: Official active 2026 maximum TTD and PPD benefit bulletins published by state departments of labor, industrial commissions, and workers' compensation boards (e.g., CA DIR/DWC, TX TDI-DWC, FL CFO/DWC, NY WCB, IL IWCC, IA DWC, WA L&I, WI DWD, AZ ICA, NV DIR).
 2. **U.S. Bureau of Labor Statistics — QCEW Open Data CSV API (`data.bls.gov/cew/data/api/`)**:
-   - All-Industry Total Covered (`own_code = 0`, `industry_code = 10`, `agglvl_code = 50`) for `2019/a`–`2025/a` and `2026/1`.
-   - Private Construction Sector (`own_code = 5`, `industry_code = 23`, `agglvl_code = 54`) for `2019/a`–`2025/a` and `2026/1`.
+   - All-Industry Total Covered (`own_code = 0`, `industry_code = 10`, `agglvl_code = 50`) for `2019/a`–`2025/a`, `2026/1`, and `2026/2`.
+   - Private Construction Sector (`own_code = 5`, `industry_code = 23`, `agglvl_code = 54`) for `2019/a`–`2025/a`, `2026/1`, and `2026/2`.
    - Reproducibly built via `compbond/scripts/build-bls-panel.mjs` (zero API key, deterministic sort by `state_fips`, `year`).
 3. **Oregon Department of Consumer and Business Services (DCBS) — Report `440-2083`**:
    - *2024 Oregon Workers' Compensation Premium Rate Ranking* (`https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf`), Table 1 (pp. 11–12), covering all 50 US states + DC using a constant 50-class Oregon-weighted payroll mix (study median = `$1.09` per `$100` payroll).
@@ -88,8 +88,8 @@ In addition to preserving complete statutory text (`contractor_bond_amount`, `de
 Under the Confidential Information Protection and Statistical Efficiency Act (CIPSEA), BLS suppresses Private Construction (`NAICS 23`, `own_code = 5`) employment and wage totals via `disclosure_code = "N"` whenever secondary disclosure suppression is required to protect smaller government construction cells (`own_code = 2` or `3`) from residual subtraction — while continuing to publish exact `establishments` counts.
 
 In raw BLS CSV files, suppressed numeric cells appear as literal `0`. **Treating CIPSEA-suppressed `0`s as valid zeros introduces severe downward measurement bias in panel regressions.** CompBond's panel compiler (`build-bls-panel.mjs`) explicitly inspects `disclosure_code`:
-- Across all **408** observations (`51 jurisdictions × 8 periods`), **100% of All-Industry Total Covered (`NAICS 10`) cells (408/408)** and **100% of `2019–2024` Private Construction cells (306/306)** are fully disclosed.
-- For the **27** Private Construction cells suppressed by BLS in `2025` (17 jurisdictions) and `2026 Q1` (10 jurisdictions), `construction_disclosure_suppressed` is set to `true` and all six suppressed employment, wage, and share fields are coded as explicit **`null`** (`""` in CSV), while exact disclosed `construction_establishments` are retained.
+- Across all **459** observations (`51 jurisdictions × 9 periods`), **100% of All-Industry Total Covered (`NAICS 10`) cells (459/459)** and **100% of `2019–2024` Private Construction cells (306/306)** are fully disclosed.
+- For the **40** Private Construction cells suppressed by BLS in `2025` (17 jurisdictions), `2026 Q1` (14 jurisdictions), and `2026 Q2` (9 jurisdictions), `construction_disclosure_suppressed` is set to `true` and all six suppressed employment, wage, and share fields are coded as explicit **`null`** (`""` in CSV), while exact disclosed `construction_establishments` are retained.
 
 ---
 
@@ -98,7 +98,7 @@ In raw BLS CSV files, suppressed numeric cells appear as literal `0`. **Treating
 Every release is audited via our zero-dependency verification suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py); CI template in [`docs/github-actions-validate.yml`](docs/github-actions-validate.yml)):
 
 1. **JSON Schema Draft 2020-12 Validation**: All 10 dataset JSON files validated against `schemas/*.schema.json` with `additionalProperties: false`, strict regex patterns (`state_fips`, `iso_3166_2`, ISO dates, BLS SOII Series IDs, official `.gov` URLs), enums, and numeric bounds.
-2. **100% 1NF CSV ↔ JSON Parity**: Verifies identical column names, identical column order, identical row counts, and exact numeric/boolean/null/string cell equivalence across all 10 CSV/JSON pairs (828 observations).
+2. **100% 1NF CSV ↔ JSON Parity**: Verifies identical column names, identical column order, identical row counts, and exact numeric/boolean/null/string cell equivalence across all 10 CSV/JSON pairs (879 observations).
 3. **50-State & 51-Jurisdiction FIPS Referential Integrity**: Confirms exact 1:1 presence of all 50 US states across 4 state tables and all 51 jurisdictions (incl. DC FIPS `"11"`) across the BLS QCEW panel and Oregon DCBS table, with identical FIPS, ISO 3166-2, and Census Region/Division keys.
 4. **Actuarial, Statutory & Federal Statistical Invariants**:
    - Class codes: `rate_low <= benchmark_mid <= rate_high` across all 50 codes.
@@ -106,10 +106,10 @@ Every release is audited via our zero-dependency verification suite ([`scripts/v
    - Oregon DCBS CY 2024: exact ranks `1..51`, monotonic non-increasing index rates, and 1:1 parity with joined columns in `state-wc-2026`.
    - Surety bonds: `min <= max` for contractor and dealer bounds; exact boolean-nullability equivalence `(notary_bond_usd is not None) == notary_bond_required`.
    - Settlement caps: `PPD <= TTD` (both integer and exact cents), `|exact - int| <= $0.51`, and exact arithmetic derivation of `arm/leg/hand_scheduled_max_usd`.
-   - BLS QCEW panel: exact `51 × 8 = 408` balanced `(state_code, year)` cells, strict CIPSEA null-coding invariant on all `construction_disclosure_suppressed = true` rows, `construction < total_covered` on all disclosed rows, and exact `2026 Q1` SAWW parity against `bls-saww-2026`.
+   - BLS QCEW panel: exact `51 × 9 = 459` balanced `(state_code, period_label)` cells, strict CIPSEA null-coding invariant on all `construction_disclosure_suppressed = true` rows, `construction < total_covered` on all disclosed rows, and exact `2026 Q2` SAWW parity against `bls-saww-2026`.
    - BLS SOII panel: strict OSHA recordkeeping subset identity `DAFW <= DART <= TRC` across all 80 industry-year rows.
 5. **Scholarly Prose Hygiene**: Zero informal exclamation marks, zero leading/trailing whitespace, zero sentinel `"NaN"` / `"undefined"` strings.
-6. **Cryptographic Digest & Frictionless Sync**: Verifies all 20 SHA-256 digests in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and 1:1 field parity across all 10 resources in [`datapackage.json`](datapackage.json).
+6. **Cross-Document Metadata Parity & Cryptographic Digest Sync**: Automatically checks that `README.md`, `CITATION.cff`, `.zenodo.json`, `datapackage.json`, and `METHODOLOGY.md` agree on exact release version, observation counts (`879` total / `459` panel), ORCID attribution, and canonical `github.com/compbond/compbond-open-data` repository URLs, alongside all 20 SHA-256 digests in [`CHECKSUMS.sha256`](CHECKSUMS.sha256).
 
 ---
 
@@ -126,4 +126,4 @@ Every release is audited via our zero-dependency verification suite ([`scripts/v
 
 ## 6. Maintenance & Public Corrections SLA
 
-CompBond refreshes BLS QCEW weekly on an automated schedule, monitors 50-state `.gov` agencies daily via its regulatory freshness sentinel, audits all statutory tables semi-annually (following January 1 and July 1 statutory rate resets), and investigates documented corrections submitted via [GitHub Issues](https://github.com/Re-Min/compbond-open-data/issues) or [compbond.com/contact](https://compbond.com/contact) within **5 business days**. Every substantive revision increments the semantic release version (`YYYY.MM.patch`) and is logged in [`CHANGELOG.md`](CHANGELOG.md).
+CompBond refreshes BLS QCEW weekly on an automated schedule, monitors 50-state `.gov` agencies daily via its regulatory freshness sentinel, audits all statutory tables semi-annually (following January 1 and July 1 statutory rate resets), and investigates documented corrections submitted via [GitHub Issues](https://github.com/compbond/compbond-open-data/issues) or [compbond.com/contact](https://compbond.com/contact) within **5 business days**. Every substantive revision increments the semantic release version (`YYYY.MM.patch`) and is logged in [`CHANGELOG.md`](CHANGELOG.md).
