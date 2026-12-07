@@ -90,7 +90,7 @@ node scripts/fetch_bls_soii_rates.mjs   # Rebuilds bls-soii-injury-rates-2021-20
 ```python
 import pandas as pd
 
-BASE = "https://raw.githubusercontent.com/compbond/compbond-open-data/main/data"
+BASE = "https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data"
 soii = pd.read_csv(f"{BASE}/bls-soii-injury-rates-2021-2025.csv", dtype={"naics_code": str})
 bridge = pd.read_csv(f"{BASE}/naics-class-code-bridge-2026.csv", dtype={"naics_code": str, "class_code": str})
 codes = pd.read_csv(f"{BASE}/class-codes-2026.csv", dtype={"code": str})
@@ -110,8 +110,8 @@ SELECT w.bureau_type,
        COUNT(*) AS states,
        ROUND(AVG(w.oregon_dcbs_2024_index_usd), 2) AS mean_oregon_index_usd,
        ROUND(AVG(s.max_weekly_ttd_exact_usd), 2) AS mean_exact_ttd_usd
-FROM read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-wc-2026.csv') w
-JOIN read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/main/data/state-settlement-2026.csv') s
+FROM read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data/state-wc-2026.csv') w
+JOIN read_csv_auto('https://raw.githubusercontent.com/compbond/compbond-open-data/v2026.12.7/data/state-settlement-2026.csv') s
   USING (state_fips)
 GROUP BY w.bureau_type
 ORDER BY mean_oregon_index_usd DESC;
@@ -125,19 +125,19 @@ ORDER BY mean_oregon_index_usd DESC;
 compbond-open-data/
 ├── data/                                    # 11 canonical datasets (CSV + JSON pairs, 22 files, 1075 rows)
 ├── schemas/                                 # 11 Draft 2020-12 JSON Schemas (additionalProperties: false)
-├── style/                                   # CompBond CAVS 2.0 Matplotlib stylesheet & econometric helpers
-│   ├── compbond_academic.mplstyle           # Hybrid Journal Paper (#FAF9F6/#FFFFFF, Booktabs, Okabe-Ito)
+├── style/                                   # Publication-style Matplotlib stylesheet & econometric helpers
+│   ├── compbond_academic.mplstyle           # Journal-paper stylesheet (Booktabs, Okabe-Ito palette)
 │   └── cavs2_mpl.py                         # 95% OLS CI ribbons, HC3 SEs, marginal rugs & Booktabs plates
-├── assets/                                  # 2400x1200 @2x CAVS 2.0 Kaggle flagship dataset cover
-├── kaggle-verticals/                        # Standalone vertical Kaggle datasets + 4-plate CAVS 2.0 notebooks
-│   ├── us-workplace-safety-wages-osha-panel/       # Vertical #2: BLS QCEW/SOII, Oregon DCBS & WC adequacy (791 rows, 91 cols)
+├── assets/                                  # 2400x1200 @2x publication-style Kaggle flagship dataset cover
+├── kaggle-verticals/                        # Standalone vertical Kaggle datasets + 4-plate econometric notebooks
+│   ├── us-workplace-safety-wages-osha-panel/       # Vertical #2: BLS QCEW/SOII, Oregon DCBS & WC cap ratios (791 rows, 91 cols)
 │   └── us-commercial-surety-bond-dmv-rules-2026/   # Vertical #3: 50-state contractor, auto dealer, DMV bonded title & federal surety (168 rows, 106 cols)
 ├── papers/                                  # Reproducible academic manuscripts & vector figures
 │   └── paper1-data-descriptor/                     # Paper 1 (RDJ & Working Paper: MD/LaTeX/DOCX/PDF, replicate_paper1.py)
 ├── scripts/validate_datasets.py             # Zero-dependency QA, Frictionless PK/FK, CIPSEA & OSHA validator
 ├── scripts/fetch_bls_qcew_panel.mjs         # Pure public-API BLS QCEW longitudinal panel & SAWW collector
 ├── scripts/fetch_bls_soii_rates.mjs         # Pure public-API 46-NAICS BLS SOII & atomic bridge collector
-├── scripts/generate_kaggle_covers.mjs       # Live CSV-driven CAVS 2.0 Kaggle cover renderer (@2x Retina)
+├── scripts/generate_kaggle_covers.mjs       # Live CSV-driven publication-style Kaggle cover renderer (@2x Retina)
 ├── scripts/build_kaggle_notebook.py         # Reproducible builder for Vertical #2 4-plate (8-panel) Kaggle notebook
 ├── scripts/build_surety_kaggle_notebook.py  # Reproducible builder for Vertical #3 4-plate (8-panel) Kaggle notebook
 ├── scripts/build_surety_regulatory_vertical.mjs    # Compiler for Vertical #3 50-state surety & DMV tables

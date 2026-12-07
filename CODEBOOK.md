@@ -84,7 +84,7 @@ All 50 US states' workers' compensation rating bureau jurisdictions, statutory c
 | `state_code`, `state_fips`, `iso_3166_2`, `state_name`, `slug`, `census_region`, `census_division` | `string` | Standard geo keys | Geographic key | Exact 1:1 foreign-key alignment with `state-wc-2026`. |
 | `contractor_scope` | `string` | Enum (3 values) | `statutory_exact` | `Statewide` (12), `Trade / Local` (28), `Threshold-Based` (10). |
 | `contractor_statute` | `string` | Legal citation | `statutory_exact` | Primary state statutory citation governing contractor licensing or trade bonds. |
-| `contractor_bond_amount` | `string` | Descriptive tier text | `statutory_exact` | Full statutory tier schedule text (e.g., CA `$25,000` SB 607; WA `$30,000 General / $15,000 Specialty` SB 5368). |
+| `contractor_bond_amount` | `string` | Descriptive tier text | `statutory_exact` | Full statutory tier schedule text (e.g., CA `$25,000` SB 607; WA `$30,000 General / $15,000 Specialty` HB 1534). |
 | `contractor_bond_baseline_usd` | `integer \| null` | USD | `statutory_exact` | Primary entry-tier residential/retail or representative municipal baseline statutory bond penalty in USD (strictly satisfies `min <= baseline <= max` across all 49 fixed-USD states, including `NC = 175000`; strictly `null` for `DE` where `is_percentage_based_bond = true`). |
 | `contractor_bond_min_usd` | `integer \| null` | USD | `statutory_exact` | Hand-audited lower statutory contractor bond bound in USD (`null` for `DE` 6% contract-ratio formula). |
 | `contractor_bond_max_usd` | `integer \| null` | USD | `statutory_exact` | Hand-audited upper statutory contractor bond bound in USD (`>= contractor_bond_min_usd` whenever non-null; `null` for `DE`). |

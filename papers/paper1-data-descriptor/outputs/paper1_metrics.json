@@ -71,7 +71,7 @@
       "foreign_keys": 2,
       "tier": "Tier 2",
       "tier_desc": "Primary Statutory Codification (Surety/DMV)",
-      "csv_bytes": 42732,
+      "csv_bytes": 42738,
       "doc_uri_cells": 150
     },
     {
@@ -164,7 +164,7 @@
       "foreign_keys": 0,
       "tier": "Tier 2",
       "tier_desc": "Primary Statutory & Regulatory Deadlines",
-      "csv_bytes": 14932,
+      "csv_bytes": 14957,
       "doc_uri_cells": 25
     },
     {
@@ -1252,13 +1252,13 @@
     },
     {
       "file": "data/compliance-enforcement-2026.csv",
-      "sha256": "112b3c052ccbbf5db491b1b25bfce0784118e67a4e047e8d9ecac00d67b677f0",
-      "bytes": "14932"
+      "sha256": "6c2412c02a0bf713b6bbb297c3b9a020f1d20e5e6e617962cb57553a9d4541f5",
+      "bytes": "14957"
     },
     {
       "file": "data/compliance-enforcement-2026.json",
-      "sha256": "9f79b912272d2b2125f20be7017273ff0734bbc077ffbfb7275a3b62a64d5fd0",
-      "bytes": "30188"
+      "sha256": "212f385c0be8388c5702f152fd60ac2e6ffd3a44290b6e3039ec189622d490aa",
+      "bytes": "30213"
     },
     {
       "file": "data/federal-and-intl-statutes-2026.csv",
@@ -1302,13 +1302,13 @@
     },
     {
       "file": "data/state-bonds-2026.csv",
-      "sha256": "28804597254ebf4aa397b2b57fb3c544b71c006e8270480df9990d3a1ce62ca3",
-      "bytes": "42732"
+      "sha256": "9b4a80fca63911d5721431b88810f3b99cadde02fce43cf0d7f98c3f5f820260",
+      "bytes": "42738"
     },
     {
       "file": "data/state-bonds-2026.json",
-      "sha256": "b74635271b36d879fe2086d7d0cbdc9e778efc59c9273ad7c1dcd6ebe2877189",
-      "bytes": "99080"
+      "sha256": "19990e14a5a2a47ee685283d5b7f36297e6ac1bab1884aa4c5fa81acbb8a6932",
+      "bytes": "99086"
     },
     {
       "file": "data/state-settlement-2026.csv",

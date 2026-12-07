@@ -23,7 +23,7 @@ All fields below are synchronized directly with `outputs/paper1_metrics.json` (r
   - High-resolution figures (366-DPI PNG + lossless SVG/PDF): `figures/fig1_*.{png,svg,pdf}`, `figures/fig2_*.{png,svg,pdf}`, `figures/fig3_*.{png,svg,pdf}`
 - **Compliance Verification:**
   - Abstract: **174 words** (limit: ≤ 200 words)
-  - Entire manuscript excl. References: **2,304 words** in `.docx` (**2,446 words** in Markdown excl. table delimiters; limit: ≤ 2,500 words)
+  - Entire manuscript excl. References: **2,446 words** in `.docx` (`2,027` prose + `419` table words; **2,446 words** in Markdown excl. table delimiters; limit: ≤ 2,500 words)
   - Citation style: **APA 7** (`biblatex` `style=apa` in `.tex`, 22/22 verified references; APA 7 hanging indent in `.docx` and `.pdf`)
   - Keywords (6; limit 2–8): `workers' compensation; commercial surety bonds; financial responsibility; FAIR open data; BLS QCEW; occupational injury statistics`
   - Repository DOI: `https://doi.org/10.5281/zenodo.24745495` (permanently archived on Zenodo, open CC BY 4.0 data / MIT code)

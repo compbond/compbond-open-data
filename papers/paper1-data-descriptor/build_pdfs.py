@@ -578,6 +578,8 @@ def md_to_academic_html(
     text-decoration-color: #9FB0C4;
     text-underline-offset: 1.4pt;
     overflow-wrap: anywhere;
+    hyphens: none;
+    -webkit-hyphens: none;
   }}
   sub, sup {{
     font-size: 72%;
