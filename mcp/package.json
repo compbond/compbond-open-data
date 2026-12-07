@@ -1,0 +1,30 @@
+{
+  "name": "@compbond/mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency, read-only Model Context Protocol (MCP) server for CompBond 2026 US Workers' Compensation, Surety Bond & Statutory Settlement Open Data (CC BY 4.0).",
+  "type": "module",
+  "bin": {
+    "compbond-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node ./index.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "workers-compensation",
+    "surety-bonds",
+    "open-data",
+    "compbond"
+  ],
+  "author": "CompBond (Prepflora Ltd)",
+  "license": "CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/compbond/compbond-open-data.git",
+    "directory": "mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
