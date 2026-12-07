@@ -4,7 +4,7 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
-## [v2026.12.7] — 2026-12-06 (Peer-Review Statutory Hardening: RI Wage Base Correction, Exact 52/12 Monthly Normalization, Schema Parity & Dual License — Schema `2.3.0`)
+## [v2026.12.7] — 2026-12-06 (Peer-Review Statutory Hardening: RI Wage Base Correction, Exact 52/12 Monthly Normalization, WA HB 1534 Fix, Schema Parity & Dual License — Schema `2.3.0` · Zenodo Version DOI `10.5281/zenodo.24917465`)
 
 ### Fixed — Primary Statutory Codification & Exact-Cent Precision
 1. **Rhode Island (`RI`) Statutory Wage-Base Correction (`state-settlement-2026`)**:

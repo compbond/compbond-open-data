@@ -894,6 +894,7 @@ def run_replication() -> Dict[str, Any]:
             "schema_version": schema_ver,
             "verified_date": "2026-12-06",
             "concept_doi": "10.5281/zenodo.24745495",
+            "version_doi": "10.5281/zenodo.24917465",
             "prior_v2026_12_6_doi": "10.5281/zenodo.24890049",
             "orcid": "0009-0006-5709-4716",
             "sha256_verified_files": sha_ok,

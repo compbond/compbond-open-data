@@ -21,7 +21,7 @@ Empirical analysis of U.S. mandated financial-responsibility and statutory risk-
 | Metadata Field | Specification |
 | :--- | :--- |
 | **Repository** | Zenodo Archive & GitHub (`compbond/compbond-open-data`) |
-| **Persistent DOI** | Concept DOI: [10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495) (prior v2026.12.6: `10.5281/zenodo.24890049`) |
+| **Persistent DOI** | Concept DOI: [10.5281/zenodo.24745495](https://doi.org/10.5281/zenodo.24745495) (v2026.12.7: [10.5281/zenodo.24917465](https://doi.org/10.5281/zenodo.24917465)) |
 | **Release & Schema** | December 6, 2026 · v2026.12.7 (Frictionless Data Package v2 · CompBond Schema 2.3.0) |
 | **Format & Scale** | 11 core CSV/JSON pairs (22 files; 1,075 rows; 239 fields) + 11 Draft 2020-12 Schemas + 2 verticals (791×91, 168×106) |
 | **Coverage** | 50 U.S. states (Tier 2) + DC (Tiers 1/3), federal & UK statutes; 2019–2026 Q2 (QCEW), 2021–2025 national (SOII) |
