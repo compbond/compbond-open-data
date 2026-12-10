@@ -1,5 +1,7 @@
 # CompBond Read-Only MCP Server (`com.compbond/us-wc-surety`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-compbond-compbond-open-data-b6b5e46d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-compbond-compbond-open-data-b6b5e46d)
+
 Zero-auth, read-only **Model Context Protocol (MCP)** server exposing CompBond's 2026 US Workers' Compensation, Commercial Surety Bond, BLS QCEW/SOII, Oregon DCBS, and 50-State Statutory Settlement datasets (**CC BY 4.0**, Zenodo Concept DOI [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495)).
 
 Available both as a **hosted remote Streamable HTTP MCP endpoint** (zero install, zero API key) and a **zero-dependency local Node.js stdio server**.
