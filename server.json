@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.compbond/us-wc-surety",
+  "title": "CompBond US Workers' Comp & Surety Data",
+  "description": "Read-only 50-state US workers' comp, surety bond, BLS wage/injury & settlement data (CC BY 4.0)",
+  "websiteUrl": "https://compbond.com/open-data",
+  "repository": {
+    "url": "https://github.com/compbond/compbond-open-data",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://compbond.com/api/mcp"
+    }
+  ]
+}

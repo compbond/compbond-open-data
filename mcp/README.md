@@ -1,8 +1,29 @@
-# CompBond Read-Only MCP Server (`@compbond/mcp-server`)
+# CompBond Read-Only MCP Server (`com.compbond/us-wc-surety`)
 
-Zero-dependency, read-only **Model Context Protocol (MCP)** stdio server exposing CompBond's 2026 US Workers' Compensation, Commercial Surety Bond, and 50-State Statutory Settlement datasets (**CC BY 4.0**, Zenodo Concept DOI [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495)).
+Zero-auth, read-only **Model Context Protocol (MCP)** server exposing CompBond's 2026 US Workers' Compensation, Commercial Surety Bond, BLS QCEW/SOII, Oregon DCBS, and 50-State Statutory Settlement datasets (**CC BY 4.0**, Zenodo Concept DOI [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495)).
 
-## Capabilities (5 Read-Only Tools + 11 JSON Resources)
+Available both as a **hosted remote Streamable HTTP MCP endpoint** (zero install, zero API key) and a **zero-dependency local Node.js stdio server**.
+
+## Option 1: Hosted Remote MCP Endpoint (Recommended — Zero Install)
+
+- **Endpoint**: `https://compbond.com/api/mcp`
+- **Transport**: Streamable HTTP (`2025-03-26` / `2024-11-05`)
+- **Authentication**: None (public read-only, CORS enabled)
+
+Add to Cursor, Claude Desktop, VS Code, or any Streamable HTTP MCP client:
+
+```json
+{
+  "mcpServers": {
+    "compbond": {
+      "type": "streamable-http",
+      "url": "https://compbond.com/api/mcp"
+    }
+  }
+}
+```
+
+## Capabilities (7 Read-Only Tools + 11 JSON Resources)
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -10,9 +31,11 @@ Zero-dependency, read-only **Model Context Protocol (MCP)** stdio server exposin
 | `lookup_state_wc` | Query any of 50 US states for rating bureau type (NCCI / Independent / Monopolistic), relative cost index, Oregon DCBS CY 2024 rank, employer coverage threshold, ghost policy rules, and owner exemptions. |
 | `lookup_state_bond` | Query 50-state statutory Contractor License Bond, Auto Dealer (DMV) Bond, DMV Bonded Title multiplier, and Notary Bond limits. |
 | `lookup_state_settlement` | Query 50-state 2026 exact-cent TTD/PPD weekly benefit caps, wage replacement rates, scheduled body-part weeks, notice deadlines, and statutory attorney fee caps. |
+| `lookup_bls_injury_rate` | Query official 2021–2025 BLS SOII TRC, DART, and DAFW injury incidence rates per 100 FTE by NAICS code or industry keyword (remote endpoint). |
+| `lookup_bls_wage_adequacy` | Query official 2019–2026 Q2 BLS QCEW average weekly wages (SAWW) and statutory TTD adequacy ratios across 51 US jurisdictions (remote endpoint). |
 | `list_open_datasets` | Enumerate all 11 CC BY 4.0 open tables, Zenodo DOIs, OpenAPI 3.1 spec (`https://compbond.com/openapi.json`), and Markdown mirror (`https://compbond.com/md`). |
 
-## Quick Setup (Claude Desktop / Cursor / VS Code)
+## Option 2: Local Stdio Server (Offline-Capable)
 
 Clone `compbond-open-data` (Node.js 18+ required; zero `npm install` needed):
 
@@ -27,11 +50,12 @@ Clone `compbond-open-data` (Node.js 18+ required; zero `npm install` needed):
 }
 ```
 
-When run inside `compbond-open-data`, the server reads the local SHA-256 verified JSON files in `../data/` offline. When run standalone, it automatically reads from `https://compbond.com/data` (override via `COMPBOND_DATA_BASE_URL`).
+When run inside `compbond-open-data`, the stdio server reads the local SHA-256 verified JSON files in `../data/` offline. When run standalone, it automatically reads from `https://compbond.com/data` (override via `COMPBOND_DATA_BASE_URL`).
 
-## License & Citation
+## License, OpenAPI & Citation
 
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
 - **Open Data Portal**: https://compbond.com/open-data
 - **OpenAPI 3.1 Spec**: https://compbond.com/openapi.json
 - **AI Markdown Mirror**: https://compbond.com/md
+- **Zenodo Concept DOI**: https://doi.org/10.5281/zenodo.24745495
