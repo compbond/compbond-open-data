@@ -9,6 +9,10 @@ Available both as a **hosted remote Streamable HTTP MCP endpoint** (zero install
 - **Endpoint**: `https://compbond.com/api/mcp`
 - **Transport**: Streamable HTTP (`2025-03-26` / `2024-11-05`)
 - **Authentication**: None (public read-only, CORS enabled)
+- **Official MCP Registry**: [`com.compbond/us-wc-surety`](https://registry.modelcontextprotocol.io/v0.1/servers?search=compbond)
+- **Glama MCP Connector**: [View tools, quality score & test in Glama MCP Inspector](https://glama.ai/mcp/connectors/com.compbond/us-wc-surety)
+
+[![CompBond MCP connector](https://glama.ai/mcp/connectors/com.compbond/us-wc-surety/badges/score.svg)](https://glama.ai/mcp/connectors/com.compbond/us-wc-surety)
 
 Add to Cursor, Claude Desktop, VS Code, or any Streamable HTTP MCP client:
 
