@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="344" viewBox="0 0 680 344">
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;}</style></defs>
+<rect width="680" height="344" fill="#FFFFFF"/>
+<text x="12" y="18" font-size="10.0" font-weight="700" fill="#0F172A">a   Zero-Hardcode Break-Even Tax Frontier (Ω*_tax)</text>
+<text x="24" y="31" font-size="6.9" fill="#64748B">Break-even annual sales-tax risk ($/dealer-yr) for $50k bond (λ_tax = 1.30)</text>
+<line x1="52" y1="266.0" x2="326" y2="266.0" stroke="#E2E8F0" stroke-width="0.65"/>
+<text x="47" y="268.4" font-size="6.4" fill="#475569" text-anchor="end">$0</text>
+<line x1="52" y1="217.6" x2="326" y2="217.6" stroke="#E2E8F0" stroke-width="0.65"/>
+<text x="47" y="220.0" font-size="6.4" fill="#475569" text-anchor="end">$300</text>
+<line x1="52" y1="169.1" x2="326" y2="169.1" stroke="#E2E8F0" stroke-width="0.65"/>
+<text x="47" y="171.5" font-size="6.4" fill="#475569" text-anchor="end">$600</text>
+<line x1="52" y1="120.7" x2="326" y2="120.7" stroke="#E2E8F0" stroke-width="0.65"/>
+<text x="47" y="123.1" font-size="6.4" fill="#475569" text-anchor="end">$900</text>
+<line x1="52" y1="72.2" x2="326" y2="72.2" stroke="#E2E8F0" stroke-width="0.65"/>
+<text x="47" y="74.6" font-size="6.4" fill="#475569" text-anchor="end">$1,200</text>
+<line x1="69.9" y1="48" x2="69.9" y2="266" stroke="#E2E8F0" stroke-width="0.5"/>
+<text x="69.9" y="277" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="middle">5 bps</text>
+<line x1="129.4" y1="48" x2="129.4" y2="266" stroke="#E2E8F0" stroke-width="0.5"/>
+<text x="129.4" y="277" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="middle">10 bps</text>
+<line x1="189.0" y1="48" x2="189.0" y2="266" stroke="#E2E8F0" stroke-width="0.5"/>
+<text x="189.0" y="277" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="middle">15 bps</text>
+<line x1="308.1" y1="48" x2="308.1" y2="266" stroke="#E2E8F0" stroke-width="0.5"/>
+<text x="308.1" y="277" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="middle">25 bps</text>
+<line x1="52" y1="266" x2="326" y2="266" stroke="#0F172A" stroke-width="0.9"/>
+<line x1="52" y1="48" x2="52" y2="266" stroke="#0F172A" stroke-width="0.9"/>
+<polyline fill="none" stroke="#C0392B" stroke-width="2.0" stroke-dasharray="3,2" points="69.9,185.3 129.4,155.1 189.0,124.9 308.1,64.5"/>
+<circle cx="69.9" cy="185.3" r="2.7" fill="#C0392B"/>
+<circle cx="129.4" cy="155.1" r="2.7" fill="#C0392B"/>
+<circle cx="189.0" cy="124.9" r="2.7" fill="#C0392B"/>
+<circle cx="308.1" cy="64.5" r="2.7" fill="#C0392B"/>
+<text x="306.1" y="56.5" font-size="5.7" font-weight="700" fill="#C0392B" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.4">Paper, δ=0%: $1,248</text>
+<polyline fill="none" stroke="#C97A10" stroke-width="2.0" stroke-dasharray="3,2" points="69.9,227.4 129.4,197.2 189.0,167.2 308.1,106.8"/>
+<circle cx="69.9" cy="227.4" r="2.7" fill="#C97A10"/>
+<circle cx="129.4" cy="197.2" r="2.7" fill="#C97A10"/>
+<circle cx="189.0" cy="167.2" r="2.7" fill="#C97A10"/>
+<circle cx="308.1" cy="106.8" r="2.7" fill="#C97A10"/>
+<text x="306.1" y="98.8" font-size="5.7" font-weight="700" fill="#C97A10" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.4">API, δ=0%: $986</text>
+<polyline fill="none" stroke="#1D3557" stroke-width="2.0" points="69.9,212.9 129.4,190.4 189.0,167.8 308.1,122.9"/>
+<circle cx="69.9" cy="212.9" r="2.7" fill="#1D3557"/>
+<circle cx="129.4" cy="190.4" r="2.7" fill="#1D3557"/>
+<circle cx="189.0" cy="167.8" r="2.7" fill="#1D3557"/>
+<circle cx="308.1" cy="122.9" r="2.7" fill="#1D3557"/>
+<text x="306.1" y="134.9" font-size="5.7" font-weight="700" fill="#1D3557" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.4">Paper, δ=5%: $886</text>
+<polyline fill="none" stroke="#0F766E" stroke-width="2.0" points="69.9,244.4 129.4,221.9 189.0,199.3 308.1,154.4"/>
+<circle cx="69.9" cy="244.4" r="2.7" fill="#0F766E"/>
+<circle cx="129.4" cy="221.9" r="2.7" fill="#0F766E"/>
+<circle cx="189.0" cy="199.3" r="2.7" fill="#0F766E"/>
+<circle cx="308.1" cy="154.4" r="2.7" fill="#0F766E"/>
+<text x="306.1" y="166.4" font-size="5.7" font-weight="700" fill="#0F766E" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.4">API, δ=5%: $691</text>
+<text x="74.9" y="254.4" font-size="5.7" font-weight="700" fill="#0F766E">$134</text>
+<text x="73.9" y="205.9" font-size="5.7" font-weight="700" fill="#1D3557">$329</text>
+<text x="14" y="157.0" font-size="6.9" font-weight="600" fill="#0F172A" text-anchor="middle" transform="rotate(-90 14 157.0)">Break-Even Tax Risk Ω*_tax ($/dealer-yr)</text>
+<text x="189.0" y="290" font-size="6.9" font-weight="600" fill="#0F172A" text-anchor="middle">Private Surety Marginal Capital Cost c_cap (bps/yr)</text>
+<text x="14" y="334" font-size="5.8" fill="#64748B">No hardcoded tax assumption: bond breaks even iff true unremitted tax risk exceeds Ω*_tax.</text>
+<line x1="342" y1="14" x2="342" y2="332" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="354" y="18" font-size="10.0" font-weight="700" fill="#0F172A">b   Shared-Cap Crowding Out &amp; Dealer Recovery Funds</text>
+<text x="366" y="31" font-size="6.9" fill="#64748B">CVC § 11711 multi-obligee insolvency crowding out vs. audited CA CMVRC payouts</text>
+<text x="368" y="52" font-size="6.8" font-weight="700" fill="#0F172A">Shared $50,000 Multi-Obligee Cap Under Joint Dealer Insolvency (ρ = 1.0)</text>
+<rect x="368" y="60" width="194.0" height="28" rx="2.5" fill="#C0392B" opacity="0.86"/>
+<rect x="564.0" y="60" width="98.0" height="28" rx="2.5" fill="#0F766E" opacity="0.86"/>
+<text x="465.0" y="72" font-size="6.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">66.0% Crowded Out</text>
+<text x="465.0" y="82" font-size="5.6" fill="#FFFFFF" text-anchor="middle">Tax Authorities + Floorplan Lenders</text>
+<text x="612.0" y="72" font-size="6.3" font-weight="700" fill="#FFFFFF" text-anchor="middle">34.0% Left</text>
+<text x="612.0" y="82" font-size="5.4" fill="#FFFFFF" text-anchor="middle">Retail Buyers</text>
+<text x="354" y="120" font-size="6.8" font-weight="700" fill="#0F172A">Audited Consumer Exposure vs. $50k Bond Break-Even (λ_tax=1.30)</text>
+<line x1="468.0" y1="128" x2="468.0" y2="266" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="468.0" y="277" font-size="6.1" fill="#475569" text-anchor="middle">$0</text>
+<line x1="523.6" y1="128" x2="523.6" y2="266" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="523.6" y="277" font-size="6.1" fill="#475569" text-anchor="middle">$300</text>
+<line x1="579.2" y1="128" x2="579.2" y2="266" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="579.2" y="277" font-size="6.1" fill="#475569" text-anchor="middle">$600</text>
+<line x1="634.7" y1="128" x2="634.7" y2="266" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="634.7" y="277" font-size="6.1" fill="#475569" text-anchor="middle">$900</text>
+<line x1="468" y1="128" x2="468" y2="266" stroke="#0F172A" stroke-width="0.85"/>
+<text x="463" y="144.2" font-size="6.1" font-weight="600" fill="#0F172A" text-anchor="end">CA CMVRC Paid Risk</text>
+<rect x="468.0" y="135.3" width="20.3" height="13.0" rx="1.6" fill="#0F766E" opacity="0.86"/>
+<text x="674" y="144.2" font-size="5.9" font-weight="700" fill="#0F766E" text-anchor="end">$110/yr</text>
+<text x="463" y="171.8" font-size="6.1" font-weight="600" fill="#0F172A" text-anchor="end">CA CMVRC Filed Upper</text>
+<rect x="468.0" y="162.9" width="50.8" height="13.0" rx="1.6" fill="#C97A10" opacity="0.86"/>
+<text x="674" y="171.8" font-size="5.9" font-weight="700" fill="#C97A10" text-anchor="end">$274/yr</text>
+<text x="463" y="199.4" font-size="6.1" font-weight="600" fill="#0F172A" text-anchor="end">Break-Even API (10 bps)</text>
+<rect x="468.0" y="190.5" width="50.6" height="13.0" rx="1.6" fill="#1D3557" opacity="0.86"/>
+<text x="674" y="199.4" font-size="5.9" font-weight="700" fill="#1D3557" text-anchor="end">$273/yr</text>
+<text x="463" y="227.0" font-size="6.1" font-weight="600" fill="#0F172A" text-anchor="end">Break-Even Paper (10 bps)</text>
+<rect x="468.0" y="218.1" width="86.7" height="13.0" rx="1.6" fill="#6D28D9" opacity="0.86"/>
+<text x="674" y="227.0" font-size="5.9" font-weight="700" fill="#6D28D9" text-anchor="end">$468/yr</text>
+<text x="463" y="254.6" font-size="6.1" font-weight="600" fill="#0F172A" text-anchor="end">Break-Even Paper (25 bps)</text>
+<rect x="468.0" y="245.7" width="164.1" height="13.0" rx="1.6" fill="#C0392B" opacity="0.86"/>
+<text x="674" y="254.6" font-size="5.9" font-weight="700" fill="#C0392B" text-anchor="end">$886/yr</text>
+<text x="556.0" y="290" font-size="6.7" font-weight="600" fill="#0F172A" text-anchor="middle">Annual Dollars per Licensed Dealer ($/yr)</text>
+<text x="354" y="334" font-size="5.8" fill="#64748B">Policy reform: decouple consumer recovery funds from state tax &amp; floorplan liens.</text>
+</svg>

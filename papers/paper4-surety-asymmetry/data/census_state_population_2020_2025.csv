@@ -1,0 +1,52 @@
+state_fips,state_code,state_name,census_vintage,source_url,popestimate2020,popestimate2021,popestimate2022,popestimate2023,popestimate2024,popestimate2025
+02,AK,Alaska,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,732906,734590,733659,734654,736537,737270
+01,AL,Alabama,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,5032962,5050058,5076868,5117850,5163055,5193088
+05,AR,Arkansas,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,3014399,3027127,3047429,3069856,3096080,3114791
+04,AZ,Arizona,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,7186647,7274022,7370065,7452073,7556424,7623818
+06,CA,California,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,39527808,39152927,39125347,39181667,39364774,39355309
+08,CO,Colorado,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,5786873,5814368,5853355,5912240,5988502,6012561
+09,CT,Connecticut,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,3579643,3607765,3618707,3641369,3674449,3688496
+11,DC,District of Columbia,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,670958,669637,674501,682559,691310,693645
+10,DE,Delaware,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,991890,1005130,1020279,1035354,1050123,1059952
+12,FL,Florida,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,21591325,21836698,22413989,22929248,23265838,23462518
+13,GA,Georgia,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,10732595,10793038,10929992,11063669,11204208,11302748
+15,HI,Hawaii,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1451130,1446909,1437812,1434950,1434952,1432820
+19,IA,Iowa,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,3191081,3199037,3201890,3214739,3230454,3238387
+16,ID,Idaho,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1849328,1904855,1942951,1970497,2000872,2029733
+17,IL,Illinois,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,12795348,12703354,12609577,12633389,12703033,12719141
+18,IN,Indiana,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,6790290,6814223,6841491,6881373,6934754,6973333
+20,KS,Kansas,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,2938274,2938966,2938034,2949749,2965252,2977220
+21,KY,Kentucky,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,4508271,4508348,4521238,4549953,4584046,4606864
+22,LA,Louisiana,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,4652145,4628595,4600892,4598777,4614878,4618189
+25,MA,Massachusetts,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,6985320,6996721,7025465,7073479,7138560,7154084
+24,MD,Maryland,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,6178387,6176035,6183257,6204927,6245314,6265347
+23,ME,Maine,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1364546,1379009,1391585,1401992,1408438,1414874
+26,MI,Michigan,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,10072294,10042362,10043906,10062124,10099962,10127884
+27,MN,Minnesota,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,5710562,5714055,5727565,5752998,5797405,5830405
+29,MO,Missouri,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,6155074,6172551,6179285,6205956,6243544,6270541
+28,MS,Mississippi,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,2958385,2947603,2941237,2942470,2950172,2954160
+30,MT,Montana,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1087156,1106416,1121533,1130612,1137557,1144694
+37,NC,North Carolina,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,10450215,10565503,10705768,10871849,11052061,11197968
+38,ND,North Dakota,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,779612,777977,780191,787071,793387,799358
+31,NE,Nebraska,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1963318,1964697,1972595,1988172,2005591,2018006
+33,NH,New Hampshire,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1378752,1387907,1396647,1401530,1408518,1415342
+34,NJ,New Jersey,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,9270476,9266509,9298402,9395315,9506354,9548215
+35,NM,New Mexico,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,2118446,2117300,2112859,2119349,2126774,2125498
+32,NV,Nevada,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,3116851,3148472,3177672,3211077,3253543,3282188
+36,NY,New York,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,20122262,19835345,19713025,19786543,20001419,20002427
+39,OH,Ohio,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,11798534,11761443,11764950,11808390,11860621,11900510
+40,OK,Oklahoma,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,3965243,3992760,4025327,4062716,4097758,4123288
+41,OR,Oregon,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,4243544,4254691,4245964,4250392,4265324,4273586
+42,PA,Pennsylvania,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,12995576,13016628,12984655,13009406,13045848,13059432
+44,RI,Rhode Island,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1096487,1097381,1098275,1101183,1110415,1114521
+45,SC,South Carolina,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,5131992,5194346,5288957,5390798,5490316,5570274
+46,SD,South Dakota,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,887808,896303,909156,917739,927110,935094
+47,TN,Tennessee,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,6927736,6966687,7063325,7153029,7251291,7315076
+48,TX,Texas,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,29237895,29572672,30118002,30719247,31318578,31709821
+49,UT,Utah,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,3283970,3339874,3393928,3449259,3502983,3538904
+51,VA,Virginia,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,8637303,8660007,8681038,8732034,8819642,8880107
+50,VT,Vermont,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,642965,647238,647614,647722,646521,644663
+53,WA,Washington,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,7726812,7744316,7786828,7838655,7927958,8001020
+55,WI,Wisconsin,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,5897371,5882128,5903472,5930350,5957168,5972787
+54,WV,West Virginia,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,1791670,1785921,1774003,1770036,1767402,1766147
+56,WY,Wyoming,2025,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv,577669,579662,581742,584666,586722,588753

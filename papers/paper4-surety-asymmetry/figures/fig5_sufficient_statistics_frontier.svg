@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="344" viewBox="0 0 680 344">
+<defs><style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;}</style></defs>
+<rect width="680" height="344" fill="#FFFFFF"/>
+<text x="12" y="18" font-size="9.8" font-weight="700" fill="#0F172A">a   Break-Even Private Screening Hurdle δ* (λ × c_cap)</text>
+<text x="24" y="31" font-size="6.7" fill="#64748B">MN DLI actual θ₀=0.34% (C_litig=$0, API): min screening δ* to beat best alternative</text>
+<text x="62" y="75.1" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="end">λ=2.00</text>
+<rect x="69.5" y="53.5" width="59.0" height="38.2" rx="3" fill="#1D3557"/>
+<text x="99.0" y="71.1" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 4.4%</text>
+<text x="99.0" y="81.6" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="131.5" y="53.5" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="161.0" y="71.1" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 15.4%</text>
+<text x="161.0" y="81.6" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="193.5" y="53.5" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="223.0" y="71.1" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 20.2%</text>
+<text x="223.0" y="81.6" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="255.5" y="53.5" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="285.0" y="71.1" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 26.0%</text>
+<text x="285.0" y="81.6" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<text x="62" y="116.3" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="end">λ=1.75</text>
+<rect x="69.5" y="94.7" width="59.0" height="38.2" rx="3" fill="#1D3557"/>
+<text x="99.0" y="112.3" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 4.8%</text>
+<text x="99.0" y="122.8" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="131.5" y="94.7" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="161.0" y="112.3" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 12.4%</text>
+<text x="161.0" y="122.8" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="193.5" y="94.7" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="223.0" y="112.3" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 15.7%</text>
+<text x="223.0" y="122.8" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="255.5" y="94.7" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="285.0" y="112.3" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 22.3%</text>
+<text x="285.0" y="122.8" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<text x="62" y="157.5" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="end">λ=1.65</text>
+<rect x="69.5" y="135.9" width="59.0" height="38.2" rx="3" fill="#1D3557"/>
+<text x="99.0" y="153.5" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 5.2%</text>
+<text x="99.0" y="164.0" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="131.5" y="135.9" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="161.0" y="153.5" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 11.0%</text>
+<text x="161.0" y="164.0" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="193.5" y="135.9" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="223.0" y="153.5" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 14.5%</text>
+<text x="223.0" y="164.0" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<rect x="255.5" y="135.9" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="285.0" y="153.5" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 21.4%</text>
+<text x="285.0" y="164.0" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs Pure RF</text>
+<text x="62" y="198.7" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="end">λ=1.50</text>
+<rect x="69.5" y="177.1" width="59.0" height="38.2" rx="3" fill="#1D3557"/>
+<text x="99.0" y="194.7" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 9.3%</text>
+<text x="99.0" y="205.2" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<rect x="131.5" y="177.1" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="161.0" y="194.7" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 13.2%</text>
+<text x="161.0" y="205.2" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<rect x="193.5" y="177.1" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="223.0" y="194.7" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 17.0%</text>
+<text x="223.0" y="205.2" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<rect x="255.5" y="177.1" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="285.0" y="194.7" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 24.6%</text>
+<text x="285.0" y="205.2" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<text x="62" y="239.9" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="end">λ=1.25</text>
+<rect x="69.5" y="218.3" width="59.0" height="38.2" rx="3" fill="#B45309"/>
+<text x="99.0" y="235.9" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 17.9%</text>
+<text x="99.0" y="246.4" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<rect x="131.5" y="218.3" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="161.0" y="235.9" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 22.4%</text>
+<text x="161.0" y="246.4" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<rect x="193.5" y="218.3" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="223.0" y="235.9" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 26.9%</text>
+<text x="223.0" y="246.4" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<rect x="255.5" y="218.3" width="59.0" height="38.2" rx="3" fill="#991B1B"/>
+<text x="285.0" y="235.9" font-size="6.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">δ* = 35.9%</text>
+<text x="285.0" y="246.4" font-size="5.4" fill="#FFFFFF" opacity="0.90" text-anchor="middle">vs No Mand.</text>
+<text x="99.0" y="271" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="middle">5 bps</text>
+<text x="161.0" y="271" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="middle">10 bps</text>
+<text x="223.0" y="271" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="middle">15 bps</text>
+<text x="285.0" y="271" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="middle">25 bps</text>
+<text x="192.0" y="284" font-size="7.0" font-weight="600" fill="#0F172A" text-anchor="middle">Private Surety Marginal Capital Cost c_cap (bps/yr)</text>
+<text x="15" y="155.0" font-size="7.0" font-weight="600" fill="#0F172A" text-anchor="middle" transform="rotate(-90 15 155.0)">Consumer Risk Weight λ_cons</text>
+<rect x="12" y="295" width="320" height="36" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="172" y="308.0" font-size="5.6" font-weight="700" fill="#C0392B" text-anchor="middle">At 10–25 bps, Surety needs δ* = 11.0%–35.9% (MN 0.34%); VA (0.07%) &gt; 99%</text>
+<text x="172" y="321.0" font-size="5.3" fill="#64748B" text-anchor="middle">Intensive $12k→$30k hike needs Δδ* = 0.0% (5 bps), 2.2% (10 bps), 22.3% (25 bps).</text>
+<line x1="342" y1="14" x2="342" y2="332" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="354" y="18" font-size="9.8" font-weight="700" fill="#0F172A">b   Symmetric Procedural Plane: Public vs. Bond Courts</text>
+<text x="366" y="31" font-size="6.7" fill="#64748B">MN DLI actual θ₀=0.34% (λ=1.75, 10 bps, δ=10%): court barriers dominate</text>
+<text x="408" y="77.0" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="end">$10k</text>
+<rect x="415.5" y="53.5" width="60.0" height="42.0" rx="3" fill="#1D3557"/>
+<text x="445.5" y="73.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Surety</text>
+<text x="445.5" y="83.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$5.7</text>
+<rect x="478.5" y="53.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="508.5" y="73.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="508.5" y="83.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<rect x="541.5" y="53.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="571.5" y="73.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="571.5" y="83.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<rect x="604.5" y="53.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="634.5" y="73.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="634.5" y="83.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<text x="408" y="122.0" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="end">$5k</text>
+<rect x="415.5" y="98.5" width="60.0" height="42.0" rx="3" fill="#1D3557"/>
+<text x="445.5" y="115.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Surety</text>
+<text x="445.5" y="124.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$5.7</text>
+<text x="445.5" y="133.0" font-size="5.0" font-weight="700" fill="#FDE68A" text-anchor="middle">VA / MN</text>
+<rect x="478.5" y="98.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="508.5" y="118.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="508.5" y="128.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<rect x="541.5" y="98.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="571.5" y="118.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="571.5" y="128.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<rect x="604.5" y="98.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="634.5" y="118.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="634.5" y="128.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<text x="408" y="167.0" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="end">$2.5k</text>
+<rect x="415.5" y="143.5" width="60.0" height="42.0" rx="3" fill="#1D3557"/>
+<text x="445.5" y="163.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Surety</text>
+<text x="445.5" y="173.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$5.7</text>
+<rect x="478.5" y="143.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="508.5" y="163.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="508.5" y="173.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<rect x="541.5" y="143.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="571.5" y="163.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="571.5" y="173.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<rect x="604.5" y="143.5" width="60.0" height="42.0" rx="3" fill="#E2E8F0"/>
+<text x="634.5" y="163.0" font-size="6.2" font-weight="700" fill="#0F172A" text-anchor="middle">No Mand.</text>
+<text x="634.5" y="173.0" font-size="5.5" fill="#0F172A" opacity="0.92" text-anchor="middle">$0</text>
+<text x="408" y="212.0" font-size="6.5" font-weight="600" fill="#0F172A" text-anchor="end">$0</text>
+<rect x="415.5" y="188.5" width="60.0" height="42.0" rx="3" fill="#0F766E"/>
+<text x="445.5" y="205.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pure RF</text>
+<text x="445.5" y="214.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$9.2</text>
+<text x="445.5" y="223.0" font-size="5.0" font-weight="700" fill="#FDE68A" text-anchor="middle">MD / Clean</text>
+<rect x="478.5" y="188.5" width="60.0" height="42.0" rx="3" fill="#0F766E"/>
+<text x="508.5" y="208.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pure RF</text>
+<text x="508.5" y="218.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$9.2</text>
+<rect x="541.5" y="188.5" width="60.0" height="42.0" rx="3" fill="#0F766E"/>
+<text x="571.5" y="205.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pure RF</text>
+<text x="571.5" y="214.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$9.2</text>
+<text x="571.5" y="223.0" font-size="5.0" font-weight="700" fill="#FDE68A" text-anchor="middle">WA RCW (−$19.15)</text>
+<rect x="604.5" y="188.5" width="60.0" height="42.0" rx="3" fill="#0F766E"/>
+<text x="634.5" y="208.0" font-size="6.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pure RF</text>
+<text x="634.5" y="218.0" font-size="5.5" fill="#FFFFFF" opacity="0.92" text-anchor="middle">+$9.2</text>
+<text x="445.5" y="245" font-size="6.6" font-weight="600" fill="#0F172A" text-anchor="middle">$0</text>
+<text x="508.5" y="245" font-size="6.6" font-weight="600" fill="#0F172A" text-anchor="middle">$2.5k</text>
+<text x="571.5" y="245" font-size="6.6" font-weight="600" fill="#0F172A" text-anchor="middle">$5k</text>
+<text x="634.5" y="245" font-size="6.6" font-weight="600" fill="#0F172A" text-anchor="middle">$10k</text>
+<text x="540.0" y="258" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="middle">Private Bond Judicial Litigation Cost C_bond (WA RCW 18.27.040(3))</text>
+<text x="360" y="142.0" font-size="6.8" font-weight="600" fill="#0F172A" text-anchor="middle" transform="rotate(-90 360 142.0)">Public-RF Judgment Cost C_RF</text>
+<rect x="358" y="274" width="310" height="39" rx="4" fill="#ECFDF5" stroke="#0F766E" stroke-width="0.9"/>
+<text x="513" y="285.0" font-size="5.5" font-weight="700" fill="#0F766E" text-anchor="middle">RCW 18.27.040(6): Pretrial Settlement (+$5.74) vs. Pure Fee-Shifting (−$9.56 at 100%)</text>
+<text x="513" y="295.5" font-size="5.35" font-weight="600" fill="#0F172A" text-anchor="middle">Admin. Adjudication Reform: +$25–$30/yr · Type-I Exclusion (0.25–2%): 10-bps δ* up to 38.8%</text>
+<text x="513" y="306.0" font-size="5.15" fill="#64748B" text-anchor="middle">Note: Paper-to-API filing saves ~$7/yr before state IT cost; Active-Choice requires risk-rated pricing (Handel, 2013)</text>
+<rect x="388" y="328" width="8" height="8" rx="1.5" fill="#E2E8F0" stroke="#475569" stroke-width="0.4"/>
+<text x="399" y="334.5" font-size="6.1" fill="#0F172A">No Mandate</text>
+<rect x="480" y="328" width="8" height="8" rx="1.5" fill="#0F766E" stroke="#475569" stroke-width="0.4"/>
+<text x="491" y="334.5" font-size="6.1" fill="#0F172A">Pure Public RF</text>
+<rect x="572" y="328" width="8" height="8" rx="1.5" fill="#1D3557" stroke="#475569" stroke-width="0.4"/>
+<text x="583" y="334.5" font-size="6.1" fill="#0F172A">Private Surety</text>
+</svg>

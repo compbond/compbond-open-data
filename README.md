@@ -13,9 +13,9 @@ Open, FAIR-compliant **Relational** empirical datasets spanning **11 tables and 
 Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-1 / ISO 3166-2 identifiers** (`iso_3166_2` strictly `null` on federal/UK-wide rows), and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for direct econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **11 tables (22 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
 > **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.7` Version DOI: [`10.5281/zenodo.24917465`](https://doi.org/10.5281/zenodo.24917465))  
-> **Secondary Documentation Portal:** [https://compbond.com](https://compbond.com)  
+> **Secondary Documentation Portal:** [https://compbond.com/open-data](https://compbond.com/open-data) · **Hosted Read-Only MCP:** `https://compbond.com/api/mcp` (`com.compbond/us-wc-surety`)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
-> **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Companion Data Paper (Paper 1):** [`papers/paper1-data-descriptor/`](papers/paper1-data-descriptor/) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
+> **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Working Papers (3):** [`Paper 1`](papers/paper1-data-descriptor/) · [`Paper A (WA Surety IO)`](papers/paper4-surety-asymmetry/) · [`Paper B (50-State Architecture)`](papers/paper5-statutory-surety-architecture/) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
@@ -36,6 +36,18 @@ Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`sta
 | 11 | **Atomic NAICS-to-Class-Code Crosswalk Bridge** (`naics-class-code-bridge-2026`) | 46 | 9 | **Tier 4** (`heuristic_crosswalk`, atomic 1NF dual-FK bridge) | [`CSV`](data/naics-class-code-bridge-2026.csv) | [`JSON`](data/naics-class-code-bridge-2026.json) | [`Schema`](schemas/naics-class-code-bridge-2026.schema.json) |
 
 All **22 data files** (totaling **1075 observations**) are cryptographically fingerprinted in [`CHECKSUMS.sha256`](CHECKSUMS.sha256) and declared with verified primary keys and foreign keys in [`datapackage.json`](datapackage.json). Identical byte-for-byte mirrors and live official `.gov` API feeds (`/api/live/federal-pulse`, `/api/live/fmcsa-bond`, `/api/live/tx-wc-employer`, `/api/live/wa-contractor-bond`) are served at `https://compbond.com/data/`.
+
+---
+
+## Working Paper Series & AEA-Compliant Replication Packages (3 Papers)
+
+All manuscripts below are authored by **Shuo Yang** (ORCID [`0009-0006-5709-4716`](https://orcid.org/0009-0006-5709-4716), CompBond Research Program) and ship with zero-third-party-dependency Python replication scripts, SHA-256 frozen inputs, publication vector figures, and tri-format compiled outputs (`.pdf`, 7-bit ASCII `.tex`, `.docx`, `.md`):
+
+| Paper | Title | JEL Codes | Empirical Scope & Headline Result | Manuscript & Package |
+| --- | --- | --- | --- | --- |
+| **Paper 1**<br>*(Data Descriptor)* | *A Relational Dataset of U.S. State Workers' Compensation Statutes, Commercial Surety Mandates, BLS QCEW Wages, and National Industry Injury Rates (2019–2026)* | `C81, G22, J28, K23` | 11 harmonized relational tables (`1,075` rows, `22` SHA-256 files, OR DCBS external validity `r = 0.8269`). Archived at [Zenodo `10.5281/zenodo.24917898`](https://doi.org/10.5281/zenodo.24917898), [SocArXiv `uv9jm_v1`](https://osf.io/preprints/socarxiv/uv9jm_v1), [SSRN `7795358`](https://ssrn.com/abstract=7795358). | [`papers/paper1-data-descriptor/`](papers/paper1-data-descriptor/) |
+| **Flagship Paper A**<br>*(Paper 4 · IO & Law/Econ)* | *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* | `G22, L51, K23, D43, H42, C21` | WA HB 1534 `2.5×` bond hike (**161,602** WA contractors, **177,416** active bonds, **56,605** OR CCB cross-state placebo, `26/26` SHA-256 files): no large aggregate incumbent contraction (`-0.20 pp` linear ITT); organic cross-carrier switching surges **`+5.21` to `+5.57 pp`** (`+9.71 pp` full cycle; `8/8` surviving national groups rise); **Fee-Shifting Asymmetry Theorem** shows WA Superior Court prerequisite (`RCW 18.27.040(3)`) yields `-$19.15/firm-yr` and even 100% fee-shifting (`RCW 18.27.040(6)`) stays `-$9.56/firm-yr` vs. `+$25–$30/firm-yr` administrative adjudication. | [`PDF`](papers/paper4-surety-asymmetry/manuscript-paper4.pdf) · [`Package`](papers/paper4-surety-asymmetry/) |
+| **Sister Paper B**<br>*(Paper 5 · Political Economy)* | *The Political Economy and Optimal Architecture of Statutory Financial Responsibility: Contractors vs. Auto Dealers* | `K23, L51, G22, H71, H21, D72` | 50-state statutory audit (`50/50` auto dealer bonds, median `$50k` vs. `9/50` universal contractor bonds, median `$0`), 2010–2023 Census CBP legal-form panels, and audited CA CMVRC / VA MVDB recovery funds: zero-sales-tax states (`AK, MT, NH`) still average `$41,667` dealer bonds; CA `$100k` LLC bond causes `#1/50` lowest steady-state LLC share (`2.63%` vs. `7.88%`); shared multi-obligee dealer caps crowd out **`66.0%`** of retail consumer recoveries (`$329–$886/dealer-yr` break-even tax risk), favoring segregated consumer recovery funds & API filing. | [`PDF`](papers/paper5-statutory-surety-architecture/manuscript-paper5.pdf) · [`Package`](papers/paper5-statutory-surety-architecture/) |
 
 ---
 
@@ -132,8 +144,13 @@ compbond-open-data/
 ├── kaggle-verticals/                        # Standalone vertical Kaggle datasets + 4-plate econometric notebooks
 │   ├── us-workplace-safety-wages-osha-panel/       # Vertical #2: BLS QCEW/SOII, Oregon DCBS & WC cap ratios (791 rows, 91 cols)
 │   └── us-commercial-surety-bond-dmv-rules-2026/   # Vertical #3: 50-state contractor, auto dealer, DMV bonded title & federal surety (168 rows, 106 cols)
-├── papers/                                  # Reproducible academic manuscripts & vector figures
-│   └── paper1-data-descriptor/                     # Paper 1 (RDJ & Working Paper: MD/LaTeX/DOCX/PDF, replicate_paper1.py)
+├── papers/                                  # Reproducible academic manuscripts & AEA replication packages
+│   ├── paper1-data-descriptor/                     # Paper 1 (Data Descriptor: MD/LaTeX/DOCX/PDF, replicate_paper1.py)
+│   ├── paper4-surety-asymmetry/                    # Flagship Paper A (WA HB 1534 IO & Welfare, 26 SHA-256 datasets)
+│   └── paper5-statutory-surety-architecture/       # Sister Paper B (50-State Political Economy & Multi-Obligee Surety)
+├── mcp/                                     # Read-only MCP server (hosted https://compbond.com/api/mcp + local stdio)
+├── server.json                              # Official MCP Registry manifest (com.compbond/us-wc-surety)
+├── glama.json                               # Glama MCP maintainer verification manifest
 ├── scripts/validate_datasets.py             # Zero-dependency QA, Frictionless PK/FK, CIPSEA & OSHA validator
 ├── scripts/fetch_bls_qcew_panel.mjs         # Pure public-API BLS QCEW longitudinal panel & SAWW collector
 ├── scripts/fetch_bls_soii_rates.mjs         # Pure public-API 46-NAICS BLS SOII & atomic bridge collector
