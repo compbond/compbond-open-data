@@ -1,5 +1,6 @@
 # US Construction, 1099 Gig Economy, LLC Legal-Form & Border-County Macro Panel (2000–2026)
 
+- **Permanent Zenodo Dataset DOI (DataCite)**: [`10.5281/zenodo.25092659`](https://doi.org/10.5281/zenodo.25092659) (Concept DOI: [`10.5281/zenodo.25092658`](https://doi.org/10.5281/zenodo.25092658))
 - **Kaggle Dataset**: [`compbond/us-construction-labor-border-county-panel`](https://www.kaggle.com/datasets/compbond/us-construction-labor-border-county-panel)
 - **Companion Executable Notebook (Border-County DiD + CA $100K LLC Lock-In + 1099/HPI Macro)**: [`compbond/us-construction-1099-llc-and-border-county-did`](https://www.kaggle.com/code/compbond/us-construction-1099-llc-and-border-county-did)
 - **Companion Academic Working Papers**:

@@ -1,8 +1,9 @@
 # Insurance Churn & Carrier Switching: 149K Natural Experiment RDD Panel
 
+- **Permanent Zenodo Dataset DOI (DataCite)**: [`10.5281/zenodo.25090935`](https://doi.org/10.5281/zenodo.25090935) (Concept DOI: [`10.5281/zenodo.25090934`](https://doi.org/10.5281/zenodo.25090934))
 - **Kaggle Dataset**: [`compbond/us-surety-insurance-switching-rdd-panel`](https://www.kaggle.com/datasets/compbond/us-surety-insurance-switching-rdd-panel)
 - **Companion Executable Notebook (Causal RDD + LightGBM Churn/Switching Baseline + Carrier Flows)**: [`compbond/insurance-churn-switching-rdd-and-ml-baseline`](https://www.kaggle.com/code/compbond/insurance-churn-switching-rdd-and-ml-baseline)
-- **Flagship Working Paper (Paper A)**: *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* — Zenodo DOI [`10.5281/zenodo.25044367`](https://doi.org/10.5281/zenodo.25044367) · SocArXiv [`udezb_v1`](https://osf.io/preprints/socarxiv/udezb_v1) · SSRN [`#7807658`](https://ssrn.com/abstract=7807658)
+- **Flagship Working Paper (Paper A)**: *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* — Zenodo DOI [`10.5281/zenodo.25044367`](https://doi.org/10.5281/zenodo.25044367) · SSRN [`#7807658`](https://ssrn.com/abstract=7807658)
 - **Interactive Tools & Public API**: [compbond.com/bonds/contractor-license/washington](https://compbond.com/bonds/contractor-license/washington) · [compbond.com/developers](https://compbond.com/developers) · [compbond.com/open-data](https://compbond.com/open-data)
 - **License**: CC BY-SA 4.0 (Kaggle) / CC BY 4.0 (upstream CompBond Open Data & Zenodo archive)
 

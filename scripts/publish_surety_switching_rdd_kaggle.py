@@ -351,11 +351,12 @@ def build_resources_meta() -> list[dict]:
 def build_description() -> str:
     return """# Insurance Churn & Carrier Switching: 149K Natural Experiment RDD Panel
 
-- **Flagship Working Paper (Full Econometric Proofs & Welfare Model)**: *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* — **Zenodo DOI [`10.5281/zenodo.25044367`](https://doi.org/10.5281/zenodo.25044367)** · **SocArXiv [`udezb_v1`](https://osf.io/preprints/socarxiv/udezb_v1)** · **SSRN [`#7807658`](https://ssrn.com/abstract=7807658)**
+- **Permanent Zenodo Archival Dataset DOI (DataCite)**: [`10.5281/zenodo.25090935`](https://doi.org/10.5281/zenodo.25090935) (Concept DOI [`10.5281/zenodo.25090934`](https://doi.org/10.5281/zenodo.25090934))
+- **Flagship Working Paper (Full Econometric Proofs & Welfare Model)**: *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* — **Zenodo DOI [`10.5281/zenodo.25044367`](https://doi.org/10.5281/zenodo.25044367)** · **SSRN [`#7807658`](https://ssrn.com/abstract=7807658)**
 - **Executable Companion Notebook (Causal Fuzzy RDD + LightGBM Churn/Switching Baseline + Carrier Flows)**: [`compbond/insurance-churn-switching-rdd-and-ml-baseline`](https://www.kaggle.com/code/compbond/insurance-churn-switching-rdd-and-ml-baseline)
 - **Complete 26-Table Replication Package (GitHub)**: [github.com/compbond/compbond-open-data/tree/main/papers/paper4-surety-asymmetry](https://github.com/compbond/compbond-open-data/tree/main/papers/paper4-surety-asymmetry)
 - **Interactive Tools & Zero-Auth Public API / MCP Console**: [compbond.com/developers](https://compbond.com/developers) · [Washington Contractor Bond Guide](https://compbond.com/bonds/contractor-license/washington) · [CompBond Open Data Hub](https://compbond.com/open-data)
-- **Companion CompBond Kaggle Datasets**: [50-State WC/Surety/BLS Flagship](https://www.kaggle.com/datasets/compbond/us-workers-comp-surety-bls-open-data) · [Workplace Safety & OSHA Panel](https://www.kaggle.com/datasets/compbond/us-workplace-safety-wages-osha-panel) · [50-State Surety & DMV Bond Rules](https://www.kaggle.com/datasets/compbond/us-commercial-surety-bond-dmv-rules-2026)
+- **Companion CompBond Kaggle Datasets**: [US Construction, 1099 & Border-County Panel (113K)](https://www.kaggle.com/datasets/compbond/us-construction-labor-border-county-panel) · [50-State WC/Surety/BLS Flagship](https://www.kaggle.com/datasets/compbond/us-workers-comp-surety-bls-open-data) · [Workplace Safety & OSHA Panel](https://www.kaggle.com/datasets/compbond/us-workplace-safety-wages-osha-panel) · [50-State Surety & DMV Bond Rules](https://www.kaggle.com/datasets/compbond/us-commercial-surety-bond-dmv-rules-2026)
 - **License**: Creative Commons Attribution-ShareAlike 4.0 (**CC BY-SA 4.0** on Kaggle; upstream tables archived under **CC BY 4.0** on Zenodo & GitHub)
 
 ---
@@ -434,7 +435,8 @@ print("2024 ±60d Organic Carrier Switch Rate (Pre vs Post):", org.groupby("post
 
 ## Citation
 
-> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)). (2026). *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* [Working paper & Data set]. Zenodo / Kaggle / SocArXiv / SSRN. https://doi.org/10.5281/zenodo.25044367
+> **Dataset**: Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)). (2026). *Insurance Churn & Carrier Switching: 149K Natural Experiment RDD Panel (Washington 2SHB 1534 & Oregon CCB Placebo)* [Data set]. Zenodo / Kaggle. https://doi.org/10.5281/zenodo.25090935
+> **Working Paper**: Yang, S. (2026). *Delegated Screening vs. Insurance Market Inertia: Evidence from Mandatory Commercial Surety Bonds* [Working paper]. Zenodo / SSRN. https://doi.org/10.5281/zenodo.25044367
 """
 
 

@@ -396,6 +396,7 @@ def build_resources_meta() -> list[dict]:
 def build_description() -> str:
     return """# US Construction, 1099 Gig Economy, LLC Legal-Form & Border-County Panel (2000–2026)
 
+- **Permanent Zenodo Archival Dataset DOI (DataCite)**: [`10.5281/zenodo.25092659`](https://doi.org/10.5281/zenodo.25092659) (Concept DOI [`10.5281/zenodo.25092658`](https://doi.org/10.5281/zenodo.25092658))
 - **Companion Working Papers**:
   - **Sister Paper B (50-State Political Economy & California $100K LLC Lock-In)**: *The Political Economy and Optimal Architecture of Statutory Financial Responsibility: Contractors vs. Auto Dealers* — **Zenodo DOI [`10.5281/zenodo.25046402`](https://doi.org/10.5281/zenodo.25046402)** · **SSRN [`#7807738`](https://ssrn.com/abstract=7807738)**
   - **Flagship Paper A (Macro & Border-County External Validity)**: *Delegated Screening vs. Insurance Market Inertia* — **Zenodo DOI [`10.5281/zenodo.25044367`](https://doi.org/10.5281/zenodo.25044367)** · **SSRN [`#7807658`](https://ssrn.com/abstract=7807658)**
@@ -462,7 +463,8 @@ print(piv["llc_partnership_share_pct"].sort_values().head(5).round(2))
 
 ## Citation
 
-> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)). (2026). *The Political Economy and Optimal Architecture of Statutory Financial Responsibility: Contractors vs. Auto Dealers* [Working paper & Data set]. Zenodo / Kaggle / SSRN. https://doi.org/10.5281/zenodo.25046402
+> **Dataset**: Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)). (2026). *US Construction, 1099 Gig Economy, LLC Legal-Form & 103 Contiguous Border-County Macro Panel (2000-2026)* [Data set]. Zenodo / Kaggle. https://doi.org/10.5281/zenodo.25092659
+> **Working Paper**: Yang, S. (2026). *The Political Economy and Optimal Architecture of Statutory Financial Responsibility: Contractors vs. Auto Dealers* [Working paper]. Zenodo / SSRN. https://doi.org/10.5281/zenodo.25046402
 """
 
 
