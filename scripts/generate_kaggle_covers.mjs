@@ -293,7 +293,7 @@ function buildVertical2Cover() {
           <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
           <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
           <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="10" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
-          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="27.5" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="${k.val.length >= 10 ? "23.5" : "27.5"}" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
           <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
           <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12.2" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
           <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.5" fill="${T.inkMuted}">${esc(k.meta)}</text>
@@ -383,7 +383,7 @@ function buildFlagshipCover() {
           <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
           <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
           <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="10" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
-          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="27.5" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="${k.val.length >= 10 ? "23.5" : "27.5"}" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
           <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
           <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12.2" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
           <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.5" fill="${T.inkMuted}">${esc(k.meta)}</text>
@@ -586,7 +586,7 @@ function buildVertical3Cover() {
           <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
           <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
           <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="9.8" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
-          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="27.5" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="${k.val.length >= 10 ? "23.5" : "27.5"}" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
           <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
           <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
           <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.4" fill="${T.inkMuted}">${esc(k.meta)}</text>
@@ -606,6 +606,223 @@ function buildVertical3Cover() {
   });
 }
 
+function buildVertical4Cover() {
+  const pkg = path.join(ROOT, "kaggle-verticals", "us-surety-insurance-switching-rdd-panel");
+  const rdPath = path.join(pkg, "wa_li_rd_incumbent_renewals_2022_2025.csv");
+  const lines = fs.readFileSync(rdPath, "utf8").trim().split(/\r?\n/);
+  const hdr = parseCsvLine(lines[0]);
+  const iYear = hdr.indexOf("cohort_year");
+  const iDays = hdr.indexOf("days_from_jul1");
+  const iLic = hdr.indexOf("license_type");
+  const iPre = hdr.indexOf("has_pre_bond");
+  const iNaic = hdr.indexOf("pre_naic_code");
+  const iSw = hdr.indexOf("switched_naic_at_renewal");
+  const runOff = new Set(["0091", "0158-CF", "0084", "2538"]);
+
+  const binW = 15;
+  const maxD = 150;
+  const nSide = maxD / binW; // 10 bins per side
+  const mkBins = () => Array.from({ length: nSide * 2 }, () => ({ n: 0, s: 0, sumD: 0 }));
+  const b24 = mkBins();
+  const bPlac = mkBins();
+  const ptsL24 = [];
+  const ptsR24 = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const row = parseCsvLine(lines[i]);
+    if (row[iLic] !== "CC" || row[iPre] !== "1") continue;
+    if (runOff.has(row[iNaic])) continue;
+    const d = Number(row[iDays]);
+    if (d < -maxD || d >= maxD) continue;
+    const sw = Number(row[iSw]);
+    const yr = row[iYear];
+    const bIdx = Math.min(nSide * 2 - 1, Math.max(0, Math.floor((d + maxD) / binW)));
+    if (yr === "2024") {
+      b24[bIdx].n += 1;
+      b24[bIdx].s += sw;
+      b24[bIdx].sumD += d;
+      if (d < 0) ptsL24.push([d, sw * 100]);
+      else ptsR24.push([d, sw * 100]);
+    } else if (yr === "2022" || yr === "2023") {
+      bPlac[bIdx].n += 1;
+      bPlac[bIdx].s += sw;
+      bPlac[bIdx].sumD += d;
+    }
+  }
+
+  function olsLine(pts) {
+    const n = pts.length;
+    const mx = pts.reduce((a, p) => a + p[0], 0) / n;
+    const my = pts.reduce((a, p) => a + p[1], 0) / n;
+    let num = 0, den = 0;
+    for (const [x, y] of pts) {
+      num += (x - mx) * (y - my);
+      den += (x - mx) * (x - mx);
+    }
+    const slope = num / den;
+    const intercept = my - slope * mx;
+    return { slope, intercept };
+  }
+
+  const fitL = olsLine(ptsL24);
+  const fitR = olsLine(ptsR24);
+  const jumpAt0 = fitR.intercept - fitL.intercept;
+
+  const p = { left: 96, right: 706, top: 204, bottom: 482, minX: -150, maxX: 150, minY: 0, maxY: 16 };
+  const sx = (x) => p.left + ((x - p.minX) / (p.maxX - p.minX)) * (p.right - p.left);
+  const sy = (y) => p.bottom - ((y - p.minY) / (p.maxY - p.minY)) * (p.bottom - p.top);
+
+  const binDots24 = b24
+    .map((b, idx) => {
+      if (!b.n) return "";
+      const x = sx(b.sumD / b.n);
+      const y = sy((b.s / b.n) * 100);
+      const isRight = idx >= nSide;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.8" fill="${isRight ? T.vermilion : T.navy}" stroke="${T.canvas}" stroke-width="1.3" />`;
+    })
+    .join("");
+
+  const binDotsPlac = bPlac
+    .map((b) => {
+      if (!b.n) return "";
+      const x = sx(b.sumD / b.n);
+      const y = sy((b.s / b.n) * 100);
+      return `<polygon points="${x.toFixed(1)},${(y - 3.6).toFixed(1)} ${(x + 3.6).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + 3.6).toFixed(1)} ${(x - 3.6).toFixed(1)},${y.toFixed(1)}" fill="${T.slate}" fill-opacity="0.6" />`;
+    })
+    .join("");
+
+  const kpis = [
+    {
+      tag: "MICRO RENEWALS",
+      val: "148,967",
+      sub: "2021–24 WA L&I · 0 PII",
+      meta: "24.3% Churn · 5.5% Switch",
+      col: T.navy,
+      tint: T.navyTint,
+    },
+    {
+      tag: "RDD SWITCH JUMP",
+      val: `+${jumpAt0.toFixed(2)} pp`,
+      sub: "Organic Carrier Switch",
+      meta: "Paper A CCT: +5.57 pp (Jul 1)",
+      col: T.vermilion,
+      tint: T.vermilionTint,
+    },
+    {
+      tag: "RIDER INERTIA",
+      val: "95.2%",
+      sub: "Exact Same-ID Rider",
+      meta: "38,704 Staying Upgrades",
+      col: T.teal,
+      tint: T.tealTint,
+    },
+    {
+      tag: "CARRIERS & PLACEBO",
+      val: "411 · 56.6k",
+      sub: "WA Flows · OR CCB Ctrl",
+      meta: "11 CSVs · 158 Cols · 19.9 MB",
+      col: T.ochre,
+      tint: T.ochreTint,
+    },
+  ];
+
+  const x0 = sx(0);
+  const yL0 = sy(fitL.intercept);
+  const yR0 = sy(fitR.intercept);
+  const midJumpY = (yL0 + yR0) / 2;
+
+  const bodySvg = `
+    <!-- Panel A: Binned 2024 Washington July 1 RDD Discontinuity (x=36..732, y=148..534) -->
+    <rect x="36" y="148" width="696" height="386" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+    <text x="52" y="172" class="ptag">WA 2SHB 1534 (JULY 1, 2024 · 2.5× BOND SHOCK): ORGANIC CARRIER SWITCHING RDD</text>
+
+    <!-- Inline Legend -->
+    <g transform="translate(226, 181)">
+      <circle cx="6" cy="5" r="4.2" fill="${T.navy}" />
+      <text x="16" y="9" class="sans" font-size="11" font-weight="600" fill="${T.inkSecondary}">2024 Pre-Jul 1</text>
+      <circle cx="118" cy="5" r="4.2" fill="${T.vermilion}" />
+      <text x="128" y="9" class="sans" font-size="11" font-weight="600" fill="${T.inkSecondary}">2024 Post-Jul 1 (2.5× Bond)</text>
+      <polygon points="300,1 304,5 300,9 296,5" fill="${T.slate}" fill-opacity="0.7" />
+      <text x="310" y="9" class="sans" font-size="11" font-weight="600" fill="${T.inkMuted}">2022–23 Placebo Years</text>
+    </g>
+
+    <!-- Post-July 1 Shaded Regime -->
+    <rect x="${x0.toFixed(1)}" y="${p.top}" width="${(p.right - x0).toFixed(1)}" height="${(p.bottom - p.top).toFixed(1)}" fill="${T.vermilionTint}" fill-opacity="0.52" />
+
+    <!-- Y Gridlines -->
+    ${[0, 4, 8, 12, 16]
+      .map((yv) => {
+        const y = sy(yv);
+        return `
+          <line x1="${p.left}" y1="${y.toFixed(1)}" x2="${p.right}" y2="${y.toFixed(1)}" stroke="${yv === 0 ? T.ink : T.grid}" stroke-width="${yv === 0 ? "1.4" : "0.9"}" />
+          <text x="${p.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="mono" font-size="11" fill="${T.inkMuted}">${yv}%</text>
+        `;
+      })
+      .join("")}
+
+    <!-- X Gridlines -->
+    ${[-150, -100, -50, 0, 50, 100, 150]
+      .map((xv) => {
+        const x = sx(xv);
+        return `
+          <line x1="${x.toFixed(1)}" y1="${p.top}" x2="${x.toFixed(1)}" y2="${p.bottom}" stroke="${xv === 0 ? T.vermilion : T.grid}" stroke-width="${xv === 0 ? "2.0" : "0.8"}" ${xv === 0 ? 'stroke-dasharray="5 3"' : ""} />
+          <text x="${x.toFixed(1)}" y="${p.bottom + 18}" text-anchor="middle" class="mono" font-size="11" font-weight="${xv === 0 ? "700" : "400"}" fill="${xv === 0 ? T.vermilion : T.inkMuted}">${xv === 0 ? "Jul 1" : (xv > 0 ? `+${xv}d` : `${xv}d`)}</text>
+        `;
+      })
+      .join("")}
+
+    <!-- Local Linear Fits (2024 Left & Right) -->
+    <line x1="${sx(-150).toFixed(1)}" y1="${sy(fitL.intercept + fitL.slope * -150).toFixed(1)}" x2="${x0.toFixed(1)}" y2="${yL0.toFixed(1)}" stroke="${T.navy}" stroke-width="2.6" />
+    <line x1="${x0.toFixed(1)}" y1="${yR0.toFixed(1)}" x2="${sx(150).toFixed(1)}" y2="${sy(fitR.intercept + fitR.slope * 150).toFixed(1)}" stroke="${T.vermilion}" stroke-width="2.6" />
+
+    <!-- Discontinuity Bracket & Callout -->
+    <line x1="${(x0 + 8).toFixed(1)}" y1="${yL0.toFixed(1)}" x2="${(x0 + 8).toFixed(1)}" y2="${yR0.toFixed(1)}" stroke="${T.inkRule}" stroke-width="2" />
+    <rect x="${(x0 + 18).toFixed(1)}" y="${(p.bottom - 52).toFixed(1)}" width="184" height="38" rx="3" fill="${T.canvas}" stroke="${T.vermilion}" stroke-width="1.3" />
+    <text x="${(x0 + 27).toFixed(1)}" y="${(p.bottom - 35).toFixed(1)}" class="mono" font-size="11.5" font-weight="700" fill="${T.vermilion}">+${jumpAt0.toFixed(2)} pp Switch Jump</text>
+    <text x="${(x0 + 27).toFixed(1)}" y="${(p.bottom - 20).toFixed(1)}" class="sans" font-size="10" fill="${T.inkMuted}">Incumbent exit remains flat</text>
+
+    <!-- Data Bins -->
+    ${binDotsPlac}
+    ${binDots24}
+
+    <!-- Axes & Labels -->
+    <line x1="${p.left}" y1="${p.top}" x2="${p.left}" y2="${p.bottom}" stroke="${T.ink}" stroke-width="1.4" />
+    <line x1="${p.left}" y1="${p.bottom}" x2="${p.right}" y2="${p.bottom}" stroke="${T.ink}" stroke-width="1.4" />
+    <text x="54" y="${((p.top + p.bottom) / 2).toFixed(1)}" transform="rotate(-90 54 ${((p.top + p.bottom) / 2).toFixed(1)})" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Organic Carrier Switch Rate (%)</text>
+    <text x="${((p.left + p.right) / 2).toFixed(1)}" y="${p.bottom + 38}" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Days from July 1 Predetermined Biennial Renewal Cutoff (15-Day Bins · Excl. 4 Run-Off Books)</text>
+
+    <!-- Panel B: 2x2 Booktabs Empirical Proof Grid (x=750..1164, y=148..534) -->
+    ${kpis
+      .map((k, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = 750 + col * 212;
+        const by = 148 + row * 199;
+        return `
+          <rect x="${bx}" y="${by}" width="202" height="187" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+          <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
+          <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
+          <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="9.8" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="${k.val.length >= 10 ? "23.5" : "27.5"}" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
+          <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
+          <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.4" fill="${T.inkMuted}">${esc(k.meta)}</text>
+        `;
+      })
+      .join("")}
+  `;
+
+  return renderCoverShell({
+    kicker: "CompBond Open Data · Flagship Paper A · Zenodo DOI 10.5281/zenodo.25044367",
+    badge: "177,026 ROWS · 11 CSVs · 0 PII",
+    title: "Insurance Churn & Switching: 149K Natural Exp RDD",
+    subtitle: "Washington 2SHB 1534 (2.5× Surety Shock) Micro-Panel · 411-Carrier Switching Matrix · Oregon CCB Placebo",
+    bodySvg,
+    footerLeft: "Sources: WA Dept. of Labor & Industries (m8qx-ubtq, bzff-4fmt), Oregon CCB (g77e-6bhs) & State Recovery Funds",
+    footerRight: "compbond.com/developers · SHA-256 Verified · CC BY-SA 4.0",
+  });
+}
+
 renderToPng(
   buildVertical2Cover(),
   path.join(ROOT, "kaggle-verticals", "us-workplace-safety-wages-osha-panel", "dataset-cover.png")
@@ -613,6 +830,10 @@ renderToPng(
 renderToPng(
   buildVertical3Cover(),
   path.join(ROOT, "kaggle-verticals", "us-commercial-surety-bond-dmv-rules-2026", "dataset-cover.png")
+);
+renderToPng(
+  buildVertical4Cover(),
+  path.join(ROOT, "kaggle-verticals", "us-surety-insurance-switching-rdd-panel", "dataset-cover.png")
 );
 renderToPng(
   buildFlagshipCover(),
