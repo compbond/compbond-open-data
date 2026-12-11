@@ -1,0 +1,470 @@
+year,state_fips,state_name,units_1unit,value_1unit_kusd,avg_1unit_val_usd,total_units,total_value_kusd,source_url
+2019,01,Alabama,14705,3103068,211021.29,17748,3545271,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,02,Alaska,1147,336955,293770.71,1680,412921,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,04,Arizona,33981,9040908,266057.74,46580,10850556,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,05,Arkansas,7869,1716632,218151.23,12723,2171607,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,06,California,58575,17376935,296661.29,110197,26583348,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,08,Colorado,24756,7652182,309104.14,38633,9638045,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,09,Connecticut,2364,764976,323593.91,5854,1354391,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,10,Delaware,5573,751985,134933.61,6539,849102,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,11,District of Columbia,168,39785,236815.48,5945,680539,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,12,Florida,99831,25773822,258174.53,154302,33210471,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,13,Georgia,42939,9343379,217596.57,53823,10681578,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,15,Hawaii,2547,964399,378641.15,4093,1283822,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,16,Idaho,12978,2893095,222923.02,17716,3401488,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,17,Illinois,8745,2349803,268702.46,20524,3726457,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,18,Indiana,16308,4298385,263575.24,22309,4988366,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,19,Iowa,7877,1980909,251480.13,11870,2500495,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,20,Kansas,5089,1319253,259236.2,7961,1682921,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,21,Kentucky,7467,1712857,229390.25,11811,2135837,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,22,Louisiana,14013,2903602,207207.74,15793,3136086,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,23,Maine,3474,833466,239915.37,4760,1004740,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,24,Maryland,12053,2733697,226806.36,18491,3754023,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,25,Massachusetts,6292,2094983,332959.79,17365,3679201,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,26,Michigan,14623,3823113,261445.19,20600,4580486,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,27,Minnesota,13709,3882049,283175.21,28586,6147907,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,28,Mississippi,6164,1161662,188459.12,6952,1240886,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,29,Missouri,10955,2766152,252501.32,17460,3388568,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,30,Montana,3014,631710,209591.9,4776,855745,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,31,Nebraska,4672,1022374,218830.05,8025,1325156,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,32,Nevada,13088,2860591,218565.94,20143,3681836,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,33,New Hampshire,2746,761471,277301.89,4743,1059428,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,34,New Jersey,11526,2368948,205530.8,36505,4453654,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,35,New Mexico,4285,1042070,243190.2,5020,1121875,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,36,New York,9412,2938240,312180.2,45219,7746335,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,37,North Carolina,51642,11742608,227384.84,71307,13849671,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,38,North Dakota,1767,449484,254376.91,2495,537457,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,39,Ohio,16078,4569919,284234.3,23047,5421691,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,40,Oklahoma,10393,2274806,218878.67,12152,2482605,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,41,Oregon,11586,3127851,269968.15,22037,4447105,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,42,Pennsylvania,14878,3584647,240936.08,23539,4677483,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,43,Puerto Rico,1554,107067,68897.68,2528,139769,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,44,Rhode Island,1020,249341,244451.96,1400,280414,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,45,South Carolina,31052,7542148,242887.67,36034,8006648,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,46,South Dakota,3127,709345,226845.22,4415,836315,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,47,Tennessee,29598,6707848,226631.8,41361,7876497,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,48,Texas,129094,28232254,218695.32,209895,37413284,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,49,Utah,18191,4874793,267978.29,28779,6453593,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,50,Vermont,987,257969,261366.77,1801,351910,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,51,Virginia,21056,4668695,221727.54,32418,5793753,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,52,Virgin Islands,148,28142,190148.65,228,46608,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,53,Washington,23300,6850159,293998.24,48424,10223055,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,54,West Virginia,2551,455456,178540.18,3010,500116,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,55,Wisconsin,11298,3212687,284358.91,17480,3968450,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,56,Wyoming,1521,517654,340337.94,1708,541013,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,US,United States,862084,213271119,247390.18,1386048,280534198,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,R1,Northeast Region,52699,13854040,262890.0,141186,24607556,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,R2,Midwest Region,114248,30383471,265943.13,184772,39104266,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,R3,South Region,486168,110864305,228037.03,710304,137327976,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,R4,West Region,208969,58169303,278363.31,349786,79494400,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D1,New England Division,16883,4962205,293917.25,35923,7730084,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D2,Middle Atlantic Division,35816,8891835,248264.32,105263,16877472,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D3,East North Central Division,67052,18253906,272235.07,103960,22685449,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D4,West North Central Division,47196,12129565,257004.09,80812,16418817,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D5,South Atlantic Division,266865,63051575,236267.68,381869,77325901,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D6,East South Central Division,57934,12685435,218963.56,77872,14798493,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D7,West South Central Division,161369,35127295,217683.04,250563,45203582,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D8,Mountain Division,111814,29513004,263947.31,163355,36544149,https://www2.census.gov/econ/bps/State/st2019a.txt
+2019,D9,Pacific Division,97155,28656299,294954.44,186431,42950251,https://www2.census.gov/econ/bps/State/st2019a.txt
+2020,01,Alabama,17551,4024112,229281.07,19982,4358692,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,02,Alaska,1019,310554,304763.49,1420,381356,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,04,Arizona,42277,11316498,267675.05,60342,13798358,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,05,Arkansas,8802,1967409,223518.4,12493,2353746,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,06,California,59043,16507110,279577.77,106075,25423120,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,08,Colorado,26636,8289036,311196.73,40469,10266541,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,09,Connecticut,2512,769006,306132.96,5471,1061756,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,10,Delaware,7101,944269,132976.9,8455,1099377,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,11,District of Columbia,139,32491,233748.2,7370,886594,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,12,Florida,115250,30182836,261890.12,164074,36884176,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,13,Georgia,47982,10620135,221335.81,55827,11592571,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,15,Hawaii,2171,955776,440246.89,3164,1169770,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,16,Idaho,14969,3471574,231917.56,19130,3948590,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,17,Illinois,9237,2502874,270961.78,18058,3646298,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,18,Indiana,18979,5209930,274510.25,24919,5872298,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,19,Iowa,8633,2228464,258133.21,12623,2701682,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,20,Kansas,5975,1709731,286147.45,8211,1991033,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,21,Kentucky,8876,1930009,217441.3,11281,2142572,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,22,Louisiana,15457,3192636,206549.52,17283,3427774,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,23,Maine,4180,1042442,249388.04,5304,1194138,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,24,Maryland,12993,2992616,230325.25,17982,3853541,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,25,Massachusetts,6754,2209662,327163.46,17025,4761486,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,26,Michigan,15154,3930533,259372.64,19735,4579658,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,27,Minnesota,14707,4213115,286470.05,28148,6179311,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,28,Mississippi,7190,1383396,192405.56,7810,1428531,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,29,Missouri,13107,3312697,252742.58,19839,4021896,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,30,Montana,3318,717620,216280.89,5980,1051886,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,31,Nebraska,5745,1286223,223885.64,9483,1643788,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,32,Nevada,13706,3464558,252776.74,19716,4057456,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,33,New Hampshire,3033,851114,280617.87,4320,1059391,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,34,New Jersey,12289,2327018,189357.8,36146,4796438,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,35,New Mexico,4418,1136457,257233.36,5219,1225981,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,36,New York,9516,2947944,309788.15,37330,6406410,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,37,North Carolina,60505,13869234,229224.59,80474,16111594,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,38,North Dakota,2171,583299,268677.57,3493,726755,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,39,Ohio,18352,5337916,290862.9,29686,6418479,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,40,Oklahoma,12100,2702587,223354.3,13733,2852519,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,41,Oregon,11492,3153662,274422.38,18665,4067001,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,42,Pennsylvania,15846,3837780,242192.35,25706,5077342,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,44,Rhode Island,976,254502,260760.25,1374,298949,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,45,South Carolina,36226,8956955,247252.11,42340,9505326,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,46,South Dakota,3726,861766,231284.49,6660,1166890,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,47,Tennessee,33030,7595481,229957.04,49719,9207252,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,48,Texas,158242,35150008,222128.18,230503,42986433,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,49,Utah,22301,5943023,266491.32,31775,7287441,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,50,Vermont,1154,309290,268015.6,2077,396203,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,51,Virginia,24238,5295872,218494.6,33813,6342240,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,52,Virgin Islands,6,1082,180333.33,10,1752,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,53,Washington,23542,6846249,290810.0,43881,9488095,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,54,West Virginia,2803,532748,190063.5,3204,573944,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,55,Wisconsin,12169,3558161,292395.51,21226,4733365,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,56,Wyoming,1768,655245,370613.69,2128,703859,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,US,United States,979360,243423623,248553.77,1471141,307209904,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,R1,Northeast Region,56260,14548758,258598.61,134753,25052114,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,R2,Midwest Region,127955,34734708,271460.34,202081,43681451,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,R3,South Region,568485,131372793,231092.8,776343,155606883,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,R4,West Region,226660,62767364,276922.99,357964,82869456,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D1,New England Division,18609,5436016,292117.58,35571,8771923,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D2,Middle Atlantic Division,37651,9112742,242031.87,99182,16280191,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D3,East North Central Division,73891,20539413,277969.08,113624,25250097,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D4,West North Central Division,54064,14195295,262564.65,88457,18431354,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D5,South Atlantic Division,307237,73427154,238991.9,413539,86849363,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D6,East South Central Division,66647,14932999,224061.08,88792,17137048,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D7,West South Central Division,194601,43012640,221029.9,274012,51620472,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D8,Mountain Division,129393,34994012,270447.49,184759,42340113,https://www2.census.gov/econ/bps/State/st2020a.txt
+2020,D9,Pacific Division,97267,27773352,285537.25,173205,40529343,https://www2.census.gov/econ/bps/State/st2020a.txt
+2021,01,Alabama,17879,4323650,241828.4,22100,4816174,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,02,Alaska,1158,353576,305333.33,1552,413299,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,04,Arizona,46561,12666074,272031.83,65334,15322691,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,05,Arkansas,10563,2510146,237635.71,14198,2857616,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,06,California,65890,18779857,285018.32,119436,28724878,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,08,Colorado,30246,9850482,325678.83,56524,13743890,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,09,Connecticut,2941,1042836,354585.52,4651,1224866,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,10,Delaware,7261,1047784,144302.99,8500,1175682,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,11,District of Columbia,376,89466,237941.49,4740,625841,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,12,Florida,148735,39939407,268527.29,213494,49325935,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,13,Georgia,53419,12603896,235944.06,67223,14437233,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,15,Hawaii,2445,1071187,438113.29,3459,1396040,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,16,Idaho,16154,4213834,260853.91,21732,4949319,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,17,Illinois,10937,3208508,293362.71,19658,4272625,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,18,Indiana,22225,6692956,301145.38,29860,7583248,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,19,Iowa,9158,2552542,278722.65,13686,3182377,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,20,Kansas,6569,2208827,336250.11,9538,2592906,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,21,Kentucky,10087,2429560,240860.51,14841,2912471,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,22,Louisiana,16937,3783984,223415.24,19147,4054061,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,23,Maine,5238,1405235,268277.01,6530,1593799,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,24,Maryland,12520,3201070,255676.52,18496,4011527,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,25,Massachusetts,7231,2839909,392740.84,19853,4941794,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,26,Michigan,16760,4766835,284417.36,21732,5684341,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,27,Minnesota,16704,5145714,308052.8,33652,7726133,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,28,Mississippi,7384,1501706,203372.97,7988,1541523,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,29,Missouri,13941,3920894,281249.12,21372,4747590,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,30,Montana,3169,867672,273799.94,7272,1411199,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,31,Nebraska,6328,1542380,243738.94,10723,2016001,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,32,Nevada,16295,4476019,274686.65,23406,5293432,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,33,New Hampshire,3426,1040877,303816.99,4892,1260568,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,34,New Jersey,13913,2905710,208848.56,37094,5234056,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,35,New Mexico,5465,1413313,258611.71,7753,1622288,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,36,New York,11099,3935759,354604.83,40135,7652184,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,37,North Carolina,68636,17262614,251509.62,94874,20485854,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,38,North Dakota,2266,666882,294299.21,3600,865569,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,39,Ohio,20506,6325437,308467.62,30418,7339454,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,40,Oklahoma,13315,3313629,248864.36,14733,3454208,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,41,Oregon,13185,3748332,284287.6,21916,5128318,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,42,Pennsylvania,18764,4886551,260421.61,47894,9311131,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,43,Puerto Rico,0,0,,0,0,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,44,Rhode Island,1033,287267,278090.03,1392,328495,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,45,South Carolina,43264,10770285,248943.35,50680,11652262,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,46,South Dakota,4324,1126573,260539.55,7917,1565480,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,47,Tennessee,36986,9597497,259490.0,57484,11477551,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,48,Texas,179620,42406772,236091.59,265955,52319224,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,49,Utah,24423,7045024,288458.58,39058,9188026,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,50,Vermont,1361,385777,283451.14,2319,499725,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,51,Virginia,25118,6210452,247251.06,39388,7750202,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,52,Virgin Islands,93,22896,246193.55,168,37951,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,53,Washington,25076,7541508,300746.05,56941,12501328,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,54,West Virginia,3112,701534,225428.66,3692,778004,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,55,Wisconsin,13199,4368305,330957.27,25444,5985631,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,56,Wyoming,2158,989013,458300.74,2706,1058126,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,US,United States,1115360,295965122,265353.9,1736982,380036187,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,R1,Northeast Region,65006,18729922,288126.05,164760,32046621,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,R2,Midwest Region,142917,42525853,297556.29,227600,53561359,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,R3,South Region,655212,161693454,246780.36,917533,193675367,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,R4,West Region,252225,73015893,289487.14,427089,100752840,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D1,New England Division,21230,7001902,329811.68,39637,9849249,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D2,Middle Atlantic Division,43776,11728020,267909.81,125123,22197372,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D3,East North Central Division,83627,25362042,303275.76,127112,30865300,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D4,West North Central Division,59290,17163811,289489.14,100488,22696059,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D5,South Atlantic Division,362441,91826508,253355.74,501087,110242537,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D6,East South Central Division,72336,17852414,246798.47,102413,20747720,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D7,West South Central Division,220435,52014532,235963.13,314033,62685110,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D8,Mountain Division,144471,41521432,287403.23,223785,52588975,https://www2.census.gov/econ/bps/State/st2021a.txt
+2021,D9,Pacific Division,107754,31494461,292281.13,203304,48163865,https://www2.census.gov/econ/bps/State/st2021a.txt
+2022,01,Alabama,15961,4154464,260288.45,19499,4704424,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,02,Alaska,471,167385,355382.17,578,184587,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,04,Arizona,37288,10532726,282469.59,61531,14521662,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,05,Arkansas,9473,2546336,268799.32,14364,3010658,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,06,California,63628,18519075,291052.29,120780,29021278,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,08,Colorado,23691,8442065,356340.59,48341,12722119,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,09,Connecticut,2468,1014258,410963.53,5926,1602240,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,10,Delaware,5855,857464,146449.87,6417,912871,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,11,District of Columbia,409,102757,251239.61,7705,1030826,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,12,Florida,132959,40267682,302857.89,209961,51250406,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,13,Georgia,47026,12139618,258146.94,77542,16035638,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,15,Hawaii,2033,1027636,505477.62,4303,1787928,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,16,Idaho,11912,3628011,304567.75,18706,4698614,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,17,Illinois,9765,3082322,315649.97,20549,4750112,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,18,Indiana,18728,6059998,323579.56,28245,7196040,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,19,Iowa,7624,2341202,307083.16,12704,3164184,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,20,Kansas,5567,1900614,341407.22,9560,2493530,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,21,Kentucky,8783,2246466,255774.34,15078,3323639,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,22,Louisiana,13557,3383744,249593.86,15544,3630532,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,23,Maine,4907,1362318,277627.47,7094,1667712,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,24,Maryland,10117,2852446,281945.83,22860,4612448,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,25,Massachusetts,6232,2712193,435204.27,16830,5228436,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,26,Michigan,14809,4676727,315803.03,21780,5872705,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,27,Minnesota,13483,4446521,329787.21,31126,7550343,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,28,Mississippi,7001,1382349,197450.22,7568,1418595,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,29,Missouri,11598,3547300,305854.46,20901,4836261,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,30,Montana,3190,848775,266073.67,6460,1277854,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,31,Nebraska,5073,1332834,262730.93,11115,1870788,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,32,Nevada,12419,3552343,286040.99,20031,4413169,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,33,New Hampshire,3129,1102148,352236.5,4783,1378225,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,34,New Jersey,13185,2882444,218615.4,36906,6132560,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,35,New Mexico,7155,1625529,227187.84,8633,1781038,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,36,New York,11174,4299946,384817.08,53360,11122728,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,37,North Carolina,65183,18093711,277583.28,94118,21997075,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,38,North Dakota,1961,633938,323272.82,3440,840030,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,39,Ohio,17350,6069499,349827.03,30843,7584632,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,40,Oklahoma,10926,3014001,275855.85,13876,3398687,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,41,Oregon,10312,3244253,314609.48,20321,4573358,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,42,Pennsylvania,18150,5237550,288570.25,28149,6617323,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,44,Rhode Island,960,328614,342306.25,1372,387827,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,45,South Carolina,37906,10939825,288604.05,46038,11914790,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,46,South Dakota,3917,1103085,281614.76,9421,1826712,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,47,Tennessee,33211,9278273,279373.49,52637,11785841,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,48,Texas,154793,39805729,257154.58,263007,52816047,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,49,Utah,19132,6019509,314630.41,31749,7992545,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,50,Vermont,1326,398301,300377.83,2403,548783,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,51,Virginia,21130,5772969,273211.97,39701,7994252,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,53,Washington,20400,6978719,342094.07,49030,11224808,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,54,West Virginia,2947,705905,239533.42,3406,760589,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,55,Wisconsin,11652,4272184,366648.13,21072,5855631,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,56,Wyoming,1925,1021735,530771.43,3005,1124087,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,US,United States,973851,281955496,289526.32,1680368,384447171,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,R1,Northeast Region,61531,19337773,314276.92,156823,34685838,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,R2,Midwest Region,121527,39466222,324752.71,220756,53840966,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,R3,South Region,577237,157543740,272927.31,909321,200597318,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,R4,West Region,213556,65607761,307215.72,393468,95323049,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D1,New England Division,19022,6917833,363675.38,38408,10813225,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D2,Middle Atlantic Division,42509,12419940,292172.01,118415,23872613,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D3,East North Central Division,72304,24160729,334154.8,122489,31259118,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D4,West North Central Division,49223,15305493,310941.9,98267,22581848,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D5,South Atlantic Division,323532,91732378,283534.17,507748,116508896,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D6,East South Central Division,64956,17061552,262663.22,94782,21232499,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D7,West South Central Division,188749,48749810,258278.51,306791,62855923,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D8,Mountain Division,116712,35670693,305630.04,198456,48531089,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,D9,Pacific Division,96844,29937068,309126.72,195012,46791960,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,72,Puerto Rico,3754,506472827,134915510.66,3999,559089380,https://www2.census.gov/econ/bps/State/st2022a.txt
+2022,78,Virgin Islands,66,28307,428893.94,202,59571,https://www2.census.gov/econ/bps/State/st2022a.txt
+2023,01,Alabama,16298,4460009,273653.76,20337,5083712,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,02,Alaska,599,214342,357833.06,937,261883,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,04,Arizona,34429,9959478,289275.84,58433,13564179,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,05,Arkansas,9360,2383914,254691.67,12842,2836591,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,06,California,58534,17917089,306097.12,111760,27863350,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,08,Colorado,19641,7459002,379766.92,39404,11043996,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,09,Connecticut,2050,911392,444581.46,6272,1466954,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,10,Delaware,4684,705623,150645.39,5765,827731,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,11,District of Columbia,166,45959,276861.45,3020,427866,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,12,Florida,125773,38625809,307107.32,193788,50736444,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,13,Georgia,44405,11954728,269220.31,63621,14674938,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,15,Hawaii,2360,1151618,487973.73,3791,1605902,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,16,Idaho,12081,3497517,289505.59,17919,4424424,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,17,Illinois,9554,3238697,338988.59,16863,4520937,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,18,Indiana,17046,5961199,349712.48,27055,7695489,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,19,Iowa,7421,2480106,334201.05,11230,3111469,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,20,Kansas,4927,1720550,349208.44,9504,2456828,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,21,Kentucky,7826,2099641,268290.44,15415,3013488,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,22,Louisiana,11243,2789851,248141.15,14247,3238266,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,23,Maine,4540,1381322,304255.95,6183,1610120,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,24,Maryland,10490,2932201,279523.45,18453,4284274,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,25,Massachusetts,5075,2379576,468881.97,13214,4417179,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,26,Michigan,14413,4483976,311106.36,20592,5650533,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,27,Minnesota,12770,4321115,338380.19,25667,6694211,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,28,Mississippi,7145,1421445,198942.62,7700,1479435,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,29,Missouri,11022,3496122,317194.88,16781,4266912,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,30,Montana,2274,753052,331157.43,4307,1035245,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,31,Nebraska,4666,1223512,262218.6,8877,1700154,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,32,Nevada,13039,3878726,297471.13,18451,4686925,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,33,New Hampshire,2969,1073058,361420.68,4555,1380278,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,34,New Jersey,13228,2899625,219203.58,32840,5160513,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,35,New Mexico,6835,2292818,335452.52,8511,2502794,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,36,New York,9677,3882284,401186.73,48807,10193082,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,37,North Carolina,65860,18308948,277998.0,98853,22741507,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,38,North Dakota,1499,501369,334468.98,2618,689432,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,39,Ohio,16009,5561664,347408.58,27318,6965045,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,40,Oklahoma,10325,2853969,276413.46,13405,3216379,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,41,Oregon,9797,3346448,341578.85,17697,4646106,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,42,Pennsylvania,15912,4805012,301974.11,25320,6022798,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,44,Rhode Island,709,230171,324641.75,1169,282481,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,45,South Carolina,37163,10665165,286983.42,42474,11281836,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,46,South Dakota,3252,957893,294555.04,7072,1455585,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,47,Tennessee,31293,9182026,293421.08,47463,11508090,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,48,Texas,149860,40691996,271533.4,232373,50827100,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,49,Utah,14913,5032660,337467.98,25361,6987141,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,50,Vermont,1303,416122,319356.87,2456,573228,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,51,Virginia,21321,5805965,272312.04,36096,7433784,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,53,Washington,18056,6551333,362834.13,37097,9517761,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,54,West Virginia,3278,713465,217652.53,4014,760510,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,55,Wisconsin,11465,4311030,376016.57,21494,5972877,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,56,Wyoming,1418,540480,381156.56,1681,575289,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,US,United States,919973,274471070,298346.88,1511102,365373043,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,R1,Northeast Region,55463,17978564,324154.19,140816,31106636,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,R2,Midwest Region,114044,38257232,335460.28,195071,51179468,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,R3,South Region,556490,155640712,279682.86,829866,194371945,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,R4,West Region,193976,62594562,322692.3,345349,88714994,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D1,New England Division,16646,6391643,383974.71,33849,9730241,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D2,Middle Atlantic Division,38817,11586921,298501.2,106967,21376395,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D3,East North Central Division,68487,23556566,343956.75,113322,30804880,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D4,West North Central Division,45557,14700666,322687.31,81749,20374588,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D5,South Atlantic Division,313140,89757863,286638.13,466084,113168887,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D6,East South Central Division,62562,17163120,274337.78,90915,21084723,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D7,West South Central Division,180788,48719729,269485.41,272867,60118335,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D8,Mountain Division,104630,33413732,319351.35,174067,44819992,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,D9,Pacific Division,89346,29180830,326604.77,171282,43895002,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,72,Puerto Rico,2941,433561,147419.59,3316,589437,https://www2.census.gov/econ/bps/State/st2023a.txt
+2023,78,Virgin Islands,207,50487,243898.55,354,96124,https://www2.census.gov/econ/bps/State/st2023a.txt
+2024,01,Alabama,17423,4858585,278860.41,20725,5395888,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,02,Alaska,446,164838,369591.93,1032,260276,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,04,Arizona,41944,12366376,294830.63,59616,14745213,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,05,Arkansas,9819,2694390,274405.74,13684,3247191,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,06,California,61143,19271917,315194.17,101545,26797563,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,08,Colorado,20434,8685654,425058.92,32185,11145855,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,09,Connecticut,2129,964834,453186.47,5926,1496278,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,10,Delaware,6236,894168,143388.07,7141,1043341,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,11,District of Columbia,146,41892,286931.51,1737,270243,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,12,Florida,123359,39028721,316383.25,173326,49352874,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,13,Georgia,48243,13307067,275834.15,68367,16197657,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,15,Hawaii,2444,1248556,510865.79,3879,1712305,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,16,Idaho,14821,4208155,283931.92,17630,4640721,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,17,Illinois,10326,3657431,354196.3,20326,5781386,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,18,Indiana,20082,6951719,346166.67,26633,8133072,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,19,Iowa,7780,2671858,343426.48,12544,3397603,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,20,Kansas,5565,2008035,360832.88,9063,2578461,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,21,Kentucky,8919,2457770,275565.65,16264,3401306,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,22,Louisiana,12120,3043103,251081.11,14310,3404288,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,23,Maine,4650,1464316,314906.67,6034,1679555,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,24,Maryland,10885,3274820,300856.22,16823,4612510,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,25,Massachusetts,5626,2701089,480108.25,14338,5137891,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,26,Michigan,15045,4956353,329435.23,21750,6311325,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,27,Minnesota,13420,4854113,361707.38,20913,6357412,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,28,Mississippi,7518,1488032,197929.24,7883,1528260,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,29,Missouri,11528,3851547,334103.66,18464,4813947,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,30,Montana,3036,992899,327041.83,5367,1353408,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,31,Nebraska,5655,1671126,295513.0,10479,2105711,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,32,Nevada,15485,4299629,277664.13,19994,4977034,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,33,New Hampshire,2904,1130382,389250.0,4965,1492636,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,34,New Jersey,14807,3360968,226985.07,34932,5941453,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,35,New Mexico,6488,1553449,239434.19,7572,1684367,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,36,New York,10453,4248194,406409.07,46549,10213022,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,37,North Carolina,70047,20326113,290178.21,95163,24305392,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,38,North Dakota,1651,567843,343938.82,2319,678252,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,39,Ohio,17791,6521023,366534.93,31411,8217305,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,40,Oklahoma,10928,3028268,277110.91,13669,3401976,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,41,Oregon,9810,3444612,351132.72,14621,4277615,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,42,Pennsylvania,16348,5352419,327405.13,24810,6449758,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,44,Rhode Island,825,274117,332263.03,1757,386626,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,45,South Carolina,40558,12576627,310089.92,47072,13419498,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,46,South Dakota,3257,1016061,311962.24,6017,1412302,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,47,Tennessee,32660,9680175,296392.38,44863,11297417,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,48,Texas,158121,46062625,291312.51,225756,54921024,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,49,Utah,17674,6194639,350494.46,23902,7421014,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,50,Vermont,1404,468031,333355.41,2654,674722,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,51,Virginia,22796,6334456,277875.77,34059,7568216,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,53,Washington,19136,7179758,375196.38,37778,10381973,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,54,West Virginia,3515,798795,227253.2,4192,924113,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,55,Wisconsin,12879,5165407,401072.06,23826,6852539,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,56,Wyoming,1632,750593,459922.18,2135,818607,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,US,United States,981911,304113545,309716.0,1478000,384618396,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,R1,Northeast Region,59146,19964348,337543.5,141965,33471941,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,R2,Midwest Region,124979,43892515,351199.12,203745,56639314,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,R3,South Region,583293,169895607,291269.75,805034,204291192,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,R4,West Region,214493,70361075,328034.36,327256,90215949,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D1,New England Division,17538,7002768,399291.14,35674,10867710,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D2,Middle Atlantic Division,41608,12961580,311516.54,106291,22604231,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D3,East North Central Division,76123,27251933,357998.67,123946,35295627,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D4,West North Central Division,48856,16640582,340604.67,79799,21343687,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D5,South Atlantic Division,325785,96582660,296461.35,447880,117693843,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D6,East South Central Division,66520,18484561,277879.75,89735,21622870,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D7,West South Central Division,190988,54828386,287077.65,267419,64974479,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D8,Mountain Division,121514,39051394,321373.62,168401,46786217,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,D9,Pacific Division,92979,31309681,336739.27,158855,43429732,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,72,Puerto Rico,2996,351915,117461.62,3642,519144,https://www2.census.gov/econ/bps/State/st2024a.txt
+2024,78,Virgin Islands,153,54441,355823.53,406,127796,https://www2.census.gov/econ/bps/State/st2024a.txt
+2025,01,Alabama,15402,4547092,295227.37,19061,5102284,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,02,Alaska,573,214651,374609.08,848,266029,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,04,Arizona,33371,10354124,310273.11,51532,13411884,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,05,Arkansas,10298,2953067,286761.22,15492,3704531,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,06,California,57739,18455202,319631.48,103856,26504046,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,08,Colorado,17406,7653309,439693.73,33754,10719656,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,09,Connecticut,2080,950687,457061.06,7273,1974565,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,10,Delaware,5422,732108,135025.45,6468,865312,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,11,District of Columbia,181,53250,294198.9,1591,288582,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,12,Florida,111173,37010885,332912.53,178297,49687245,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,13,Georgia,44351,13204655,297730.72,61196,15756244,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,15,Hawaii,2420,1038052,428947.11,3708,1377580,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,16,Idaho,14112,4242918,300660.29,17944,4815584,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,17,Illinois,10821,3924418,362666.85,18551,5806896,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,18,Indiana,19877,7272703,365885.34,29076,8792236,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,19,Iowa,7326,2669012,364320.5,13664,3701686,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,20,Kansas,6121,2138873,349431.96,10299,2810162,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,21,Kentucky,8817,2407109,273007.71,14940,3244140,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,22,Louisiana,11199,2974239,265580.77,14203,3249523,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,23,Maine,4764,1558029,327042.19,6979,1998098,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,24,Maryland,9345,2751338,294418.19,13358,3593286,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,25,Massachusetts,5018,2507094,499620.17,12477,4308370,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,26,Michigan,15566,5294418,340127.07,23075,6590075,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,27,Minnesota,12886,4807806,373103.06,20947,6263330,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,28,Mississippi,7318,1535084,209768.24,8405,1648104,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,29,Missouri,11374,4058342,356808.69,17474,5009814,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,30,Montana,2675,817767,305707.29,5258,1251313,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,31,Nebraska,5561,1498106,269395.07,10596,2110128,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,32,Nevada,12190,3350851,274885.23,18540,4245975,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,33,New Hampshire,3279,1296819,395492.22,5030,1652729,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,34,New Jersey,12820,3471089,270755.77,27661,5418303,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,35,New Mexico,6296,1452000,230622.62,7747,1628363,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,36,New York,11499,4824353,419545.44,38667,9487243,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,37,North Carolina,65303,20003718,306321.58,86167,23245472,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,38,North Dakota,1761,614366,348873.37,2440,716699,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,39,Ohio,17327,6540126,377452.88,33640,8558097,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,40,Oklahoma,11581,3180474,274628.62,15513,3657012,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,41,Oregon,9215,3183398,345458.27,14839,4129762,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,42,Pennsylvania,15812,5266165,333048.63,25709,6543240,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,44,Rhode Island,730,271159,371450.68,1738,398257,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,45,South Carolina,39897,12713856,318666.97,45862,13572315,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,46,South Dakota,3296,1104952,335240.29,5305,1406122,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,47,Tennessee,32068,10046373,313283.43,43374,11807821,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,48,Texas,140579,40969108,291431.21,210217,51729513,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,49,Utah,16774,6294222,375236.8,26775,8309462,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,50,Vermont,1287,454251,352953.38,2294,717706,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,51,Virginia,20458,5954421,291055.87,33094,7662643,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,53,Washington,17780,6802991,382620.42,34913,9818674,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,54,West Virginia,3618,815552,225415.15,3962,853453,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,55,Wisconsin,13405,5609893,418492.58,25569,7816845,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,56,Wyoming,1732,706770,408065.82,2238,824108,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,US,United States,911903,292551243,320813.99,1431616,379050517,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,R1,Northeast Region,57289,20599648,359574.23,127828,32498512,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,R2,Midwest Region,125321,45533014,363331.08,210636,59582090,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,R3,South Region,537010,161852328,301395.37,771200,199667478,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,R4,West Region,192283,64566253,335787.63,321952,87302437,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D1,New England Division,17158,7038040,410190.0,35791,11049724,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D2,Middle Atlantic Division,40131,13561608,337933.47,92037,21448788,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D3,East North Central Division,76996,28641558,371987.61,129911,37564150,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D4,West North Central Division,48325,16891456,349538.67,80725,22017940,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D5,South Atlantic Division,299748,93239783,311060.57,429995,115524550,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D6,East South Central Division,63605,18535658,291418.25,85780,21802350,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D7,West South Central Division,173657,50076887,288366.65,255425,62340578,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D8,Mountain Division,104556,34871960,333524.24,163788,45206345,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,D9,Pacific Division,87727,29694293,338485.22,158164,42096092,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,60,American Samoa,3,0,0.0,326,0,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,72,Puerto Rico,3089,457033,147955.0,3407,532948,https://www2.census.gov/econ/bps/State/st2025a.txt
+2025,78,Virgin Islands,32,10146,317062.5,65,19261,https://www2.census.gov/econ/bps/State/st2025a.txt

@@ -823,6 +823,191 @@ function buildVertical4Cover() {
   });
 }
 
+function buildVertical5Cover() {
+  const pkg = path.join(ROOT, "kaggle-verticals", "us-construction-labor-border-county-panel");
+  const cbp = readCsv(path.join(pkg, "census_cbp_longitudinal_2010_2023.csv"));
+  const nes = readCsv(path.join(pkg, "census_nes_nonemployers_2019_2024.csv"));
+  const hpi = readCsv(path.join(pkg, "fhfa_state_hpi_quarterly_2000_2026.csv"));
+
+  // Live 2023 Construction (NAICS 23) Partnership/LLC share across 50 states
+  const tot23 = {};
+  const p23 = {};
+  for (const r of cbp) {
+    if (r.year === "2023" && r.naics === "23" && r.state_code !== "DC") {
+      if (r.lfo === "-") tot23[r.state_code] = Number(r.estabs_total);
+      else if (r.lfo === "P") p23[r.state_code] = Number(r.estabs_total);
+    }
+  }
+  const shares = Object.keys(tot23).map((st) => ({
+    st,
+    pct: (100 * (p23[st] || 0)) / tot23[st],
+  }));
+  shares.sort((a, b) => a.pct - b.pct);
+  const sumP = Object.values(p23).reduce((a, b) => a + b, 0);
+  const sumT = Object.values(tot23).reduce((a, b) => a + b, 0);
+  const usWeighted = (100 * sumP) / sumT;
+
+  const inst = readCsv(path.join(pkg, "surety_institutional_controls_50states.csv"));
+  const stateNames = Object.fromEntries(inst.map((r) => [r.state_code, r.state_name]));
+  stateNames.CA = "California ($100k LLC Bond)";
+  const top3 = shares.slice(-3).reverse();
+  const bot3 = shares.slice(0, 3);
+  const bars = [
+    ...top3.map((x) => ({ label: `${x.st} · ${stateNames[x.st] || x.st}`, pct: x.pct, kind: "high" })),
+    { label: "US · 50-State Weighted Avg", pct: usWeighted, kind: "bench" },
+    ...bot3
+      .slice()
+      .reverse()
+      .map((x) => ({ label: `${x.st} · ${stateNames[x.st] || x.st}`, pct: x.pct, kind: x.st === "CA" ? "ca" : "low" })),
+  ];
+
+  // Live 1099 nonemployer stats
+  let nes19 = 0, nes24 = 0, rcpt24 = 0;
+  for (const r of nes) {
+    if (r.naics === "23" && r.lfo === "-" && r.nonemp_estabs) {
+      if (r.year === "2019") nes19 += Number(r.nonemp_estabs);
+      if (r.year === "2024") {
+        nes24 += Number(r.nonemp_estabs);
+        rcpt24 += Number(r.nonemp_receipts_1000usd);
+      }
+    }
+  }
+  const nesGrowth = ((nes24 - nes19) / nes19) * 100;
+
+  // Live FHFA HPI appreciation (2000Q1 -> latest)
+  const latestQ = hpi.reduce((m, r) => (r.year_qtr > m ? r.year_qtr : m), "");
+  const h00 = {}, hLat = {};
+  for (const r of hpi) {
+    if (r.year_qtr === "2000Q1") h00[r.state_code] = Number(r.hpi_all_trans);
+    if (r.year_qtr === latestQ) hLat[r.state_code] = Number(r.hpi_all_trans);
+  }
+  const hGrowths = Object.keys(hLat).filter((s) => h00[s]).map((s) => ((hLat[s] / h00[s]) - 1) * 100);
+  const meanHpi = hGrowths.reduce((a, b) => a + b, 0) / hGrowths.length;
+
+  const maxV = Math.ceil(Math.max(...bars.map((b) => b.pct)) / 4) * 4;
+  const p = { left: 256, right: 642, top: 204, bottom: 484, maxV };
+  const sx = (v) => p.left + (v / p.maxV) * (p.right - p.left);
+  const rowH = (p.bottom - p.top) / bars.length;
+
+  const kpis = [
+    {
+      tag: "BORDER-COUNTY DID",
+      val: "103 Pairs",
+      sub: "10 U.S. State Borders",
+      meta: "15,058 QCEW County Rows",
+      col: T.navy,
+      tint: T.navyTint,
+    },
+    {
+      tag: "CA $100K LLC LOCK-IN",
+      val: `${shares[0].pct.toFixed(2)}%`,
+      sub: "#1/50 Lowest LLC Share",
+      meta: `vs. ${usWeighted.toFixed(2)}% US Weighted (2023)`,
+      col: T.vermilion,
+      tint: T.vermilionTint,
+    },
+    {
+      tag: "1099 CONSTRUCTION",
+      val: `${(nes24 / 1e6).toFixed(2)}M`,
+      sub: "2024 Nonemployer Firms",
+      meta: `+${nesGrowth.toFixed(1)}% · $${(rcpt24 / 1e6).toFixed(1)}B Receipts`,
+      col: T.teal,
+      tint: T.tealTint,
+    },
+    {
+      tag: "27-YR FHFA HPI",
+      val: `+${meanHpi.toFixed(1)}%`,
+      sub: `2000 Q1–${latestQ} Mean`,
+      meta: "15 CSVs · 186 Cols · 0 PII",
+      col: T.ochre,
+      tint: T.ochreTint,
+    },
+  ];
+
+  const tickStep = maxV <= 20 ? 5 : 4;
+  const ticks = [];
+  for (let t = 0; t <= maxV; t += tickStep) ticks.push(t);
+
+  const bodySvg = `
+    <!-- Panel A: 2023 Construction Partnership/LLC Share Across States (x=36..732, y=148..534) -->
+    <rect x="36" y="148" width="696" height="386" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+    <text x="52" y="172" class="ptag">2023 CENSUS CBP CONSTRUCTION (NAICS 23) PARTNERSHIP / LLC SHARE (%)</text>
+
+    <!-- Inline Legend -->
+    <g transform="translate(310, 181)">
+      <rect x="0" y="0" width="12" height="10" fill="${T.teal}" />
+      <text x="17" y="9" class="sans" font-size="11" font-weight="600" fill="${T.inkSecondary}">Top LLC States</text>
+      <rect x="116" y="0" width="12" height="10" fill="${T.navy}" />
+      <text x="133" y="9" class="sans" font-size="11" font-weight="600" fill="${T.inkSecondary}">U.S. Weighted Mean</text>
+      <rect x="260" y="0" width="12" height="10" fill="${T.vermilion}" />
+      <text x="277" y="9" class="sans" font-size="11" font-weight="600" fill="${T.inkSecondary}">CA $100k Bond Outlier</text>
+    </g>
+
+    <!-- X Gridlines -->
+    ${ticks
+      .map((t) => {
+        const x = sx(t);
+        return `
+          <line x1="${x.toFixed(1)}" y1="${p.top}" x2="${x.toFixed(1)}" y2="${p.bottom}" stroke="${t === 0 ? T.ink : T.grid}" stroke-width="${t === 0 ? "1.4" : "0.9"}" />
+          <text x="${x.toFixed(1)}" y="${p.bottom + 18}" text-anchor="middle" class="mono" font-size="11" fill="${T.inkMuted}">${t}%</text>
+        `;
+      })
+      .join("")}
+
+    <!-- US Mean Dashed Line -->
+    <line x1="${sx(usWeighted).toFixed(1)}" y1="${p.top}" x2="${sx(usWeighted).toFixed(1)}" y2="${p.bottom}" stroke="${T.navy}" stroke-width="1.3" stroke-dasharray="4 3" />
+
+    <!-- Horizontal Bars -->
+    ${bars
+      .map((b, i) => {
+        const cy = p.top + (i + 0.5) * rowH;
+        const bw = sx(b.pct) - p.left;
+        const fill = b.kind === "ca" ? T.vermilion : b.kind === "bench" ? T.navy : b.kind === "high" ? T.teal : T.slate;
+        const isHighlight = b.kind === "ca" || b.kind === "bench";
+        return `
+          ${isHighlight ? `<rect x="44" y="${(cy - rowH / 2 + 2).toFixed(1)}" width="678" height="${(rowH - 4).toFixed(1)}" fill="${b.kind === "ca" ? T.vermilionTint : T.paper}" />` : ""}
+          <text x="${p.left - 12}" y="${(cy + 4).toFixed(1)}" text-anchor="end" class="sans" font-size="12" font-weight="${isHighlight ? "700" : "600"}" fill="${b.kind === "ca" ? T.vermilion : T.ink}">${esc(b.label)}</text>
+          <rect x="${p.left}" y="${(cy - 10).toFixed(1)}" width="${bw.toFixed(1)}" height="20" fill="${fill}" />
+          <text x="${(p.left + bw + 8).toFixed(1)}" y="${(cy + 4).toFixed(1)}" class="mono" font-size="11.5" font-weight="700" fill="${b.kind === "ca" ? T.vermilion : T.ink}">${b.pct.toFixed(2)}%${b.kind === "ca" ? " (#1 Lowest)" : ""}</text>
+        `;
+      })
+      .join("")}
+
+    <line x1="${p.left}" y1="${p.bottom}" x2="${p.right}" y2="${p.bottom}" stroke="${T.ink}" stroke-width="1.4" />
+    <text x="${((p.left + p.right) / 2).toFixed(1)}" y="${p.bottom + 38}" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="${T.inkSecondary}">Share of Paid-Employee Construction Establishments Organized as Partnership / LLC (%)</text>
+
+    <!-- Panel B: 2x2 Booktabs Empirical Proof Grid (x=750..1164, y=148..534) -->
+    ${kpis
+      .map((k, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = 750 + col * 212;
+        const by = 148 + row * 199;
+        return `
+          <rect x="${bx}" y="${by}" width="202" height="187" fill="${T.canvas}" stroke="${T.grid}" stroke-width="1.2" />
+          <rect x="${bx}" y="${by}" width="202" height="5" fill="${k.col}" />
+          <rect x="${bx + 12}" y="${by + 16}" width="178" height="22" fill="${k.tint}" />
+          <text x="${bx + 20}" y="${by + 31}" class="mono" font-size="9.8" font-weight="700" fill="${k.col}">${esc(k.tag)}</text>
+          <text x="${bx + 16}" y="${by + 96}" class="mono" font-size="${k.val.length >= 9 ? "24" : "27.5"}" font-weight="700" fill="${T.ink}">${esc(k.val)}</text>
+          <line x1="${bx + 16}" y1="${by + 118}" x2="${bx + 186}" y2="${by + 118}" stroke="${T.grid}" stroke-width="1" />
+          <text x="${bx + 16}" y="${by + 141}" class="sans" font-size="12" font-weight="700" fill="${T.inkSecondary}">${esc(k.sub)}</text>
+          <text x="${bx + 16}" y="${by + 162}" class="mono" font-size="9.4" fill="${T.inkMuted}">${esc(k.meta)}</text>
+        `;
+      })
+      .join("")}
+  `;
+
+  return renderCoverShell({
+    kicker: "CompBond Open Data · Sister Paper B · Zenodo DOI 10.5281/zenodo.25046402",
+    badge: "113,106 ROWS · 15 CSVs · 0 PII",
+    title: "US Construction, 1099 & Border-County Panel (2026)",
+    subtitle: "103 Contiguous Border-County Pairs · 14-Yr Census CBP LLC Panel · 3.04M 1099 Nonemployers · 27-Yr FHFA HPI",
+    bodySvg,
+    footerLeft: "Sources: U.S. Census (CBP, NES, BFS, BPS, Pop), BLS (QCEW, BED), FHFA HPI & 50-State Statutory Audit",
+    footerRight: "compbond.com/developers · SHA-256 Verified · CC BY-SA 4.0",
+  });
+}
+
 renderToPng(
   buildVertical2Cover(),
   path.join(ROOT, "kaggle-verticals", "us-workplace-safety-wages-osha-panel", "dataset-cover.png")
@@ -834,6 +1019,10 @@ renderToPng(
 renderToPng(
   buildVertical4Cover(),
   path.join(ROOT, "kaggle-verticals", "us-surety-insurance-switching-rdd-panel", "dataset-cover.png")
+);
+renderToPng(
+  buildVertical5Cover(),
+  path.join(ROOT, "kaggle-verticals", "us-construction-labor-border-county-panel", "dataset-cover.png")
 );
 renderToPng(
   buildFlagshipCover(),
