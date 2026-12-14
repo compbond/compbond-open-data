@@ -82,8 +82,8 @@ Organized across a transparent **four-tier epistemic provenance taxonomy**:
 from datasets import load_dataset
 
 # Load any of the 11 tables by config name
-wc = load_dataset("Hooollyshit/us-workers-comp-surety-open-data", "state_wc_2026", split="train")
-panel = load_dataset("Hooollyshit/us-workers-comp-surety-open-data", "panel_bls_qcew_2019_2026", split="train")
+wc = load_dataset("compbond/us-workers-comp-surety-open-data", "state_wc_2026", split="train")
+panel = load_dataset("compbond/us-workers-comp-surety-open-data", "panel_bls_qcew_2019_2026", split="train")
 print(wc[0])
 ```
 
