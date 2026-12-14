@@ -3,3 +3,9 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+dist/
+build/
+*.egg-info/
+packages/hf-dataset/data/
+packages/hf-dataset/CHECKSUMS.sha256
+packages/hf-dataset/datapackage.json

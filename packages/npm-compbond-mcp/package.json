@@ -1,0 +1,50 @@
+{
+  "name": "compbond-mcp",
+  "version": "1.0.1",
+  "description": "Zero-auth STDIO-to-Streamable-HTTP MCP bridge and JS/TS SDK for CompBond's US 50-state workers' comp, surety bond, BLS QCEW/SOII open datasets (CC BY 4.0) and live .gov proxies.",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "bin": {
+    "compbond-mcp": "bin/compbond-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "workers-compensation",
+    "surety-bonds",
+    "open-data",
+    "bls-qcew",
+    "insurance",
+    "compliance",
+    "compbond"
+  ],
+  "author": "Shuo Yang <editorial@compbond.com> (https://compbond.com/authors/shuoyang)",
+  "license": "MIT",
+  "homepage": "https://compbond.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/compbond/compbond-open-data.git",
+    "directory": "packages/npm-compbond-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/compbond/compbond-open-data/issues"
+  }
+}
