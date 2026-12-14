@@ -1,0 +1,67 @@
+site_name: CompBond Open Data & MCP Documentation
+site_description: FAIR-compliant US Workers' Compensation, Commercial Surety Bond, BLS QCEW/SOII & Oregon DCBS open datasets (CC BY 4.0), Python SDK (compbond-data), and zero-auth MCP server (compbond-mcp).
+site_author: Shuo Yang & CompBond Research Desk (Prepflora Ltd)
+site_url: https://compbond-open-data.readthedocs.io/
+repo_name: compbond/compbond-open-data
+repo_url: https://github.com/compbond/compbond-open-data
+edit_uri: edit/main/docs/
+
+exclude_docs: |
+  github-actions-validate.yml
+  requirements.txt
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - toc:
+      permalink: true
+
+nav:
+  - Overview: index.md
+  - Datasets & Schema: datasets.md
+  - Python SDK (compbond-data): python-sdk.md
+  - MCP Server & Live APIs: mcp-and-apis.md
+  - Working Papers & Citation: working-papers.md
+  - Governance & Licensing: governance.md
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://compbond.com/open-data
+      name: CompBond Open Data Portal
+    - icon: fontawesome/brands/github
+      link: https://github.com/compbond/compbond-open-data
+      name: GitHub Repository
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/compbond-data/
+      name: PyPI (compbond-data)
+    - icon: fontawesome/brands/npm
+      link: https://www.npmjs.com/package/compbond-mcp
+      name: npm (compbond-mcp)
+copyright: "Data & documentation licensed CC BY 4.0; code & SDKs licensed MIT — CompBond (Prepflora Ltd, UK Company No. 17274007)."

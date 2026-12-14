@@ -1,6 +1,10 @@
 # CompBond Open Data — 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Datasets
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24745495.svg)](https://doi.org/10.5281/zenodo.24745495)
+[![Zenodo Community](https://img.shields.io/badge/Zenodo-Community%20(6%20DOIs)-1682D4.svg)](https://zenodo.org/communities/compbond)
+[![PyPI](https://img.shields.io/badge/PyPI-compbond--data-3775A9.svg)](https://pypi.org/project/compbond-data/)
+[![npm](https://img.shields.io/badge/npm-compbond--mcp-CB3837.svg)](https://www.npmjs.com/package/compbond-mcp)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Datasets-FFD21E.svg)](https://huggingface.co/datasets/compbond/us-workers-comp-surety-open-data)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Release](https://img.shields.io/badge/Release-v2026.12.7-0f2942.svg)](https://github.com/compbond/compbond-open-data/releases)
 [![Schema](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-blue.svg)](schemas/)
@@ -12,8 +16,9 @@ Open, FAIR-compliant **Relational** empirical datasets spanning **11 tables and 
 
 Every state and jurisdiction table includes **US Census 2-digit FIPS codes (`state_fips`)**, **ISO 3166-1 / ISO 3166-2 identifiers** (`iso_3166_2` strictly `null` on federal/UK-wide rows), and **US Census Regions & Divisions** (including District of Columbia `DC`, FIPS `"11"`, in our 51-jurisdiction panels) for direct econometric and geospatial joins with BLS, Census, ACS, NAIC, and FRED datasets. All **11 tables (22 CSV + JSON files)** enforce **100% CSV ↔ JSON column, type, null, and cell parity**, verified by our zero-dependency audit suite ([`scripts/validate_datasets.py`](scripts/validate_datasets.py)) and cryptographic manifest ([`CHECKSUMS.sha256`](CHECKSUMS.sha256)).
 
-> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.7` Version DOI: [`10.5281/zenodo.24917465`](https://doi.org/10.5281/zenodo.24917465))  
-> **Secondary Documentation Portal:** [https://compbond.com/open-data](https://compbond.com/open-data) · **Hosted Read-Only MCP:** `https://compbond.com/api/mcp` (`com.compbond/us-wc-surety`)  
+> **Permanent Archival DOI (Zenodo / DataCite):** [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Concept DOI — always resolves to latest release; `v2026.12.7` Version DOI: [`10.5281/zenodo.24917465`](https://doi.org/10.5281/zenodo.24917465)) · **Zenodo Community (6 DOIs):** [zenodo.org/communities/compbond](https://zenodo.org/communities/compbond)  
+> **Official Packages & Mirrors:** **PyPI** [`pip install compbond-data`](https://pypi.org/project/compbond-data/) · **npm** [`npx -y compbond-mcp`](https://www.npmjs.com/package/compbond-mcp) · **Hugging Face** [`compbond/us-workers-comp-surety-open-data`](https://huggingface.co/datasets/compbond/us-workers-comp-surety-open-data) · **SourceForge** [`compbond-open-data`](https://sourceforge.net/projects/compbond-open-data/) · **Kaggle** [`kaggle.com/compbond`](https://www.kaggle.com/compbond)  
+> **Secondary Documentation Portal:** [https://compbond.com/open-data](https://compbond.com/open-data) · **Hosted Read-Only MCP:** `https://compbond.com/api/mcp` (`com.compbond/us-wc-surety` · [Glama Verified](https://glama.ai/mcp/connectors/com.compbond/us-wc-surety)) · **OpenAPI 3.1:** [`/openapi.json`](https://compbond.com/openapi.json)  
 > **2026 50-State Cost Index Study:** [https://compbond.com/reports/2026-us-workers-comp-surety-index](https://compbond.com/reports/2026-us-workers-comp-surety-index)  
 > **Variable Dictionary:** [`CODEBOOK.md`](CODEBOOK.md) · **Data Descriptor:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Working Papers (3):** [`Paper 1`](papers/paper1-data-descriptor/) · [`Paper A (WA Surety IO)`](papers/paper4-surety-asymmetry/) · [`Paper B (50-State Architecture)`](papers/paper5-statutory-surety-architecture/) · **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 
