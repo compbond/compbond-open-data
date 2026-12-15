@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compbond-data"
-version = "2026.12.7"
+version = "2026.12.8"
 description = "Zero-dependency Python client for CompBond's 11 FAIR-archived CC BY 4.0 US workers' compensation, surety bond, BLS QCEW/SOII & Oregon DCBS datasets (SHA-256 verified) and live MCP API."
 readme = "README.md"
 license = { text = "MIT" }

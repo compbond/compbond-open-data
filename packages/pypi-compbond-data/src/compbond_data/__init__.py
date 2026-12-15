@@ -1,4 +1,4 @@
-"""CompBond Open Data Python Client (v2026.12.7).
+"""CompBond Open Data Python Client (v2026.12.8).
 
 Zero-dependency Python loader for CompBond's 11 FAIR-archived CC BY 4.0 US workers'
 compensation, commercial surety bond, BLS QCEW/SOII, and Oregon DCBS open datasets
@@ -7,6 +7,7 @@ with SHA-256 verification and read-only Streamable HTTP MCP helpers.
 Portal: https://compbond.com/open-data
 API & MCP Docs: https://compbond.com/developers
 Zenodo Concept DOI: https://doi.org/10.5281/zenodo.24745495
+Zenodo Version DOI (v2026.12.8): https://doi.org/10.5281/zenodo.25237271
 """
 
 from __future__ import annotations
@@ -21,12 +22,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
-__version__ = "2026.12.7"
+__version__ = "2026.12.8"
 __all__ = [
     "__version__",
     "BASE_URL",
     "MCP_URL",
     "ZENODO_CONCEPT_DOI",
+    "ZENODO_VERSION_DOI",
     "TABLES",
     "list_tables",
     "fetch_checksums",
@@ -36,11 +38,13 @@ __all__ = [
     "lookup_class_code",
     "lookup_state_wc",
     "lookup_state_bond",
+    "lookup_state_settlement",
 ]
 
 BASE_URL = "https://compbond.com/data"
 MCP_URL = "https://compbond.com/api/mcp"
 ZENODO_CONCEPT_DOI = "10.5281/zenodo.24745495"
+ZENODO_VERSION_DOI = "10.5281/zenodo.25237271"
 USER_AGENT = f"compbond-data-python/{__version__} (+https://compbond.com/open-data)"
 
 TABLES: Dict[str, Dict[str, Any]] = {
@@ -52,12 +56,12 @@ TABLES: Dict[str, Dict[str, Any]] = {
     "state-bonds-2026": {
         "rows": 50,
         "tier": "Tier 2 (Primary Statutory)",
-        "description": "50-state contractor license, auto dealer, bonded title, and notary surety bond statutory limits",
+        "description": "50-state contractor license, auto dealer, bonded title (15 non-bonded states + DC & MD § 13-109), and notary surety bond statutory limits",
     },
     "state-settlement-2026": {
         "rows": 50,
         "tier": "Tier 2 (Primary Statutory)",
-        "description": "50-state exact-cent 2026 weekly TTD/PPD caps and scheduled body-part impairment schedules",
+        "description": "50-state exact-cent 2026 weekly TTD/PPD caps, ppd_regime_type taxonomy, exact WA RCW 51.32.080 arm cap ($158,599.41) & null-safe non-scheduled states (40 cols)",
     },
     "class-codes-2026": {
         "rows": 50,
@@ -249,3 +253,8 @@ def lookup_state_wc(state: str) -> Dict[str, Any]:
 def lookup_state_bond(state: str) -> Dict[str, Any]:
     """Look up a US state's 2026 contractor, auto dealer, bonded title, and notary bond rules."""
     return call_mcp_tool("lookup_state_bond", {"state": state})
+
+
+def lookup_state_settlement(state: str) -> Dict[str, Any]:
+    """Look up a US state's 2026 exact-cent TTD/PPD caps, PPD regime, and WA arm cap via CompBond MCP."""
+    return call_mcp_tool("lookup_state_settlement", {"state": state})

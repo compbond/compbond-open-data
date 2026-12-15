@@ -46,7 +46,7 @@ compbond-data fetch oregon-dcbs-wc-rate-ranking-2024
 compbond-data mcp lookup_class_code '{"query":"5551","state":"CA"}'
 ```
 
-## Included Open Data Tables (Release `v2026.12.7`)
+## Included Open Data Tables (Release `v2026.12.8`)
 
 | Table | Rows | Provenance Tier |
 | :--- | ---: | :--- |
@@ -66,4 +66,4 @@ compbond-data mcp lookup_class_code '{"query":"5551","state":"CA"}'
 
 - **Python package code**: MIT License (`Prepflora Ltd / CompBond`).
 - **Datasets**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (underlying US federal & state government works are public domain).
-- **Citation**: Yang, S., & CompBond Research Desk. (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (v2026.12.7)*. Zenodo. https://doi.org/10.5281/zenodo.24745495
+- **Citation**: Yang, S., & CompBond Research Desk. (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (v2026.12.8)*. Zenodo. https://doi.org/10.5281/zenodo.24745495 (Version DOI: https://doi.org/10.5281/zenodo.25237271)

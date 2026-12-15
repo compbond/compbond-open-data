@@ -30,7 +30,7 @@ if (process.argv.includes("--help") || process.argv.includes("-h")) {
 }
 
 if (process.argv.includes("--version") || process.argv.includes("-v")) {
-  process.stdout.write("compbond-mcp 1.0.1\n");
+  process.stdout.write("compbond-mcp 1.0.2\n");
   process.exit(0);
 }
 

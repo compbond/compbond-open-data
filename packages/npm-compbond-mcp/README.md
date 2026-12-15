@@ -6,7 +6,8 @@ Zero-auth **STDIO-to-Streamable-HTTP MCP bridge** and lightweight JavaScript/Typ
 - **Open Data Portal (11 Tables · CC BY 4.0)**: [https://compbond.com/open-data](https://compbond.com/open-data)
 - **Hosted Streamable HTTP Endpoint**: `https://compbond.com/api/mcp` (Zero Auth)
 - **Official MCP Registry ID**: `com.compbond/us-wc-surety`
-- **Zenodo Concept DOI**: [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495)
+- **Open Data Release**: `v2026.12.8` (11 tables · 1,075 rows · SHA-256 verified)
+- **Zenodo Concept DOI**: [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Version `v2026.12.8`: [`10.5281/zenodo.25237271`](https://doi.org/10.5281/zenodo.25237271))
 
 ## Quick Start — Claude Desktop / Cursor / Windsurf
 

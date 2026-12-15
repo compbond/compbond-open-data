@@ -1,6 +1,6 @@
 {
   "name": "compbond-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-auth STDIO-to-Streamable-HTTP MCP bridge and JS/TS SDK for CompBond's US 50-state workers' comp, surety bond, BLS QCEW/SOII open datasets (CC BY 4.0) and live .gov proxies.",
   "type": "module",
   "main": "./index.mjs",

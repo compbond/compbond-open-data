@@ -9,6 +9,8 @@
 export const COMPBOND_MCP_URL = "https://compbond.com/api/mcp";
 export const COMPBOND_DATA_BASE_URL = "https://compbond.com/data";
 export const COMPBOND_ZENODO_DOI = "10.5281/zenodo.24745495";
+export const COMPBOND_ZENODO_VERSION_DOI = "10.5281/zenodo.25237271";
+export const COMPBOND_DATA_RELEASE = "v2026.12.8";
 
 export const OPEN_DATA_TABLES = [
   "state-wc-2026",
@@ -24,7 +26,7 @@ export const OPEN_DATA_TABLES = [
   "compliance-enforcement-2026",
 ];
 
-const USER_AGENT = "compbond-mcp/1.0.0 (+https://compbond.com/developers)";
+const USER_AGENT = "compbond-mcp/1.0.2 (+https://compbond.com/developers)";
 
 /**
  * Forward a raw JSON-RPC 2.0 payload to CompBond's Streamable HTTP MCP server.

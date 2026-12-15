@@ -46,14 +46,14 @@ configs:
     data_files: "data/compliance-enforcement-2026.csv"
 ---
 
-# CompBond 2026 US Workers' Compensation, Commercial Surety Bond, BLS QCEW/SOII & Oregon DCBS Open Datasets (`v2026.12.7`)
+# CompBond 2026 US Workers' Compensation, Commercial Surety Bond, BLS QCEW/SOII & Oregon DCBS Open Datasets (`v2026.12.8`)
 
 **FAIR-compliant, SHA-256 verified relational empirical dataset suite** comprising **11 tables and 1,075 observations** across all 50 U.S. states (plus District of Columbia in federal wage & Oregon DCBS panels), standardized with U.S. Census 2-digit FIPS codes, ISO 3166-1/2 identifiers, Draft 2020-12 JSON Schemas, and Frictionless Data Package v2 metadata (`CompBond Schema 2.3.0`).
 
 - **Official Open Data Portal**: [https://compbond.com/open-data](https://compbond.com/open-data)
 - **Working Papers & Empirical Research**: [https://compbond.com/research](https://compbond.com/research)
 - **Live Zero-Auth REST & MCP API**: [https://compbond.com/developers](https://compbond.com/developers) (`https://compbond.com/api/mcp`)
-- **Zenodo Concept DOI (Permanent Archive)**: [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Version `v2026.12.7`: [`10.5281/zenodo.24917465`](https://doi.org/10.5281/zenodo.24917465))
+- **Zenodo Concept DOI (Permanent Archive)**: [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) (Version `v2026.12.8`: [`10.5281/zenodo.25237271`](https://doi.org/10.5281/zenodo.25237271))
 - **GitHub Replication Repository**: [https://github.com/compbond/compbond-open-data](https://github.com/compbond/compbond-open-data)
 - **Python Client (PyPI)**: `pip install compbond-data`
 - **MCP Bridge (npm)**: `npx -y compbond-mcp`
@@ -104,7 +104,7 @@ print(wc[0])
   title        = {CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS \& Oregon DCBS Open Datasets},
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v2026.12.7},
+  version      = {v2026.12.8},
   doi          = {10.5281/zenodo.24745495},
   url          = {https://compbond.com/open-data}
 }
