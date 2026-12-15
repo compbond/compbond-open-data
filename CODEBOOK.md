@@ -1,7 +1,7 @@
-# Variable Codebook — CompBond US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (`v2026.12.7`)
+# Variable Codebook — CompBond US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets (`v2026.12.8`)
 
-- **Release Version**: `2026.12.7` (Schema `2.3.0`)
-- **Verification Cutoff**: `2026-12-06`
+- **Release Version**: `2026.12.8` (Schema `2.3.0`)
+- **Verification Cutoff**: `2026-12-15`
 - **Corpus Size**: **11 harmonized relational tables · 1075 observations · 22 SHA-256 verified files (CSV + JSON)**
 - **Tabular Form**: **Harmonized Relational** — atomic scalar primary keys, foreign keys, numeric bounds, dates, and boolean flags (`string`, `integer`, `number`, `boolean`, `null`) with 100% column-name, column-order, row-count, and cell-value parity between `.csv` and `.json` files. Semicolon-delimited narrative text columns (`included_roles`, `mapped_compbond_class_codes`) are preserved for convenience, while the many-to-many NAICS-to-class-code mapping is atomically normalized into Table 11 (`naics-class-code-bridge-2026`).
 - **Cross-Table Join Keys**: All 50-state tables (`state-wc-2026`, `state-bonds-2026`, `state-settlement-2026`, `bls-saww-2026`) and 51-jurisdiction tables (`panel-bls-qcew-2019-2026`, `oregon-dcbs-wc-rate-ranking-2024`, including District of Columbia `DC`, FIPS `"11"`) share identical `state_code` (USPS 2-letter), `state_fips` (US Census 2-digit zero-padded string, `"01"`–`"56"`), `iso_3166_2` (`"US-AL"`–`"US-WY"`), `census_region`, and `census_division` columns. Multi-jurisdiction tables (`federal-and-intl-statutes-2026`, `compliance-enforcement-2026`) standardize on `iso_3166_1` (`"US"`, `"GB"`) and strictly nullable subdivision codes (`iso_3166_2 = null` for federal/UK-wide rows).
@@ -103,9 +103,9 @@ All 50 US states' workers' compensation rating bureau jurisdictions, statutory c
 
 ---
 
-## Table 4: `state-settlement-2026.{csv,json}` (50 rows · 37 columns · Tier 2)
+## Table 4: `state-settlement-2026.{csv,json}` (50 rows · 40 columns · Tier 2)
 
-Active 2026 statutory workers' compensation weekly TTD and PPD benefit ceilings (both rounded integer and exact published cent precision), wage-base classification, monthly-statute conversion flags, waiting periods, scheduled loss-of-use body-part weeks, exact-cent derived scheduled maximums, statutory notice/filing deadlines, and attorney fee caps across all 50 states.
+Active 2026 statutory workers' compensation weekly TTD and PPD benefit ceilings (both rounded integer and exact published cent precision), wage-base classification, monthly-statute conversion flags, waiting periods, explicit PPD regime taxonomy (`ppd_regime_type`), exact statutory arm caps (`statutory_arm_cap_usd`), nullable scheduled loss-of-use body-part weeks and exact-cent derived scheduled maximums (strictly `null` across all 14 non-scheduled-weeks jurisdictions), per-state `provenance_notes`, statutory notice/filing deadlines, and attorney fee caps across all 50 states.
 
 | Column | Type | Units / Format | Provenance Tier | Constraints / Coding Notes |
 | --- | --- | --- | --- | --- |
@@ -117,10 +117,12 @@ Active 2026 statutory workers' compensation weekly TTD and PPD benefit ceilings 
 | `max_weekly_ttd_usd`, `max_weekly_ttd_exact_usd` | `integer` / `number` | USD / week | `statutory_exact` | Rounded whole-dollar and exact published cent-precision weekly TTD ceilings (`$654.63` MS to `$2,431.00` IA; median `$1,305.25`; `|exact - int| <= $0.50`). |
 | `max_weekly_ppd_usd`, `max_weekly_ppd_exact_usd` | `integer` / `number` | USD / week | `statutory_exact` | Rounded whole-dollar and exact published cent-precision weekly PPD ceilings (`<= TTD`). |
 | `waiting_period_days` | `integer` | Calendar days (`1`–`14`) | `statutory_exact` | Statutory initial disability waiting period before indemnity accrues. |
-| `arm_weeks`, `leg_weeks`, `hand_weeks`, `foot_weeks`, `eye_weeks`, `thumb_weeks`, `index_finger_weeks`, `hearing_both_ears_weeks` | `integer` | Statutory weeks | `statutory_exact` | Scheduled Loss of Use (SLU) full-loss week allocations for 8 canonical anatomical regions. |
-| `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, `hand_scheduled_max_usd` | `number` | USD (exact cents) | Derived statutory ceiling | Exact-cent product `round(body_part_weeks * max_weekly_ppd_exact_usd, 2)` (e.g., NY arm: `312 × $1,281.50 = $399,828.00`). |
+| `arm_weeks`, `leg_weeks`, `hand_weeks`, `foot_weeks`, `eye_weeks`, `thumb_weeks`, `index_finger_weeks`, `hearing_both_ears_weeks` | `integer \| null` | Statutory weeks or `null` | `statutory_exact` | Scheduled Loss of Use (SLU) full-loss week allocations for 8 canonical anatomical regions across **36 scheduled-weeks states**; strictly **`null`** (`""` in CSV) across all **14 non-scheduled-weeks jurisdictions** (`WA, CA, FL, TX, WY, ND, AK, KY, MN, MT, NV, OR, TN, WV`). |
+| `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, `hand_scheduled_max_usd` | `number \| null` | USD (exact cents) or `null` | Derived statutory ceiling | Exact-cent product `round(body_part_weeks * max_weekly_ppd_exact_usd, 2)` across **36 scheduled-weeks states** (e.g., NY arm: `312 × $1,281.50 = $399,828.00`); strictly **`null`** (`""` in CSV) across all **14 non-scheduled-weeks jurisdictions**. |
+| `ppd_regime_type` | `string` | Enum (3 values) | `statutory_exact` | `"scheduled_weeks"` (36 states), `"fixed_dollar_schedule"` (1 state: `WA` under `RCW 51.32.080`), or `"wpi_impairment_rating"` (13 AMA WPI states: `AK, CA, FL, KY, MN, MT, ND, NV, OR, TN, TX, WV, WY`). |
+| `statutory_arm_cap_usd` | `number \| null` | USD (exact cents) or `null` | `statutory_exact` | Exact statutory dollar cap for 100% arm loss where codified: equals `arm_scheduled_max_usd` for all 36 `scheduled_weeks` states, exact **`158599.41`** for Washington (`RCW 51.32.080` FY 2025–2026 CPI schedule), and strictly **`null`** for all 13 `wpi_impairment_rating` states without a standalone arm cap. |
 | `impairment_system`, `notice_deadline`, `filing_limitation`, `attorney_fee_cap`, `agency_name`, `agency_url` | `string` | Statutory text / URL | `statutory_exact` | Impairment architecture enum (`Scheduled Loss of Use`, `AMA Whole Person Impairment`, `Hybrid Statutory Schedule`), statutory deadlines, fee caps, and primary `.gov` agency URL. |
-| `provenance_tier`, `last_verified_iso`, `canonical_url` | `string` | Metadata / Secondary URI | Metadata | `"statutory_exact"`, ISO date, and secondary reference URI. |
+| `provenance_tier`, `provenance_notes`, `last_verified_iso`, `canonical_url` | `string` | Metadata / Secondary URI | Metadata | `"statutory_exact"`, per-state statutory methodology/nullability note, ISO date, and secondary reference URI. |
 
 ---
 

@@ -188,7 +188,7 @@ async function handleToolCall(name, args = {}) {
       }
     }
     return {
-      source: "CompBond Open Data v2026.12.7 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
+      source: "CompBond Open Data v2026.12.8 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
       match_count: matches.length,
       state_adjustment: stateMultiplier,
       records: matches.slice(0, 8).map((r) => ({
@@ -212,7 +212,7 @@ async function handleToolCall(name, args = {}) {
     const st = ds.records.find((r) => matchState(r, args.state));
     if (!st) return { error: `State not found: ${args.state}` };
     return {
-      source: "CompBond Open Data v2026.12.7 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
+      source: "CompBond Open Data v2026.12.8 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
       markdown_url: `https://compbond.com/md/ghost-policy/${st.slug}`,
       record: st,
     };
@@ -223,7 +223,7 @@ async function handleToolCall(name, args = {}) {
     const st = ds.records.find((r) => matchState(r, args.state));
     if (!st) return { error: `State not found: ${args.state}` };
     return {
-      source: "CompBond Open Data v2026.12.7 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
+      source: "CompBond Open Data v2026.12.8 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
       markdown_urls: {
         contractor_license: `https://compbond.com/md/bonds/contractor-license/${st.slug}`,
         auto_dealer: `https://compbond.com/md/bonds/auto-dealer/${st.slug}`,
@@ -238,7 +238,7 @@ async function handleToolCall(name, args = {}) {
     const st = ds.records.find((r) => matchState(r, args.state));
     if (!st) return { error: `State not found: ${args.state}` };
     return {
-      source: "CompBond Open Data v2026.12.7 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
+      source: "CompBond Open Data v2026.12.8 (CC BY 4.0 · DOI 10.5281/zenodo.24745495)",
       markdown_url: `https://compbond.com/md/settlement-chart/${st.slug}`,
       record: st,
     };

@@ -43,8 +43,8 @@
     "fields": {
       "type": "array",
       "items": { "type": "string" },
-      "minItems": 37,
-      "maxItems": 37
+      "minItems": 40,
+      "maxItems": 40
     },
     "records": {
       "type": "array",
@@ -82,6 +82,8 @@
           "arm_scheduled_max_usd",
           "leg_scheduled_max_usd",
           "hand_scheduled_max_usd",
+          "ppd_regime_type",
+          "statutory_arm_cap_usd",
           "impairment_system",
           "notice_deadline",
           "filing_limitation",
@@ -89,6 +91,7 @@
           "agency_name",
           "agency_url",
           "provenance_tier",
+          "provenance_notes",
           "last_verified_iso",
           "canonical_url"
         ],
@@ -126,17 +129,26 @@
           "max_weekly_ppd_usd": { "type": "integer", "minimum": 150, "maximum": 4000 },
           "max_weekly_ppd_exact_usd": { "type": "number", "minimum": 150, "maximum": 4000 },
           "waiting_period_days": { "type": "integer", "minimum": 1, "maximum": 14 },
-          "arm_weeks": { "type": "integer", "minimum": 100, "maximum": 600 },
-          "leg_weeks": { "type": "integer", "minimum": 100, "maximum": 600 },
-          "hand_weeks": { "type": "integer", "minimum": 50, "maximum": 400 },
-          "foot_weeks": { "type": "integer", "minimum": 50, "maximum": 350 },
-          "eye_weeks": { "type": "integer", "minimum": 50, "maximum": 350 },
-          "thumb_weeks": { "type": "integer", "minimum": 20, "maximum": 200 },
-          "index_finger_weeks": { "type": "integer", "minimum": 15, "maximum": 100 },
-          "hearing_both_ears_weeks": { "type": "integer", "minimum": 50, "maximum": 400 },
-          "arm_scheduled_max_usd": { "type": "number", "minimum": 10000, "maximum": 2000000 },
-          "leg_scheduled_max_usd": { "type": "number", "minimum": 10000, "maximum": 2000000 },
-          "hand_scheduled_max_usd": { "type": "number", "minimum": 10000, "maximum": 1500000 },
+          "arm_weeks": { "type": ["integer", "null"], "minimum": 100, "maximum": 600 },
+          "leg_weeks": { "type": ["integer", "null"], "minimum": 100, "maximum": 600 },
+          "hand_weeks": { "type": ["integer", "null"], "minimum": 50, "maximum": 400 },
+          "foot_weeks": { "type": ["integer", "null"], "minimum": 50, "maximum": 350 },
+          "eye_weeks": { "type": ["integer", "null"], "minimum": 50, "maximum": 350 },
+          "thumb_weeks": { "type": ["integer", "null"], "minimum": 20, "maximum": 200 },
+          "index_finger_weeks": { "type": ["integer", "null"], "minimum": 15, "maximum": 100 },
+          "hearing_both_ears_weeks": { "type": ["integer", "null"], "minimum": 50, "maximum": 400 },
+          "arm_scheduled_max_usd": { "type": ["number", "null"], "minimum": 10000, "maximum": 2000000 },
+          "leg_scheduled_max_usd": { "type": ["number", "null"], "minimum": 10000, "maximum": 2000000 },
+          "hand_scheduled_max_usd": { "type": ["number", "null"], "minimum": 10000, "maximum": 1500000 },
+          "ppd_regime_type": {
+            "type": "string",
+            "enum": [
+              "scheduled_weeks",
+              "fixed_dollar_schedule",
+              "wpi_impairment_rating"
+            ]
+          },
+          "statutory_arm_cap_usd": { "type": ["number", "null"], "minimum": 10000, "maximum": 2000000 },
           "impairment_system": {
             "type": "string",
             "enum": [
@@ -151,6 +163,7 @@
           "agency_name": { "type": "string", "minLength": 3 },
           "agency_url": { "type": "string", "pattern": "^https://" },
           "provenance_tier": { "const": "statutory_exact" },
+          "provenance_notes": { "type": "string", "minLength": 10 },
           "last_verified_iso": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
           "canonical_url": { "type": "string", "pattern": "^https://compbond\\.com/settlement-chart/[a-z-]+$" }
         }

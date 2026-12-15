@@ -1,7 +1,7 @@
 {
   "dataset": "2026 50-State Official BLS QCEW Average Weekly Wage (SAWW) & Statutory TTD Cap Adequacy Ratio",
   "dataset_id": "bls-saww-2026",
-  "release_version": "2026.12.7",
+  "release_version": "2026.12.8",
   "schema_version": "2.3.0",
   "bls_period": "2026 Q2",
   "source_agency": "U.S. Bureau of Labor Statistics (QCEW Open Data API)",

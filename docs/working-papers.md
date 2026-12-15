@@ -24,7 +24,7 @@ CompBond's research program publishes open empirical studies and AEA-compliant P
   title        = {{CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS \& Oregon DCBS Open Datasets}},
   year         = {2026},
   month        = dec,
-  version      = {2026.12.7},
+  version      = {2026.12.8},
   publisher    = {Zenodo / Prepflora Ltd (CompBond)},
   doi          = {10.5281/zenodo.24745495},
   license      = {CC-BY-4.0},
@@ -34,6 +34,6 @@ CompBond's research program publishes open empirical studies and AEA-compliant P
 
 ### APA
 
-> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.7) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24745495
+> Yang, S. (ORCID: [0009-0006-5709-4716](https://orcid.org/0009-0006-5709-4716)), & CompBond Research Desk (Prepflora Ltd). (2026). *CompBond 2026 US Workers' Compensation, Surety Bond, Longitudinal BLS & Oregon DCBS Open Datasets* (Version 2026.12.8) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24745495
 
 Browse all papers and interactive figures at [compbond.com/research](https://compbond.com/research).

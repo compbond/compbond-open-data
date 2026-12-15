@@ -52,7 +52,7 @@ const oregon = await fetchOpenDataTable("oregon-dcbs-wc-rate-ranking-2024");
 | `lookup_class_code` | Look up any of 70 4-digit U.S. workers' comp class codes (50 Zenodo core + 20 extended bureau codes) or search by trade keyword with state adjustment |
 | `lookup_state_wc` | Retrieve a U.S. state's rating bureau (NCCI / Independent / Monopolistic), Oregon DCBS rank, mandate threshold, ghost policy & exemption rules |
 | `lookup_state_bond` | Retrieve 50-state statutory surety bond minimums for contractor license, auto dealer, bonded vehicle title, notary (30 states) & probate (Top 15) |
-| `lookup_state_settlement` | Retrieve exact-cent 2026 TTD/PPD benefit ceilings and scheduled body-part payout weeks across all 50 states |
+| `lookup_state_settlement` | Retrieve exact-cent 2026 TTD/PPD benefit ceilings, `ppd_regime_type`, `statutory_arm_cap_usd` (incl. WA RCW 51.32.080 `$158,599.41`), and scheduled body-part payout weeks (`null` for the 14 non-scheduled-weeks jurisdictions in `v2026.12.8`) |
 | `lookup_bls_injury_rate` | Query 2021–2025 BLS SOII occupational injury incidence rates (TRC, DART, DAFW) across 46 NAICS industries |
 | `lookup_bls_wage_adequacy` | Query 2026 Q2 BLS QCEW Statewide Average Weekly Wages (SAWW) and statutory TTD wage-replacement ratios |
 | `list_open_datasets` | Return metadata, schema URLs, row counts, and Zenodo DOI references for all 11 CC BY 4.0 datasets |

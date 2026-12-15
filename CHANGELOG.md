@@ -4,6 +4,28 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
+## [v2026.12.8] — 2026-12-15 (Non-Scheduled PPD Nullification, `ppd_regime_type` Taxonomy & Exact Washington RCW 51.32.080 Arm Cap — Schema `2.3.0`)
+
+### Fixed — Elimination of Synthetic Scheduled-Week Placeholders (`state-settlement-2026`, 37 → 40 cols)
+1. **Strict `null` Encoding for All 14 Non-Scheduled-Weeks Jurisdictions (`state-settlement-2026.{csv,json}`)**:
+   - Permanently eliminated synthetic placeholder week counts and derived dollar overstatements from `v2026.12.7` (such as Washington `arm_weeks = 250` / `arm_scheduled_max_usd = $575,827.50`, a `3.63x` overstatement vs. Washington's actual statutory arm cap of `$158,599.41`; California `290 / $84,100`; Florida `250 / $254,625`; Texas `240 / $220,800`; plus `AK, KY, MN, MT, ND, NV, OR, TN, WV, WY`).
+   - Across all **14 non-scheduled-weeks jurisdictions** (`WA, CA, FL, TX, WY, ND, AK, KY, MN, MT, NV, OR, TN, WV`), all 11 scheduled-week and scheduled-maximum columns (`arm_weeks`, `leg_weeks`, `hand_weeks`, `foot_weeks`, `eye_weeks`, `thumb_weeks`, `index_finger_weeks`, `hearing_both_ears_weeks`, `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, `hand_scheduled_max_usd`) now strictly emit **`null`** in JSON and RFC 4180 empty string **`""`** in CSV.
+2. **Three New Schema-Documented Statutory Columns (`37 → 40` columns)**:
+   - **`ppd_regime_type`**: 3-value enum explicitly separating **`scheduled_weeks`** (36 states), **`fixed_dollar_schedule`** (1 state: **Washington** under `RCW 51.32.080` FY 2025–2026 CPI dollar schedule), and **`wpi_impairment_rating`** (13 AMA Whole Person Impairment states: `AK, CA, FL, KY, MN, MT, ND, NV, OR, TN, TX, WV, WY`).
+   - **`statutory_arm_cap_usd`**: exact statutory dollar cap for 100% arm loss where codified (`158599.41` for **Washington** under `RCW 51.32.080`; exact `arm_scheduled_max_usd` for all 36 `scheduled_weeks` states; strictly `null` for all 13 `wpi_impairment_rating` states without a standalone arm cap).
+   - **`provenance_notes`**: transparent per-state statutory formula and nullability annotation explaining the exact statutory basis for all 50 jurisdictions (including hybrid nuances in `AZ, CO, IN, MA, MD, ME, NM, OH, RI, VT`).
+
+### Fixed — 5-State Bonded-Title Statutory Alignment (`state-bonds-2026.{csv,json}`)
+- Corrected 5 vehicle bonded-title jurisdictions to match primary 2026 state DMV statutes: moved **Delaware (`DE`)** (`21 Del. C. Ch. 23` lacks bond authority; JP/Superior Court order), **Indiana (`IN`)** (`Ind. Code § 9-17-2-10` repealed; BMV Form 23037 affidavit `≤$5,000` or County Court Order `>$5,000`), **North Dakota (`ND`)** (`N.D.C.C. § 39-05-20` Untitled Vehicle review / District Court order), and **South Carolina (`SC`)** (Form TI-021A review / Court of Common Pleas declaratory judgment) to `"Not Offered / Court Order"`, and recoded **Maryland (`MD`)** to `"1.5x"` under `Md. Code, Transp. § 13-109` (strictly subject to prior MVA Glen Burnie administrative review under `§ 13-107`), bringing the US national total to **15 non-bonded states + DC** and **35 states offering bonded titles**.
+
+### Changed — Schemas, Frictionless Data Package, Validator & Release Parity
+- Updated `schemas/state-settlement-2026.schema.json` (Draft 2020-12: `40` fields, nullable `["integer", "null"]` / `["number", "null"]` scheduled columns, `ppd_regime_type` enum, `statutory_arm_cap_usd`, `provenance_notes`) and `datapackage.json` (`version: "2026.12.8"`).
+- Upgraded `scripts/validate_datasets.py` to permanently assert strict `null` coding across all 14 non-scheduled jurisdictions, `WA.ppd_regime_type == "fixed_dollar_schedule"`, `WA.statutory_arm_cap_usd == 158599.41`, and exact-cent parity across all 36 `scheduled_weeks` states.
+- Synchronized envelope `release_version` to `"2026.12.8"` across all 11 canonical JSON files (and bumped `mcp/index.mjs` banners to `v2026.12.8`; all 9 unchanged `.csv` files remain byte-for-byte identical to `v2026.12.7`) and recomputed all 22 SHA-256 digests in `CHECKSUMS.sha256` (100% byte-identical with `compbond.com/data/`).
+- Note on archival DOIs: Zenodo Concept DOI [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) resolves to the latest minted Zenodo archive; prior immutable Version DOI `10.5281/zenodo.24917465` remains pinned to `v2026.12.7` until the `v2026.12.8` Zenodo deposit is minted.
+
+---
+
 ## [v2026.12.7] — 2026-12-06 (Peer-Review Statutory Hardening: RI Wage Base Correction, Exact 52/12 Monthly Normalization, WA HB 1534 Fix, Schema Parity & Dual License — Schema `2.3.0` · Zenodo Version DOI `10.5281/zenodo.24917465`)
 
 ### Fixed — Primary Statutory Codification & Exact-Cent Precision

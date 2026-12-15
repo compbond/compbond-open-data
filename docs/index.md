@@ -2,7 +2,7 @@
 
 **CompBond** ([compbond.com](https://compbond.com)) is an independent, paywall-free, non-broker open statutory reference platform published by **Prepflora Ltd** (UK Company No. [17274007](https://find-and-update.company-information.service.gov.uk/company/17274007)) and edited by **Shuo Yang** ([ORCID `0009-0006-5709-4716`](https://orcid.org/0009-0006-5709-4716)).
 
-This documentation covers the **`v2026.12.7` (`Schema 2.3.0`)** FAIR-archived relational datasets (**11 tables · 1,075 observations · 22 SHA-256 verified files**), the official Python package (**`compbond-data`** on PyPI), the zero-auth Model Context Protocol bridge (**`compbond-mcp`** on npm), the live OpenAPI 3.1 / `.gov` proxy endpoints, and 3 empirical working papers with AEA-compliant replication packages.
+This documentation covers the **`v2026.12.8` (`Schema 2.3.0`)** FAIR-archived relational datasets (**11 tables · 1,075 observations · 22 SHA-256 verified files**), the official Python package (**`compbond-data`** on PyPI), the zero-auth Model Context Protocol bridge (**`compbond-mcp`** on npm), the live OpenAPI 3.1 / `.gov` proxy endpoints, and 3 empirical working papers with AEA-compliant replication packages.
 
 ---
 

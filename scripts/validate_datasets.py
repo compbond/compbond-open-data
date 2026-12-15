@@ -83,6 +83,23 @@ EXPECTED_50_STATES = {
 EXPECTED_51_JURISDICTIONS = {**EXPECTED_50_STATES, "DC": "11"}
 MUNICIPAL_ONLY_BOND_STATES = {"CO", "IN", "KY", "MO", "NY", "OH", "WY"}
 EXPECTED_SPENDABLE_STATES = {"AK", "CT", "IA", "ME", "MI"}
+NON_SCHEDULED_WEEKS_STATES = {
+    "AK", "CA", "FL", "KY", "MN", "MT", "ND", "NV", "OR", "TN", "TX", "WA", "WV", "WY"
+}
+NULLABLE_SCHEDULED_COLS = (
+    "arm_weeks",
+    "leg_weeks",
+    "hand_weeks",
+    "foot_weeks",
+    "eye_weeks",
+    "thumb_weeks",
+    "index_finger_weeks",
+    "hearing_both_ears_weeks",
+    "arm_scheduled_max_usd",
+    "leg_scheduled_max_usd",
+    "hand_scheduled_max_usd",
+)
+WA_FIXED_ARM_CAP_USD = 158599.41
 EXACT_MONTHLY_STATUTORY_CAPS = {
     "AZ": Decimal("4087.33"),
     "NV": Decimal("5691.79"),
@@ -370,17 +387,65 @@ def validate_domain_invariants(
             f"state-settlement[{sc}]: exact PPD diverges from rounded integer by >$0.51",
         )
         ec.check(
-            math.isclose(r["arm_scheduled_max_usd"], round(r["arm_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
-            f"state-settlement[{sc}]: arm exact-cent max mismatch",
+            isinstance(r.get("provenance_notes"), str) and len(r["provenance_notes"]) >= 10,
+            f"state-settlement[{sc}]: missing or empty provenance_notes",
         )
-        ec.check(
-            math.isclose(r["leg_scheduled_max_usd"], round(r["leg_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
-            f"state-settlement[{sc}]: leg exact-cent max mismatch",
-        )
-        ec.check(
-            math.isclose(r["hand_scheduled_max_usd"], round(r["hand_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
-            f"state-settlement[{sc}]: hand exact-cent max mismatch",
-        )
+        if sc in NON_SCHEDULED_WEEKS_STATES:
+            for col in NULLABLE_SCHEDULED_COLS:
+                ec.check(
+                    r[col] is None,
+                    f"state-settlement[{sc}]: non-scheduled-weeks state must have {col}=null, got {r[col]!r}",
+                )
+            if sc == "WA":
+                ec.check(
+                    r["ppd_regime_type"] == "fixed_dollar_schedule",
+                    f"state-settlement[WA]: expected ppd_regime_type='fixed_dollar_schedule', got {r['ppd_regime_type']!r}",
+                )
+                ec.check(
+                    r["statutory_arm_cap_usd"] is not None
+                    and math.isclose(r["statutory_arm_cap_usd"], WA_FIXED_ARM_CAP_USD, abs_tol=1e-6),
+                    f"state-settlement[WA]: expected statutory_arm_cap_usd={WA_FIXED_ARM_CAP_USD}, got {r['statutory_arm_cap_usd']!r}",
+                )
+            else:
+                ec.check(
+                    r["ppd_regime_type"] == "wpi_impairment_rating",
+                    f"state-settlement[{sc}]: expected ppd_regime_type='wpi_impairment_rating', got {r['ppd_regime_type']!r}",
+                )
+                ec.check(
+                    r["statutory_arm_cap_usd"] is None,
+                    f"state-settlement[{sc}]: expected statutory_arm_cap_usd=null for WPI regime, got {r['statutory_arm_cap_usd']!r}",
+                )
+        else:
+            ec.check(
+                r["ppd_regime_type"] == "scheduled_weeks",
+                f"state-settlement[{sc}]: expected ppd_regime_type='scheduled_weeks', got {r['ppd_regime_type']!r}",
+            )
+            for col in NULLABLE_SCHEDULED_COLS:
+                ec.check(
+                    r[col] is not None,
+                    f"state-settlement[{sc}]: scheduled-weeks state missing non-null {col}",
+                )
+            if r["arm_weeks"] is not None and r["arm_scheduled_max_usd"] is not None:
+                ec.check(
+                    math.isclose(r["arm_scheduled_max_usd"], round(r["arm_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
+                    f"state-settlement[{sc}]: arm exact-cent max mismatch",
+                )
+            if r["leg_weeks"] is not None and r["leg_scheduled_max_usd"] is not None:
+                ec.check(
+                    math.isclose(r["leg_scheduled_max_usd"], round(r["leg_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
+                    f"state-settlement[{sc}]: leg exact-cent max mismatch",
+                )
+            if r["hand_weeks"] is not None and r["hand_scheduled_max_usd"] is not None:
+                ec.check(
+                    math.isclose(r["hand_scheduled_max_usd"], round(r["hand_weeks"] * r["max_weekly_ppd_exact_usd"], 2), abs_tol=1e-6),
+                    f"state-settlement[{sc}]: hand exact-cent max mismatch",
+                )
+            ec.check(
+                r["statutory_arm_cap_usd"] is not None
+                and r["arm_scheduled_max_usd"] is not None
+                and math.isclose(r["statutory_arm_cap_usd"], r["arm_scheduled_max_usd"], abs_tol=1e-6),
+                f"state-settlement[{sc}]: statutory_arm_cap_usd must equal arm_scheduled_max_usd for scheduled_weeks state",
+            )
     ec.check(
         spendable_found == EXPECTED_SPENDABLE_STATES,
         f"state-settlement: expected 5 spendable states {sorted(EXPECTED_SPENDABLE_STATES)}, got {sorted(spendable_found)}",

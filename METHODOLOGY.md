@@ -1,14 +1,14 @@
-# Data Descriptor & Compilation Methodology (`v2026.12.7`)
+# Data Descriptor & Compilation Methodology (`v2026.12.8`)
 
 ## 1. Background & Summary
 
 Cross-state empirical research on US commercial workers' compensation, statutory disability ceilings, workplace injury incidence, and commercial surety bonding is routinely impeded by pronounced subnational regulatory fragmentation. Unlike centralized federal insurance programs, US workers' compensation spans **50 state statutory regimes (plus the District of Columbia)** divided across three distinct actuarial governance models — **35 NCCI jurisdictions**, **11 Independent Rating Bureaus**, and **4 Monopolistic State Funds** — while surety bond requirements are dispersed across more than 150 state contractor licensing boards, motor vehicle divisions, and secretary of state offices.
 
-The **CompBond Open Data `v2026.12.7`** release (Schema `2.3.0`) provides an open, FAIR-compliant **Relational** academic data suite spanning **11 tables and 1075 observations** (22 SHA-256 verified CSV + JSON files). All primary keys, foreign keys, numeric bounds, dates, and boolean indicators are atomic scalar columns suitable for direct relational joins; semicolon-delimited narrative text fields (such as `included_roles` and `mapped_compbond_class_codes`) are preserved for backward-compatible human readability, while the many-to-many NAICS-to-class-code crosswalk is explicitly decomposed into an atomic First Normal Form (`1NF`) bridge table (`naics-class-code-bridge-2026`).
+The **CompBond Open Data `v2026.12.8`** release (Schema `2.3.0`) provides an open, FAIR-compliant **Relational** academic data suite spanning **11 tables and 1075 observations** (22 SHA-256 verified CSV + JSON files). All primary keys, foreign keys, numeric bounds, dates, and boolean indicators are atomic scalar columns suitable for direct relational joins; semicolon-delimited narrative text fields (such as `included_roles` and `mapped_compbond_class_codes`) are preserved for backward-compatible human readability, while the many-to-many NAICS-to-class-code crosswalk is explicitly decomposed into an atomic First Normal Form (`1NF`) bridge table (`naics-class-code-bridge-2026`).
 
 ### Four-Tier Epistemic Provenance Architecture
 
-To prevent empirical conflation of official federal statistical outputs, statutory legal rules, official state agency rankings, and author-curated editorial priors, every table and analytic field in `v2026.12.7` is classified under an explicit **four-tier epistemic taxonomy**:
+To prevent empirical conflation of official federal statistical outputs, statutory legal rules, official state agency rankings, and author-curated editorial priors, every table and analytic field in `v2026.12.8` is classified under an explicit **four-tier epistemic taxonomy**:
 
 | Epistemic Tier | Data Class | Tables / Key Columns | Recommended Research Use |
 | --- | --- | --- | --- |
@@ -84,9 +84,10 @@ Every state record explicitly codes `wage_base_type`:
 - **`spendable_after_tax` (5 states)**: **Alaska (`AK`, 80%), Connecticut (`CT`, 75%), Iowa (`IA`, 80%), Maine (`ME`, 80%), and Michigan (`MI`, 80%)**, which compute weekly TTD/PPD as `75%` or `80%` of spendable after-tax earnings using official tax/exemption tables.
 - **`gross_aww` (45 states)**: All remaining jurisdictions, typically applying `66.67%` of gross Average Weekly Wage, with statutory exceptions at `60%` (**Massachusetts**, **New Hampshire**, and **Washington** base single rate), `62%` (**Rhode Island**, which repealed its legacy 75% spendable base for new injuries effective January 1, 2022 under `R.I. Gen. Laws § 28-33-17`), `67%` (**Idaho**), and `70%` (**New Jersey**, **Oklahoma**, and **Texas**).
 
-### 3.4 Exact-Cent Derived Scheduled Extremity Ceilings & SAWW Adequacy (`v2026.12.7`)
-To eliminate rounding drift across all 21 states with fractional-cent PPD ceilings (e.g., New York `$1,281.50/wk × 312 wks = $399,828.00` vs. integer-rounded `$399,984`, a `$156` error) and all 23 states with fractional-cent TTD ceilings in `bls-saww-2026`:
-- `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, and `hand_scheduled_max_usd` are computed strictly as `round(body_part_weeks * max_weekly_ppd_exact_usd, 2)`.
+### 3.4 Exact-Cent Derived Scheduled Extremity Ceilings, Non-Scheduled PPD Nullability & SAWW Adequacy (`v2026.12.8`)
+To eliminate both rounding drift across fractional-cent states and synthetic scheduled-week placeholders in non-scheduled-weeks regimes:
+- **36 `scheduled_weeks` states**: `arm_scheduled_max_usd`, `leg_scheduled_max_usd`, and `hand_scheduled_max_usd` are computed strictly as `round(body_part_weeks * max_weekly_ppd_exact_usd, 2)` (e.g., New York `$1,281.50/wk × 312 wks = $399,828.00`), and `statutory_arm_cap_usd` equals `arm_scheduled_max_usd`.
+- **14 non-scheduled-weeks jurisdictions (`v2026.12.8`)**: All 11 scheduled-week and scheduled-max columns (`arm_weeks` through `hand_scheduled_max_usd`) are strictly coded `null` (`""` in CSV) alongside explicit `ppd_regime_type` (`"fixed_dollar_schedule"` for **Washington** under `RCW 51.32.080` with exact `statutory_arm_cap_usd = $158,599.41`; `"wpi_impairment_rating"` with `statutory_arm_cap_usd = null` across `AK, CA, FL, KY, MN, MT, ND, NV, OR, TN, TX, WV, WY`) and transparent per-state `provenance_notes`.
 - `bls-saww-2026.statutory_max_ttd_usd` stores exact published cents (`max_weekly_ttd_exact_usd`), ensuring `ttd_cap_to_bls_saww_pct = round((statutory_max_ttd_usd / bls_avg_weekly_wage_usd) * 100, 1)` is 100% self-consistent across all 50 states.
 
 ### 3.5 Hand-Audited Surety Bond Numeric Bounds, Percentage Flag & Municipal Nullability (`state-bonds-2026`)
@@ -116,7 +117,7 @@ Every release is audited via our zero-dependency verification suite ([`scripts/v
    - Bureau governance split: exact `35 NCCI / 11 Independent / 4 Monopolistic`.
    - Oregon DCBS CY 2024: exact ranks `1..51`, monotonic non-increasing index rates, and 1:1 parity with joined columns in `state-wc-2026`.
    - Surety bonds: `min <= baseline <= max` for all non-null contractor & dealer bounds, `(baseline is None) == is_percentage_based_bond`, and `(notary_bond_usd is not None) == notary_bond_required`.
-   - Settlement caps & BLS SAWW: `PPD <= TTD` (both integer and exact cents), `|exact - int| <= $0.51`, exact-cent derivation of `arm/leg/hand_scheduled_max_usd = round(weeks * max_weekly_ppd_exact_usd, 2)`, and exact-cent `bls-saww-2026.statutory_max_ttd_usd == max_weekly_ttd_exact_usd`.
+   - Settlement caps & BLS SAWW: `PPD <= TTD` (both integer and exact cents), `|exact - int| <= $0.51`, strict `null` coding across all 11 scheduled columns for all 14 non-scheduled jurisdictions (`WA` `fixed_dollar_schedule` with `statutory_arm_cap_usd = $158,599.41`; 13 `wpi_impairment_rating` states with `statutory_arm_cap_usd = null`), exact-cent derivation of `arm/leg/hand_scheduled_max_usd = round(weeks * max_weekly_ppd_exact_usd, 2)` across all 36 `scheduled_weeks` states, and exact-cent `bls-saww-2026.statutory_max_ttd_usd == max_weekly_ttd_exact_usd`.
    - Compliance enforcement: strict ISO 3166-1 (`US`/`GB`) and strictly nullable ISO 3166-2 (`US-XX` for state rules, `null` for federal/UK rules).
    - BLS QCEW panel: exact `51 × 9 = 459` balanced `(state_code, period_label)` cells, strict CIPSEA null-coding invariant on all 40 suppressed rows, `construction < total_covered` on all disclosed rows, and exact `2026 Q2` SAWW parity against `bls-saww-2026`.
    - BLS SOII panel & atomic bridge: exact `46 NAICS × 5 years = 230` rows (43 leaf + 3 parent), consistent 1-decimal CSV formatting, strict OSHA recordkeeping subset identity `DAFW <= DART <= TRC`, and 100% dual referential integrity on all 46 rows of `naics-class-code-bridge-2026`.
