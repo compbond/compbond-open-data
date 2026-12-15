@@ -4,7 +4,7 @@ All notable factual corrections, new official datasets, statutory updates, and s
 
 ---
 
-## [v2026.12.8] — 2026-12-15 (Non-Scheduled PPD Nullification, `ppd_regime_type` Taxonomy & Exact Washington RCW 51.32.080 Arm Cap — Schema `2.3.0`)
+## [v2026.12.8] — 2026-12-15 (Non-Scheduled PPD Nullification, `ppd_regime_type` Taxonomy & Exact Washington RCW 51.32.080 Arm Cap — Schema `2.3.0` · Zenodo Version DOI `10.5281/zenodo.25237271`)
 
 ### Fixed — Elimination of Synthetic Scheduled-Week Placeholders (`state-settlement-2026`, 37 → 40 cols)
 1. **Strict `null` Encoding for All 14 Non-Scheduled-Weeks Jurisdictions (`state-settlement-2026.{csv,json}`)**:
@@ -22,7 +22,7 @@ All notable factual corrections, new official datasets, statutory updates, and s
 - Updated `schemas/state-settlement-2026.schema.json` (Draft 2020-12: `40` fields, nullable `["integer", "null"]` / `["number", "null"]` scheduled columns, `ppd_regime_type` enum, `statutory_arm_cap_usd`, `provenance_notes`) and `datapackage.json` (`version: "2026.12.8"`).
 - Upgraded `scripts/validate_datasets.py` to permanently assert strict `null` coding across all 14 non-scheduled jurisdictions, `WA.ppd_regime_type == "fixed_dollar_schedule"`, `WA.statutory_arm_cap_usd == 158599.41`, and exact-cent parity across all 36 `scheduled_weeks` states.
 - Synchronized envelope `release_version` to `"2026.12.8"` across all 11 canonical JSON files (and bumped `mcp/index.mjs` banners to `v2026.12.8`; all 9 unchanged `.csv` files remain byte-for-byte identical to `v2026.12.7`) and recomputed all 22 SHA-256 digests in `CHECKSUMS.sha256` (100% byte-identical with `compbond.com/data/`).
-- Note on archival DOIs: Zenodo Concept DOI [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) resolves to the latest minted Zenodo archive; prior immutable Version DOI `10.5281/zenodo.24917465` remains pinned to `v2026.12.7` until the `v2026.12.8` Zenodo deposit is minted.
+- Archival DOIs: Zenodo Concept DOI [`10.5281/zenodo.24745495`](https://doi.org/10.5281/zenodo.24745495) resolves directly to **`v2026.12.8`** (Version DOI [`10.5281/zenodo.25237271`](https://doi.org/10.5281/zenodo.25237271)); superseded `v2026.12.7` remains permanently archived under [`10.5281/zenodo.24917465`](https://doi.org/10.5281/zenodo.24917465).
 
 ---
 
