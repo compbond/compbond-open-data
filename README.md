@@ -4,6 +4,7 @@
 [![Zenodo Community](https://img.shields.io/badge/Zenodo-Community%20(6%20DOIs)-1682D4.svg)](https://zenodo.org/communities/compbond)
 [![PyPI](https://img.shields.io/badge/PyPI-compbond--data-3775A9.svg)](https://pypi.org/project/compbond-data/)
 [![npm](https://img.shields.io/badge/npm-compbond--mcp-CB3837.svg)](https://www.npmjs.com/package/compbond-mcp)
+[![Wellknown](https://wellknown.network/agents/compbond-us-workers-comp-surety-data/badge.svg)](https://wellknown.network/agents/compbond-us-workers-comp-surety-data)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Datasets-FFD21E.svg)](https://huggingface.co/datasets/compbond/us-workers-comp-surety-open-data)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-emerald.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Release](https://img.shields.io/badge/Release-v2026.12.8-0f2942.svg)](https://github.com/compbond/compbond-open-data/releases)
